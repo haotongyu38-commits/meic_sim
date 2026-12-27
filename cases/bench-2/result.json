@@ -1,0 +1,52 @@
+{
+  "a": {
+    "episode_id": "bench-2",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 760,
+    "final_score": 720,
+    "score_delta": -40,
+    "ball_points": 250,
+    "full_towers": 3,
+    "full_towers_delta": -1,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "load",
+      "confidence": 0.7,
+      "reason": "交接区有物料，返回加载"
+    },
+    "decisions_count": 39,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  },
+  "b": {
+    "episode_id": "bench-2",
+    "parent_id": null,
+    "algo": "greedy",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 760,
+    "final_score": 720,
+    "score_delta": -40,
+    "ball_points": 250,
+    "full_towers": 3,
+    "full_towers_delta": -1,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "load",
+      "confidence": 0.7,
+      "reason": "贪心：去加载物料"
+    },
+    "decisions_count": 39,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

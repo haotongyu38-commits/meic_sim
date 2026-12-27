@@ -1,0 +1,53 @@
+{
+  "a": {
+    "episode_id": "bench-6",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 510,
+    "final_score": 585,
+    "score_delta": 75,
+    "ball_points": 0,
+    "full_towers": 4,
+    "full_towers_delta": 1,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "wait",
+      "confidence": 0.4,
+      "reason": "手持大块但无可建目标，等待"
+    },
+    "decisions_count": 21,
+    "target_changes": 3,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  },
+  "b": {
+    "episode_id": "bench-6",
+    "parent_id": null,
+    "algo": "greedy",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 510,
+    "final_score": 625,
+    "score_delta": 115,
+    "ball_points": 0,
+    "full_towers": 5,
+    "full_towers_delta": 2,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "flip",
+      "confidence": 0.6,
+      "reason": "贪心：翻塔争分",
+      "towerId": 3
+    },
+    "decisions_count": 12,
+    "target_changes": 6,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

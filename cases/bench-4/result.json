@@ -1,0 +1,54 @@
+{
+  "a": {
+    "episode_id": "bench-4",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 770,
+    "final_score": 850,
+    "score_delta": 80,
+    "ball_points": 250,
+    "full_towers": 5,
+    "full_towers_delta": 0,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "build",
+      "confidence": 0.8,
+      "reason": "向可见且可建的塔放置大块",
+      "towerId": 3
+    },
+    "decisions_count": 35,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  },
+  "b": {
+    "episode_id": "bench-4",
+    "parent_id": null,
+    "algo": "greedy",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 770,
+    "final_score": 850,
+    "score_delta": 80,
+    "ball_points": 250,
+    "full_towers": 5,
+    "full_towers_delta": 0,
+    "first_decision_time_s": 155.02,
+    "first_action": {
+      "intent": "build",
+      "confidence": 0.7,
+      "reason": "贪心：选择即时得分最高的塔",
+      "towerId": 3
+    },
+    "decisions_count": 35,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

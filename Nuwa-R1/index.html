@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151e"><title>女娲补天 · ROBOCON 2027 竞技模拟器</title>
+<link rel="icon" href="./logo.svg">
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><img src="./logo.svg" alt=""><div><h1>女娲补天</h1><span>ROBOCON 2027</span></div></div>
+  <button class="board" id="scoreboard" title="查看双方得分明细" aria-label="查看双方得分明细">
+    <div class="team red"><i></i><span>红队</span><b id="redScore">0</b></div>
+    <div class="clock"><strong id="time">03:00</strong><div><i></i><span id="phase">赛前准备</span></div></div>
+    <div class="team blue"><b id="blueScore">0</b><span>蓝队</span><i></i></div>
+  </button>
+  <nav>
+    <button id="garage" title="导入机器人模型"><i data-i="Box"></i><span>导入模型</span></button>
+    <button id="endgame" title="随机残局工具箱（N）"><i data-i="Bot"></i><span>残局</span></button>
+    <b></b>
+    <button id="sound" title="关闭音效"></button>
+    <button id="help" title="操作与规则"><i data-i="CircleHelp"></i></button>
+    <button id="fullscreen" title="全屏"><i data-i="Maximize"></i></button>
+  </nav>
+</header>
+<main>
+  <canvas id="world" aria-label="女娲补天三维竞赛场地"></canvas>
+  <div id="tags"></div>
+  <div class="vignette"></div>
+  <section class="left">
+    <div class="glass objectives">
+      <h2><i data-i="Flag"></i>比赛目标 <button class="text" id="rule" title="V4 规则要点">规则 V4 <i data-i="ChevronRight"></i></button></h2>
+      <ul>
+        <li><i data-i="Package"></i>搬运积木<b id="moved">0 件</b></li>
+        <li><i data-i="Layers3"></i>建成全塔<b id="built">0 座</b></li>
+        <li><i data-i="ShieldCheck"></i>保护法则<b id="shield">未达成</b></li>
+        <li><i data-i="Orbit"></i>安放五色石<b id="stone">未解锁</b></li>
+      </ul>
+    </div>
+    <div class="glass telemetry">
+      <div class="vehicles"><button id="tr" class="on">TR <span>搬运</span></button><button id="br">BR <span>建筑</span></button></div>
+      <div class="reading"><i data-i="Gauge"></i><strong id="speed">0.00</strong> m/s <span id="heading">0°</span><i data-i="Navigation2" id="dir"></i></div>
+      <div class="bar"><b id="bar"></b></div>
+      <div class="row load">载荷 <div id="slots"></div><b id="capacity">0 / 3</b></div>
+      <div class="row job"><i></i><span id="activity">准备就绪</span><button id="retry" title="申请重试 R"><i data-i="RotateCcw"></i>重试</button></div>
+    </div>
+  </section>
+  <div class="cams glass" aria-label="选择视角">
+    <button data-view="0" title="全场视角 1"><i data-i="Scan"></i><span>全场</span></button>
+    <button data-view="1" title="第三人称 2"><i data-i="Video"></i><span>跟随</span></button>
+    <button data-view="2" title="第一人称 3"><i data-i="ScanEye"></i><span>第一人称</span></button>
+    <button data-view="3" title="俯视视角 4"><i data-i="Map"></i><span>俯视</span></button>
+  </div>
+  <div class="tools glass">
+    <button id="label" title="场地标注"><i data-i="Tags"></i></button>
+    <button id="home" title="重置镜头"><i data-i="Focus"></i></button>
+    <button id="log" title="比赛记录"><i data-i="ListFilter"></i></button>
+  </div>
+  <div class="bottomTools">
+    <canvas width="300" height="300" id="radar" class="glass" hidden></canvas>
+    <div id="navlist" class="glass" hidden>
+      <button data-nav="storage">储存区</button><button data-nav="caps">塔顶区</button><button data-nav="transfer">传递区</button><button data-nav="ball">五色石</button>
+    </div>
+    <button class="glass" id="navigate"><i data-i="Route"></i><span>定点导航</span><i data-i="ChevronUp"></i></button>
+    <button class="glass" id="auto" role="switch" aria-checked="false" title="自动驾驶 T"><i data-i="Bot"></i><span>自动驾驶</span><b class="toggle"></b></button>
+  </div>
+  <div id="hint" hidden><kbd>F</kbd><span></span><b id="bearing" hidden></b></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="pause" class="glass" hidden>模拟暂停</div>
+  <div class="touch" hidden>
+    <div id="pad"><span></span></div><button data-hold="KeyQ">↶</button><button data-hold="KeyE">↷</button><button id="take">F</button>
+  </div>
+  <div id="loader"><img src="./logo.svg" alt=""><span>正在布置赛场…</span></div>
+</main>
+<footer>
+  <div class="mode">
+    <button id="mode" class="flat" title="切换比赛模式"><i data-i="Swords"></i><span>竞技对抗</span><i data-i="ChevronsUpDown"></i></button>
+    <button id="settings" class="flat" title="赛前设置"><i data-i="Settings2"></i></button>
+  </div>
+  <div id="keys">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>移动</span>
+    <span><kbd>Q</kbd><kbd>E</kbd>旋转</span>
+    <span><kbd>F</kbd>抓取 / 交接</span>
+    <span><kbd>空格</kbd>刹车</span>
+    <span><kbd>C</kbd>视角</span>
+    <button id="more" class="text" title="更多操作"><i data-i="Keyboard"></i></button>
+  </div>
+  <div class="go"><button id="restart" class="flat" title="重新开局" hidden><i data-i="RotateCcw"></i></button>
+  <button id="play" class="primary"><i data-i="Play"></i><span>开始比赛</span><kbd>↵</kbd></button></div>
+</footer>
+</div>
+<dialog id="modal"><div class="dialogTop"><h2 id="title"></h2><button aria-label="关闭" id="close"><i data-i="X"></i></button></div><section id="content"></section></dialog>
+<script type="module" src="./src/main.js"></script>
+</body></html>

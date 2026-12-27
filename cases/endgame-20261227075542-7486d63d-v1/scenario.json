@@ -1,0 +1,912 @@
+{
+  "format": "meic_sim.match.v1",
+  "episode_id": "endgame-20261227075542-7486d63d-v1",
+  "parent_id": "endgame-20261227075542-7486d63d",
+  "note": "分叉变体 2",
+  "created_at": "2026-12-27T08:04:08.986Z",
+  "options": {
+    "practice": false,
+    "opponent": true,
+    "speed": 2.4,
+    "accel": 4,
+    "stock": 17,
+    "swap": true,
+    "layout": 3,
+    "strategy": "l2",
+    "strict": true,
+    "rampOnly": false
+  },
+  "time_s": 155,
+  "frames": 9300,
+  "remainder": 0,
+  "over": false,
+  "result": {
+    "winner": null,
+    "reason": ""
+  },
+  "ball": {
+    "ready": false,
+    "owner": "red",
+    "respawn": 53.06666666666666
+  },
+  "towers": [
+    {
+      "x": -2.7,
+      "z": 2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": 155
+    },
+    {
+      "x": 0,
+      "z": 2.7,
+      "level": 1,
+      "parts": [
+        "red",
+        "red",
+        "red"
+      ],
+      "priority": null,
+      "changed": 120.18333333333334
+    },
+    {
+      "x": 2.7,
+      "z": 2.7,
+      "level": 1,
+      "parts": [
+        "blue",
+        "blue",
+        "red"
+      ],
+      "priority": null,
+      "changed": 155
+    },
+    {
+      "x": -1.25,
+      "z": 1.25,
+      "level": 2,
+      "parts": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "priority": null,
+      "changed": 129.13333333333333
+    },
+    {
+      "x": 1.25,
+      "z": 1.25,
+      "level": 2,
+      "parts": [
+        "blue",
+        "blue",
+        "blue"
+      ],
+      "priority": null,
+      "changed": 152.61666666666667
+    },
+    {
+      "x": -2.7,
+      "z": -2.7,
+      "level": 1,
+      "parts": [
+        "red",
+        "red",
+        "red"
+      ],
+      "priority": null,
+      "changed": 93.9
+    },
+    {
+      "x": 0,
+      "z": -2.7,
+      "level": 1,
+      "parts": [
+        "red",
+        "blue",
+        "blue"
+      ],
+      "priority": null,
+      "changed": 124.05
+    },
+    {
+      "x": 2.7,
+      "z": -2.7,
+      "level": 1,
+      "parts": [
+        "blue"
+      ],
+      "priority": null,
+      "changed": 155
+    },
+    {
+      "x": -1.25,
+      "z": -1.25,
+      "level": 2,
+      "parts": [
+        "blue",
+        "red"
+      ],
+      "priority": null,
+      "changed": 155
+    },
+    {
+      "x": 1.25,
+      "z": -1.25,
+      "level": 2,
+      "parts": [
+        "red",
+        "red"
+      ],
+      "priority": null,
+      "changed": 155
+    }
+  ],
+  "caps": [],
+  "red": {
+    "side": "red",
+    "sign": -1,
+    "spawn": {
+      "x": -4.35,
+      "z": 5.15
+    },
+    "brSpawn": {
+      "x": -5.15,
+      "z": 5.15
+    },
+    "boxes": [],
+    "buffer": [
+      "block",
+      "block",
+      "block",
+      "block",
+      "cap",
+      "block",
+      "block",
+      "cap",
+      "cap"
+    ],
+    "rampOnly": false,
+    "tr": {
+      "x": -3.6615349962471506,
+      "z": 1.2851199045276516,
+      "role": "TR",
+      "yaw": -1.6023425730118905,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "待命",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": "auto",
+      "nav": null,
+      "upper": false
+    },
+    "br": {
+      "x": -2.1,
+      "z": 0.5,
+      "role": "BR",
+      "yaw": 1.5707963267948966,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [
+        "block"
+      ],
+      "action": "等待交接",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": null,
+      "nav": null,
+      "upper": true
+    },
+    "score": 715,
+    "points": {
+      "transport": 115,
+      "l1": 190,
+      "l2": 160,
+      "ball": 250
+    },
+    "protected": true,
+    "full": 3,
+    "retries": 0,
+    "capsDelivered": 6,
+    "blocksDelivered": 17,
+    "flips": 4,
+    "nextFlip": 159,
+    "l1Count": 8,
+    "l2Count": 5,
+    "goal": null,
+    "strategy": "l2"
+  },
+  "blue": {
+    "side": "blue",
+    "sign": 1,
+    "spawn": {
+      "x": 5.15,
+      "z": 5.15
+    },
+    "brSpawn": {
+      "x": 4.35,
+      "z": 5.15
+    },
+    "boxes": [],
+    "buffer": [
+      "block",
+      "cap",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "block",
+      "cap",
+      "block",
+      "block",
+      "cap"
+    ],
+    "rampOnly": false,
+    "tr": {
+      "x": 3.661490980949417,
+      "z": 1.2836338898955806,
+      "role": "TR",
+      "yaw": 1.6054937917337166,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "待命",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": "auto",
+      "nav": null,
+      "upper": false
+    },
+    "br": {
+      "x": 3,
+      "z": 0.6348429450640614,
+      "role": "BR",
+      "yaw": -1.5707963267948966,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "等待交接",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": true,
+      "blocked": 0,
+      "target": null,
+      "nav": null,
+      "upper": true
+    },
+    "score": 470,
+    "points": {
+      "transport": 130,
+      "l1": 100,
+      "l2": 240,
+      "ball": 0
+    },
+    "protected": true,
+    "full": 3,
+    "retries": 1,
+    "capsDelivered": 6,
+    "blocksDelivered": 20,
+    "flips": 5,
+    "nextFlip": 172.61666666666667,
+    "l1Count": 5,
+    "l2Count": 5,
+    "goal": null,
+    "strategy": "balanced"
+  },
+  "events": [
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 4.983333333333333
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 5.583333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 6.333333333333333
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 6.716666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 6.933333333333334
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 8.133333333333333
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 11.4
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 13.333333333333334
+    },
+    {
+      "side": "red",
+      "text": "L2 塔基 · +20",
+      "time": 14.866666666666667
+    },
+    {
+      "side": "red",
+      "text": "L2 中段 · +40",
+      "time": 15.766666666666667
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 15.983333333333333
+    },
+    {
+      "side": "blue",
+      "text": "L1 塔基 · +10",
+      "time": 16.233333333333334
+    },
+    {
+      "side": "blue",
+      "text": "L1 中段 · +20",
+      "time": 17.133333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 18.15
+    },
+    {
+      "side": "red",
+      "text": "L2 塔基 · +20",
+      "time": 21.266666666666666
+    },
+    {
+      "side": "blue",
+      "text": "L2 塔基 · +20",
+      "time": 21.983333333333334
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 23.6
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 24.116666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 26.75
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 27.266666666666666
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 28.533333333333335
+    },
+    {
+      "side": "red",
+      "text": "L2 全塔 · +80",
+      "time": 31.983333333333334
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 32.4
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 33.45
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 34.05
+    },
+    {
+      "side": "red",
+      "text": "L2 中段 · +40",
+      "time": 34.05
+    },
+    {
+      "side": "blue",
+      "text": "L1 全塔 · +40",
+      "time": 35.3
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 35.63333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 37.61666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 38.21666666666667
+    },
+    {
+      "side": "blue",
+      "text": "L2 中段 · +40",
+      "time": 38.71666666666667
+    },
+    {
+      "side": "red",
+      "text": "L2 全塔 · +80",
+      "time": 39.666666666666664
+    },
+    {
+      "side": "red",
+      "text": "满足保护法则 · 五色石已解锁",
+      "time": 39.666666666666664
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 39.93333333333333
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 40.11666666666667
+    },
+    {
+      "side": "blue",
+      "text": "L2 全塔 · +80",
+      "time": 44.13333333333333
+    },
+    {
+      "side": "blue",
+      "text": "满足保护法则 · 五色石已解锁",
+      "time": 44.13333333333333
+    },
+    {
+      "side": "red",
+      "text": "L1 塔基 · +10",
+      "time": 44.63333333333333
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 44.983333333333334
+    },
+    {
+      "side": "red",
+      "text": "L1 中段 · +20",
+      "time": 45.53333333333333
+    },
+    {
+      "side": "red",
+      "text": "已取五色石，须直接交给 BR",
+      "time": 45.86666666666667
+    },
+    {
+      "side": "blue",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 47.15
+    },
+    {
+      "side": "red",
+      "text": "L1 塔基 · +10",
+      "time": 51.2
+    },
+    {
+      "side": "blue",
+      "text": "已取五色石，须直接交给 BR",
+      "time": 51.266666666666666
+    },
+    {
+      "side": "blue",
+      "text": "L1 塔基 · +10",
+      "time": 54.53333333333333
+    },
+    {
+      "side": "red",
+      "text": "五色石交接完成",
+      "time": 54.733333333333334
+    },
+    {
+      "side": "blue",
+      "text": "L1 中段 · +20",
+      "time": 55.43333333333333
+    },
+    {
+      "side": "red",
+      "text": "五色石安放成功 · +250，比赛继续",
+      "time": 57.983333333333334
+    },
+    {
+      "side": "blue",
+      "text": "TR 已获准重试",
+      "time": 57.983333333333334
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 59.083333333333336
+    },
+    {
+      "side": "red",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 60.3
+    },
+    {
+      "side": "blue",
+      "text": "L2 塔基 · +20",
+      "time": 61.766666666666666
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 65.1
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 66.48333333333333
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 67.36666666666666
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 71.86666666666666
+    },
+    {
+      "side": "blue",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 72.08333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 73.56666666666666
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 74.5
+    },
+    {
+      "side": "red",
+      "text": "L1 全塔 · +40",
+      "time": 74.76666666666667
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 76.86666666666666
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 77.46666666666667
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 78.83333333333333
+    },
+    {
+      "side": "red",
+      "text": "L1 中段 · +20",
+      "time": 79.11666666666666
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 79.76666666666667
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 83.8
+    },
+    {
+      "side": "blue",
+      "text": "L1 全塔 · +40",
+      "time": 84.03333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 85.1
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 85.7
+    },
+    {
+      "side": "red",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 86.51666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 87.16666666666667
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 88.56666666666666
+    },
+    {
+      "side": "blue",
+      "text": "L2 中段 · +40",
+      "time": 90.91666666666667
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 92.75
+    },
+    {
+      "side": "red",
+      "text": "L1 全塔 · +40",
+      "time": 93.9
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 96.45
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 97.33333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 97.91666666666667
+    },
+    {
+      "side": "red",
+      "text": "L1 塔基 · +10",
+      "time": 101.06666666666666
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 101.93333333333334
+    },
+    {
+      "side": "blue",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 102.61666666666666
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 106.71666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 2/3",
+      "time": 106.98333333333333
+    },
+    {
+      "side": "red",
+      "text": "L1 中段 · +20",
+      "time": 107.08333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔顶 · 3/3",
+      "time": 107.91666666666667
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 108.11666666666666
+    },
+    {
+      "side": "blue",
+      "text": "L2 全塔 · +80",
+      "time": 108.11666666666666
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 109.7
+    },
+    {
+      "side": "red",
+      "text": "L1 塔基 · +10",
+      "time": 111.1
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 113.3
+    },
+    {
+      "side": "red",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 114.35
+    },
+    {
+      "side": "red",
+      "text": "交付 3 件 · +15",
+      "time": 114.4
+    },
+    {
+      "side": "blue",
+      "text": "L1 中段 · +20",
+      "time": 115.7
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 118.35
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 118.93333333333334
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 118.95
+    },
+    {
+      "side": "red",
+      "text": "L1 全塔 · +40",
+      "time": 120.18333333333334
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 120.45
+    },
+    {
+      "side": "red",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 120.63333333333334
+    },
+    {
+      "side": "blue",
+      "text": "L1 全塔 · +40",
+      "time": 124.05
+    },
+    {
+      "side": "red",
+      "text": "交付 2 件 · +10",
+      "time": 125.8
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 126.21666666666667
+    },
+    {
+      "side": "blue",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 129.13333333333333
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 131.55
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 133.26666666666668
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 3/3",
+      "time": 133.86666666666667
+    },
+    {
+      "side": "red",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 139
+    },
+    {
+      "side": "blue",
+      "text": "交付 3 件 · +15",
+      "time": 139.2
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 1/3",
+      "time": 144.61666666666667
+    },
+    {
+      "side": "blue",
+      "text": "已抓取塔基 / 中段 · 2/3",
+      "time": 145.21666666666667
+    },
+    {
+      "side": "blue",
+      "text": "交付 2 件 · +10",
+      "time": 150.93333333333334
+    },
+    {
+      "side": "blue",
+      "text": "翻转 L2 塔顶 · +80",
+      "time": 152.61666666666667
+    }
+  ],
+  "changes": [
+    {
+      "op": "move_opponent_br"
+    },
+    {
+      "op": "flip_hidden_tower",
+      "tower": 2,
+      "before": [
+        "blue",
+        "blue",
+        "blue"
+      ],
+      "after": [
+        "blue",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "op": "sensor_noise_seed",
+      "seed": 764782794
+    }
+  ],
+  "variant_of": "endgame-20261227075542-7486d63d"
+}

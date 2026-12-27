@@ -1,0 +1,20 @@
+# Node / 前端构建产物
+Nuwa-R1/node_modules/
+Nuwa-R1/dist/
+Nuwa-R1/Nuwa-R1.html
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# 运行日志 / 临时输出
+*.log
+/tmp/
+cases/**/results.json
+
+# 本地环境
+.env
