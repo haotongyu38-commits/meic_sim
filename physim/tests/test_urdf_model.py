@@ -26,7 +26,7 @@ class UranV4ModelTest(unittest.TestCase):
         self.assertEqual(rep["wheel_radius_m"], [0.054])
         self.assertEqual([list(x) for x in rep["module_positions"]], [[-0.21, -0.21], [-0.21, 0.21], [0.21, -0.21], [0.21, 0.21]])
         self.assertEqual(rep["tcp_zero_xyz_m"], [0.065, 0.0, 0.124])
-        self.assertAlmostEqual(rep["total_mass_kg_estimated"], 36.0, places=3)
+        self.assertAlmostEqual(rep["total_mass_kg_estimated"], 36.15, places=3)
         self.assertTrue(rep["inertia_positive"])
         self.assertEqual(rep["missing_meshes"], [])
         self.assertEqual(rep["source"], "illustrative_from_vehicle_js")

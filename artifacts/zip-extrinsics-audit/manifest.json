@@ -1,0 +1,20 @@
+{
+  "run_id": "zip-extrinsics-audit",
+  "kind": "audit-after-extrinsics",
+  "command": "python tools/meic_sim_audit.py . --seeds 100",
+  "exit_code": 0,
+  "counterexamples": [],
+  "errors": {},
+  "git_commit": "8b4da33b17d6f79372594dd1bfb4769f9a49bd79",
+  "note": "工作树修改尚未提交；模型 zip 派生 + 临时传感器外参",
+  "environment": {
+    "platform": "macOS 15.3.1 arm64",
+    "mujoco": "3.14.0"
+  },
+  "config_fingerprints": {
+    "field.yaml": "4ef7e16c75c99bc30110b529524cf9549b0f7d15d7d93f3955a0a62979b31553",
+    "robot.profile.yaml": "5e8371f53906d5c9157c6864a398be1889959de941d2d345240f7345432e87df",
+    "sensor_extrinsics.yaml": "673e4853d26bf09ce1f3b94eafbe06937ade16a162488b77a9bab54b0e7c82cb",
+    "urdf": "479c629fd68fe911488c2c05fbf4357b6d397bda30bcc566006624c77daa484f"
+  }
+}

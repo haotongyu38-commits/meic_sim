@@ -15,6 +15,7 @@ import json
 import math
 import re
 import zipfile
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,7 +100,7 @@ def collision_cylinder(r, h, xyz="0 0 0", rpy="0 0 0"):
             f'<geometry><cylinder radius="{r:.6f}" length="{h:.6f}"/></geometry></collision>\n')
 
 
-def build_urdf(d: dict) -> str:
+def build_urdf(d: dict, extrinsics: dict | None = None) -> str:
     """URDF: base_link origin is the robot body frame (0.121 m above ground at rest)."""
     offset = d["offset_m"]
     radius = d["wheel_radius_m"]
@@ -208,6 +209,20 @@ def build_urdf(d: dict) -> str:
                    f'    <limit lower="0" upper="{d["jaw_span_max_m"] - d["jaw_span_min_m"]:.6f}" effort="60" velocity="0.15"/>\n'
                    f'  </joint>\n\n')
 
+    # 临时传感器安装 frame（用户 2026-12-27 授权自定义；来自 config/sensor_extrinsics.yaml）
+    if extrinsics:
+        for name in ("imu_link", "d455_optical_link", "mid360_link"):
+            f = extrinsics["frames"][name]
+            out.append(f'  <link name="{name}">\n')
+            si = box_inertia(0.05, 0.03, 0.03, 0.03)
+            out.append(inertial(0.05, *si, 0, 0, 0))
+            out.append('  </link>\n')
+            out.append(f'  <joint name="{name}_mount_joint" type="fixed">\n'
+                       f'    <parent link="base_link"/><child link="{name}"/>\n'
+                       f'    <origin xyz="{f["xyz_m"][0]:.6f} {f["xyz_m"][1]:.6f} {f["xyz_m"][2]:.6f}" '
+                       f'rpy="{f["rpy_rad"][0]:.9f} {f["rpy_rad"][1]:.9f} {f["rpy_rad"][2]:.9f}"/>\n'
+                       f'  </joint>\n\n')
+
     out.append('  <link name="tcp_link">\n')
     ti = (0.0001, 0.0001, 0.0001)
     out.append(f'    <inertial><origin xyz="0 0 0"/><mass value="{tool_mass}"/>'
@@ -256,8 +271,11 @@ def main(argv=None):
                       "total": 36.0},
         "note": "zip 不含质量/惯量；质量分配为仿真示意值，惯量由盒/圆柱公式估算，不得当实车参数。"
     }
+    # 传感器外参是用户授权的 provisional 值；URDF 与 MJCF 共用此 YAML。
+    ext_path = ROOT / "config/sensor_extrinsics.yaml"
+    ext = yaml.safe_load(ext_path.read_text(encoding="utf-8")) if ext_path.is_file() else None
     URDF_OUT.parent.mkdir(parents=True, exist_ok=True)
-    URDF_OUT.write_text(build_urdf(d), encoding="utf-8")
+    URDF_OUT.write_text(build_urdf(d, ext), encoding="utf-8")
     DERIVED_OUT.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     PROVENANCE_OUT.write_text(
         "# Nuwa-R1-V4 模型来源\n\n"

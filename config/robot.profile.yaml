@@ -22,11 +22,11 @@ profiles:
     base_z: 0.121
     wheel_sphere: true
     sensors:
+      extrinsics: config/sensor_extrinsics.yaml
       imu_site: imu
-      camera: null
-      lidar: null
-      lidar_scan_origin_m: [0.255, 0.0, 0.20]
-      note: "vehicle.js 没有 MID360 安装位姿；0.20 m 是临时扫描原点（由集成闭环测试使用），不是实测外参。"
+      camera: d455_color
+      lidar_site: lidar_link
+      note: "D455/MID360/IMU 外参为用户授权的 provisional 值，见 config/sensor_extrinsics.yaml；不是实测。"
     mechanisms:
       source: vehicle.js makeLift/makeWheel
       lift: {min_m: 0.245, max_m: 1.06}

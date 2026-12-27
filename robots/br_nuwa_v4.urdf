@@ -205,6 +205,42 @@
     <limit lower="0" upper="0.075000" effort="60" velocity="0.15"/>
   </joint>
 
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750"/>
+    </inertial>
+  </link>
+  <joint name="imu_link_mount_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="0.000000 0.000000 0.083000" rpy="0.000000000 0.000000000 0.000000000"/>
+  </joint>
+
+  <link name="d455_optical_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750"/>
+    </inertial>
+  </link>
+  <joint name="d455_optical_link_mount_joint" type="fixed">
+    <parent link="base_link"/><child link="d455_optical_link"/>
+    <origin xyz="0.300000 0.000000 0.180000" rpy="-1.570796327 0.000000000 -1.570796327"/>
+  </joint>
+
+  <link name="mid360_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.050000"/>
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750"/>
+    </inertial>
+  </link>
+  <joint name="mid360_link_mount_joint" type="fixed">
+    <parent link="base_link"/><child link="mid360_link"/>
+    <origin xyz="0.255000 0.000000 0.200000" rpy="0.000000000 0.000000000 0.000000000"/>
+  </joint>
+
   <link name="tcp_link">
     <inertial><origin xyz="0 0 0"/><mass value="0.2"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
   </link>

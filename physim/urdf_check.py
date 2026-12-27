@@ -126,6 +126,24 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
         if abs(j["limits"].get("lower", 1e9) - lo) > 1e-6 or abs(j["limits"].get("upper", -1e9) - hi) > 1e-6:
             errors.append(f"{name} 限位应为 {lo}..{hi}，实际 {j['limits']}")
 
+    # 3b) 临时传感器 frame：必须来自 config/sensor_extrinsics.yaml（用户授权 provisional）
+    try:
+        from physim.sensor_extrinsics import load_sensor_extrinsics
+        ext = load_sensor_extrinsics()
+    except Exception as exc:  # noqa: BLE001
+        ext = None
+        errors.append(f"无法读取 sensor_extrinsics: {exc}")
+    if ext:
+        for name, f in ext["frames"].items():
+            j = by_name.get(f"{name}_mount_joint")
+            if j is None or j["type"] != "fixed" or j["child"] != name:
+                errors.append(f"缺少 {name} 的 fixed mount joint")
+                continue
+            if any(abs(j["origin_xyz"][i] - float(f["xyz_m"][i])) > 1e-6 for i in range(3)):
+                errors.append(f"{name} URDF xyz 与 sensor_extrinsics 不一致")
+            if any(abs(j["origin_rpy"][i] - float(f["rpy_rad"][i])) > 1e-6 for i in range(3)):
+                errors.append(f"{name} URDF rpy 与 sensor_extrinsics 不一致")
+
     # 4) 零位 TCP
     tcp = zero_tcp(joints)
     if abs(tcp[0] - 0.065) > 1e-6 or abs(tcp[1]) > 1e-6 or abs(tcp[2] - 0.124) > 1e-6:
@@ -138,7 +156,7 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
         data = mj.MjData(m)
         mj.mj_forward(m, data)
         if m.njnt != 12:
-            errors.append(f"MuJoCo 解析应得到 12 个关节，实际 {m.njnt}")
+            errors.append(f"MuJoCo 解析应得到 12 个可动关节，实际 {m.njnt}")
         for j in range(m.njnt):
             jid = int(m.jnt_type[j])
             if jid == mj.mjtJoint.mjJNT_SLIDE and m.jnt_range[j][1] <= 0:
@@ -165,7 +183,9 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
             "source": d.get("provenance", {}).get("source_status"),
             "valid": not errors, "errors": errors,
             "joints": {"total": len(joints), "steer": len(steer), "wheel": len(wheel),
-                       "lift": 1, "reach": 1, "jaw": 2},
+                       "lift": 1, "reach": 1, "jaw": 2,
+                       "sensor_fixed": len([j for j in joints if j["name"].endswith("_mount_joint")]),
+                       "tcp_fixed": 1},
             "joint_names": [j["name"] for j in joints],
             "wheel_radius_m": sorted(set(wheel_radii)),
             "module_positions": sorted(origins),
@@ -175,6 +195,8 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
             "inertia_positive": not bad_inertia_links,
             "missing_meshes": [],
             "bounding_box_m": aabb,
+            "sensor_extrinsics": {k: {"xyz_m": v["xyz_m"], "rpy_rad": v["rpy_rad"]} for k, v in (ext or {}).get("frames", {}).items()},
+            "sensor_extrinsics_status": (ext or {}).get("status"),
             "derived": d,
             "limitations": [
                 "质量/惯量是估算值（zip 未提供），不是实车测量",

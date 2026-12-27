@@ -51,10 +51,15 @@
       "run_id": "zip-model-audit-1",
       "exit_code": 0,
       "counterexamples": 0
+    },
+    "final_after_extrinsics": {
+      "run_id": "zip-extrinsics-audit",
+      "exit_code": 0,
+      "counterexamples": 0
     }
   },
   "verification": {
-    "run_id": "zip-model-final",
+    "run_id": "zip-extrinsics-final",
     "required": [
       "logic",
       "physics"
@@ -70,7 +75,7 @@
       },
       "physics": {
         "status": "PASS",
-        "tests": 55
+        "tests": 61
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -211,18 +216,24 @@
       "id": "P08",
       "status": "BLOCKED",
       "evidence": [
-        "physim/sensor_clock.py",
+        "physim/sensor_extrinsics.py",
+        "physim/d455.py",
+        "config/sensor_extrinsics.yaml",
+        "physim/tests/test_sensor_extrinsics.py",
         "physim/tests/test_sensor_clock.py"
       ],
       "passed": [
-        "40 Hz 时钟→30/20/200 Hz 时间累加器",
-        "暂停不补发",
-        "reset 清缓存",
+        "临时 D455/MID360/IMU 外参已写入 URDF/MJCF 并实际渲染",
+        "640×480/848×480 RGB-D、valid mask、0.88m 已知深度",
+        "30/20/200Hz SensorClock 测试",
         "IMU sensor"
       ],
       "blocked": [
-        "ROS/D455/MID360 实测"
-      ]
+        "真实 D455/MID360/IMU 标定与外参",
+        "ROS 桥/D455 真实帧率时序",
+        "深度精度(ARB_clip_control 警告)"
+      ],
+      "note": "外参 provisional；用户已授权临时自定义"
     },
     {
       "id": "P09",
@@ -247,10 +258,12 @@
       "id": "P10",
       "status": "BLOCKED",
       "evidence": [
-        "vision/r9_inference.py"
+        "vision/r9_inference.py",
+        "physim/d455.py",
+        "physim/tests/test_sensor_extrinsics.py"
       ],
       "see": "无权重/torch，无 RGB-D PnP/TCP 对准",
-      "note": "R9 权重用户后续发送；当前先用新四舵轮模型，旧 Go2-based vision test 待迁"
+      "note": "D455 RGB-D 现在从新四舵轮场景渲染；R9 权重待用户后续发送，原 Go2-based vision test 待迁"
     },
     {
       "id": "P11",
@@ -342,5 +355,49 @@
     "total_mass_kg_estimated": 36.0,
     "source_status": "illustrative_from_vehicle_js",
     "not_a_real_urdf": true
+  },
+  "provisional_sensor_extrinsics": {
+    "config": "config/sensor_extrinsics.yaml",
+    "status": "provisional_user_authorized",
+    "authorized_by": "用户 2026-12-27：安装外参你先自己随便定义吧",
+    "frames": {
+      "imu_link": [
+        0,
+        0,
+        0.083
+      ],
+      "d455_optical_link": [
+        0.3,
+        0,
+        0.18
+      ],
+      "mid360_link": [
+        0.255,
+        0,
+        0.2
+      ]
+    },
+    "cameras": {
+      "640x480": {
+        "fx": 384,
+        "fy": 384,
+        "cx": 320,
+        "cy": 240,
+        "hz": 30
+      },
+      "848x480": {
+        "fx": 384,
+        "fy": 384,
+        "cx": 424,
+        "cy": 240,
+        "hz": 30
+      }
+    },
+    "depth": {
+      "near_m": 0.05,
+      "far_m": 8.0,
+      "aligned": true
+    },
+    "not_measured": true
   }
 }

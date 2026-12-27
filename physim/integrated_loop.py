@@ -34,6 +34,7 @@ try:  # 包内 import
     from .serial_sim import SimulatedTransport
     from .odometry import ProprioceptiveOdometry
     from .robot_profile import load_robot_profile
+    from .sensor_extrinsics import load_sensor_extrinsics
 except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from paths import ROOT, ensure_meic_livo, resolve_meic_livo
     from mcu import VirtualMCU
@@ -41,6 +42,7 @@ except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from serial_sim import SimulatedTransport
     from odometry import ProprioceptiveOdometry
     from robot_profile import load_robot_profile
+    from sensor_extrinsics import load_sensor_extrinsics
 
 ensure_meic_livo()
 from meic_livo.ramp import Ramp, load_route, ZERO  # noqa: E402
@@ -147,8 +149,10 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     spawn_at_ramp_bottom(data, robot)
     mj.mj_step(model, data, nstep=200)
 
-    scan_origin = tuple(robot.raw.get("sensors", {}).get("lidar_scan_origin_m", (0.255, 0.0, 0.52)))
+    extrinsics = load_sensor_extrinsics()
+    scan_origin = tuple(float(v) for v in extrinsics["frames"]["mid360_link"]["xyz_m"])
     if os.environ.get("MEIC_SCAN_ORIGIN_Z"):
+        # 仅调试用覆盖；默认完全来自 config/sensor_extrinsics.yaml。
         scan_origin = (scan_origin[0], scan_origin[1], float(os.environ["MEIC_SCAN_ORIGIN_Z"]))
     scanner = scanner_module().Scanner(rng, False, origin=scan_origin)
     transport = SimulatedTransport(

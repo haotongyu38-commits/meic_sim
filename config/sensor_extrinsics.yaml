@@ -1,0 +1,64 @@
+# 临时传感器安装外参（2026-12-27 用户授权：“安装外参你先自己随便定义吧”）。
+# 这是 provisional 仿真值，不是 D455/MID360/IMU 的实测标定；没有实车测量前不得标成 surveyed。
+# 参考坐标系：base_link（本车 body frame；z=.121 m 落在地面锚点上方）。
+schema: meic_sim.sensor_extrinsics.v1
+status: provisional_user_authorized
+authorized_by: "用户 2026-12-27：安装外参你先自己随便定义吧"
+frame: base_link
+frames:
+  imu_link:
+    parent: base_link
+    xyz_m: [0.0, 0.0, 0.083]       # 顶板下方/中央
+    rpy_rad: [0.0, 0.0, 0.0]
+    label: "IMU provisional"
+  d455_optical_link:
+    parent: base_link
+    xyz_m: [0.300, 0.0, 0.180]     # 前置相机：车头 +x 0.30 m，离地约 0.30 m
+    rpy_rad: [-1.5707963267948966, 0.0, -1.5707963267948966]
+    label: "D455 front optical frame: x right, y down, z forward (+body x)"
+  mid360_link:
+    parent: base_link
+    xyz_m: [0.255, 0.0, 0.20]      # 顶置雷达，沿用坡道闭环实测可稳定 DONE 的扫描原点
+    rpy_rad: [0.0, 0.0, 0.0]
+    label: "MID360 provisional"
+cameras:
+  d455_640x480:
+    frame: d455_optical_link
+    model: D455
+    width: 640
+    height: 480
+    hz: 30
+    fx: 384.0
+    fy: 384.0
+    cx: 320.0
+    cy: 240.0
+    near_m: 0.05
+    far_m: 8.0
+    depth: aligned
+    mujoco_camera: d455_color
+  d455_848x480:
+    frame: d455_optical_link
+    model: D455
+    width: 848
+    height: 480
+    hz: 30
+    fx: 384.0
+    fy: 384.0
+    cx: 424.0
+    cy: 240.0
+    near_m: 0.05
+    far_m: 8.0
+    depth: aligned
+    mujoco_camera: d455_color
+lidar:
+  frame: mid360_link
+  model: MID360
+  hz: 20
+  range_m: [0.3, 40.0]
+  scan_origin_in_base_m: [0.255, 0.0, 0.20]
+imu:
+  frame: imu_link
+  hz: 200
+notes:
+  - "2026-12-27 用户授权临时自定义；所有数值为 provisional，不是实测。"
+  - "改这些值时要同时更新 URDF/MJCF 里的传感器 link/camera/site；config 是唯一源。"

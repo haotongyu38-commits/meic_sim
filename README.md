@@ -124,6 +124,12 @@ artifacts/              每次运行 manifest/日志/测试结果（本地证据
   4 轮 + 升降 + 伸缩 + 双夹爪 + 固定 TCP；质量/惯量为仿真估算，`source: illustrative_from_vehicle_js`）。
   检查器：`.venv/bin/python -m physim.urdf_check --json`；来源与限制：
   [models/nuwa_r1_v4/PROVENANCE.md](models/nuwa_r1_v4/PROVENANCE.md)。
+- 临时传感器外参在 `config/sensor_extrinsics.yaml`（用户 2026-12-27 授权 provisional）：
+  IMU `[0,0,0.083]`，单前置 D455 optical `[0.300,0,0.180]`（x右/y下/z前），
+  MID360 `[0.255,0,0.200]`；相机 640×480 / 848×480 两档，fx=fy=384，30 Hz。
+  同一 YAML 驱动 URDF fixed sensor frames、MJCF camera/site 与 `physim/d455.py` RGB-D；
+  `d455.py` 输出 RGB、metric depth(m)、valid mask，near .05/far 8.0。全部是 provisional，
+  不是实测标定。
 - 环境变量：`MEIC_LIVO_ROOT`、`MEIC_R9_DIR`、`MEIC_NUWA_ROOT`、`MEIC_PYTHON`、`MEIC_NODE`。
 - 四舵轮坡道集成闭环使用 `meic_livo/ros/meic_livo/config/ramp.nuwa_v4.yaml`（按 zip 模型包络
   length/breadth/height = 0.66/0.62/0.65 m）；扫描原点在 body 上方 0.20 m 是临时仿真安装，

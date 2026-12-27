@@ -87,6 +87,39 @@ R9 权重后续再给；机构先用该 zip 的机构。
 ---
 
 
+## 追加轮次（2026-12-27 晚）· 临时传感器安装外参
+
+**用户授权**：“安装外参你先自己随便定义吧”。所有外参保存在
+`config/sensor_extrinsics.yaml`，`status: provisional_user_authorized`；**不是实测标定**。
+
+### 外参定义（base_link 坐标，x 前/y 左/z 上；单位 m / rad）
+
+| frame | xyz | rpy | 说明 |
+|---|---|---|---|
+| `imu_link` | `[0, 0, 0.083]` | `[0,0,0]` | 顶板下/中央的 IMU（provisional） |
+| `d455_optical_link` | `[0.300, 0, 0.180]` | `[-π/2, 0, -π/2]` | 单前置 D455；optical x=右、y=下、z=前(车体 +x) |
+| `mid360_link` | `[0.255, 0, 0.200]` | `[0,0,0]` | 顶置 MID360 扫描原点 |
+
+- 相机配置：640×480 与 848×480 两档，均 30 Hz、fy=fx=384、cy=240、cx=320/424、
+  near 0.05、far 8.0 m、对齐深度；计算得 fovy=64.0108°。lidar 20 Hz、IMU 200 Hz。
+- 由同一 YAML 驱动：`physim/sensor_extrinsics.py` 读取/校验；`scripts/import_nuwa_v4_model.py`
+  在 URDF 写 3 个 fixed sensor frame（现 URDF 共 16 个关节：12 可动 + 3 sensor + TCP，总质量
+  36.15 kg，3 个 0.05 kg 传感器）；`physim/full_field.py` 生成 `site imu`、`site lidar_link`、
+  `camera d455_color`（fovy/安装点/朝向来自 YAML；加 headlight 和 960×720 offscreen）；
+  `physim/integrated_loop.py` 的扫描原点读 `mid360_link`（并去掉原先写在 robot profile 的重复值）。
+- 新增 `physim/d455.py`：同一相机渲染 RGB、对齐 metric depth、有效像素 mask（depth<near
+  或 >far 为 NaN）、内参与 optical frame 返回；640/848 两档都实际渲染成功。
+- 测试：`physim/tests/test_sensor_extrinsics.py` 6 项通过（外参合法/相机朝向 = +x/
+  内参中心/fovy/URDF frame 一致/MJCF 场景 site/camera 一致/两档 RGB-D 形状/无效像素 NaN/
+  已知目标前表面距 0.88 m 时中心深度 0.8800）。physics 从 55→61 项全过，audit 仍 0 反例。
+- 已知限制：外参是 provisional；没有 D455 实测内参/畸变（当前针孔、无畸变）；没有真实
+  D455 30 Hz 时序（SensorClock 已有但 loop 未以相机同步）；MuJoCo classic 深度渲染打印
+  `ARB_clip_control unavailable`，不能据此报高精度；R9 权重与 vision 接新四舵轮 camera
+  仍待用户后续提供。机器人模型不变：仍是 zip 的 vehicle.js 参数化 URDF，不是实车 CAD。
+
+---
+
+
 ## 最新：MEIC_SIM_FINAL 整改 P00–P15（2026-12-27）
 
 > 总要求：`/Users/yuhaotong/Downloads/MEIC_SIM_FINAL.md`（审查日期 2026-12-27，基线 c8f760e）。

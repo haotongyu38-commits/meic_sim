@@ -72,7 +72,7 @@ def _groups():
                          "physim.tests.test_full_field", "physim.tests.test_integrated",
                          "physim.tests.test_field_consistency", "physim.tests.test_robot_profile",
                          "physim.tests.test_sensor_clock", "localization.test_metrics",
-                         "physim.tests.test_urdf_model"],
+                         "physim.tests.test_urdf_model", "physim.tests.test_sensor_extrinsics"],
                  "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5},
             ],
         },

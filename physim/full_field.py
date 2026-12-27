@@ -12,10 +12,13 @@ import numpy as np
 
 try:  # 包内 import
     from .robot_profile import load_robot_profile
+    from .sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
 except ImportError:  # audit / 直接 sys.path
     from robot_profile import load_robot_profile
+    from sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
 
 PROFILE = load_robot_profile()
+SENSORS = load_sensor_extrinsics()
 MODULES = PROFILE.modules
 RADIUS = PROFILE.wheel_radius
 RUN, RISE = 3.5, 0.6
@@ -29,11 +32,16 @@ def _box(name, pos, size, angle=0.0, rgba="0.5 0.5 0.55 1"):
             f'group="0" friction="0.82 0.001 0.0001" rgba="{rgba}"/>')
 
 
-def scene(profile=None):
+def scene(profile=None, extrinsics=None):
     """全场地：地面 + 坡道 + L1 平台 + L2 平台 + 三级入口阶梯（x 沿坡道方向）。"""
     p = profile or PROFILE
+    ext = extrinsics or SENSORS
     modules_list = p.modules
     radius = p.wheel_radius
+    imu_xyz = ext["frames"]["imu_link"]["xyz_m"]
+    lidar_xyz = ext["frames"]["mid360_link"]["xyz_m"]
+    d455 = ext["frames"]["d455_optical_link"]
+    cam = ext["cameras"]["d455_640x480"]
     terrain = ''
     terrain += '      ' + _box('ground', (0, 0, -0.03), (20, 20, 0.03)) + '\n'
     # 坡道：x 从 0 到 3.5，z 0 -> 0.6，宽 1.0（y ∈ [-0.5, 0.5]）
@@ -66,10 +74,16 @@ def scene(profile=None):
   <option gravity="0 0 -9.81" timestep="{DT}" integrator="implicitfast"
           cone="elliptic" iterations="40" noslip_iterations="4"/>
   <default><geom solref=".008 1" solimp=".95 .99 .001" condim="3"/></default>
+  <visual>
+    <global offwidth="960" offheight="720"/>
+    <headlight active="1" ambient="0.35 0.35 0.35" diffuse="0.75 0.75 0.75" specular="0.05 0.05 0.05"/>
+  </visual>
   <worldbody>{terrain}
     <body name="base">
       <freejoint/>
-      <site name="imu" pos="0 0 .06" size=".01"/>
+      <site name="imu" pos="{imu_xyz[0]} {imu_xyz[1]} {imu_xyz[2]}" size=".01"/>
+      <site name="lidar_link" pos="{lidar_xyz[0]} {lidar_xyz[1]} {lidar_xyz[2]}" size=".015"/>
+      <camera name="{cam.get('mujoco_camera', 'd455_color')}" pos="{d455['xyz_m'][0]} {d455['xyz_m'][1]} {d455['xyz_m'][2]}" xyaxes="{camera_xyaxes(d455)}" fovy="{camera_fovy_deg(cam):.6f}"/>
       <geom group="1" contype="2" conaffinity="1" type="box" size="{p.base_half_size[0]} {p.base_half_size[1]} {p.base_half_size[2]}" pos="0 0 {p.base_pos_z}" mass="{p.base_mass}"/>
       {modules}
     </body>

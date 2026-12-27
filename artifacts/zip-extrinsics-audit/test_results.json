@@ -1,0 +1,23 @@
+{
+  "counterexamples_total": 0,
+  "logic_generated": {
+    "generated": 100,
+    "over": 0,
+    "noDecision": 0,
+    "validForks": 800,
+    "changed": 0,
+    "oppChanged": 0,
+    "padChanged": 0,
+    "trials": 800,
+    "locks": 0,
+    "unique": 99,
+    "skipped": 0,
+    "retried": 3,
+    "wrongTime": 0
+  },
+  "slope": {
+    "normal": "DONE",
+    "normal_x": 3.9689885918734613,
+    "drop_all": "TIMEOUT"
+  }
+}
