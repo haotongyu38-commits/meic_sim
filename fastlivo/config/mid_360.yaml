@@ -1,0 +1,116 @@
+/**:
+  ros__parameters:
+    common:
+      img_topic: "/camera/image_raw"
+      lid_topic: "/livox/lidar"
+      imu_topic: "/livox/imu"
+      img_en: 1
+      lidar_en: 1
+      ros_driver_bug_fix: false
+
+    extrin_calib:
+      # meic_sim BR：LiDAR 在 IMU 系下的位置。
+      #   IMU  site = (-0.02557, 0, 0.04232)
+      #   LiDAR site = ( 0.22,    0, 0.36   )
+      #   => (0.22-(-0.02557), 0, 0.36-0.04232) = (0.24557, 0, 0.31768)
+      extrinsic_T: [0.24557, 0.0, 0.31768]
+      extrinsic_R: [1.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0,
+                    0.0, 0.0, 1.0]
+
+
+      # meic_sim BR：LiDAR->Camera 外参（由场景 XML 的 br_camera 推导，
+      # 并按 OpenCV/vikit 针孔约定 x右/y下/z前 修正图像上下翻转）。
+      #   br_camera: pos=(-0.52,0,0.16), xyaxes=(0,1,0 / 0,0,1), fovy=52
+      #   MuJoCo 渲染：图像右=body+Y，图像上=body+Z，相机朝 body-X。
+      #   OpenCV 针孔：x=右=body+Y，y=下=body-Z，z=前=body-X。
+      #   => R_CB=[x y z]=[[0,0,-1],[1,0,0],[0,-1,0]]，Rcl=R_CB^T。
+      Rcl: [0.0,  1.0,  0.0,
+            0.0,  0.0, -1.0,
+            -1.0,  0.0,  0.0]
+      # 使用标定的 LiDAR->Camera 平移向量 t
+      Pcl: [0.0, -0.20, -0.74] 
+
+
+      # # 使用标定的 LiDAR->Camera 旋转矩阵 R
+      # Rcl: [0.000438513, -0.999945,   0.0104626,
+      #       0.384692,    -0.00948744, -0.922869,
+      #       0.922918,     0.00442956,  0.384666]
+      # # 使用标定的 LiDAR->Camera 平移向量 t
+      # Pcl: [-0.06, 0.0, -0.01] 
+
+
+
+
+    time_offset: 
+      imu_time_offset: 0.0
+      img_time_offset: 0.1
+      exposure_time_init: 0.0
+
+    preprocess:
+      point_filter_num: 1
+      filter_size_surf: 0.1 #0.1
+      lidar_type: 1 # Livox Avia LiDAR
+      scan_line: 4
+      blind: 1.0
+
+    vio:
+      max_iterations: 5
+      outlier_threshold: 1000 # 78 100 156 #100 200 500 700 infinite
+      img_point_cov: 100 # 100 1000 
+      patch_size: 8 #8
+      patch_pyrimid_level: 4 #4
+      normal_en: true
+      raycast_en: true
+      inverse_composition_en: false
+      exposure_estimate_en: true
+      inv_expo_cov: 0.1
+
+    imu:
+      imu_en: true
+      imu_int_frame: 30
+      acc_cov: 0.5 # 0.2
+      gyr_cov: 0.3 # 0.5
+      b_acc_cov: 0.0001 # 0.1
+      b_gyr_cov: 0.0001 # 0.1
+
+    lio:
+      max_iterations: 5
+      dept_err: 0.02
+      beam_err: 0.05
+      min_eigen_value: 0.005 # 0.005
+      voxel_size: 0.5
+      max_layer: 2
+      max_points_num: 50
+      layer_init_num: [5, 5, 5, 5, 5]
+
+    local_map:  
+      map_sliding_en: false
+      half_map_size: 100
+      sliding_thresh: 8.0
+
+    uav:
+      imu_rate_odom: false
+      gravity_align_en: false
+
+    publish:
+      dense_map_en: true
+      pub_effect_point_en: true 
+      pub_plane_en: false
+      pub_scan_num: 1
+      blind_rgb_points: 0.0
+      fov_filter_en: true      # 是否启用视场角过滤
+      fov_horizontal: 67.0     # 水平视场角 (度)
+      fov_vertical: 42.0       # 垂直视场角 (度)
+
+    evo:
+      seq_name: "CBD_Building_01"
+      pose_output_en: false
+
+    pcd_save:
+      pcd_save_en: true
+      colmap_output_en: false # need to set interval = -1
+      filter_size_pcd: 0.02
+      interval: -1
+      # how many LiDAR frames saved in each pcd file;
+      # -1 : all frames will be saved in ONE pcd file, may lead to memory crash when having too much frames.

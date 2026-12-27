@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+install/
+log/
+.venv/
+bags/
+datasets/
+models/
+*.npz
+*.mcap
+*.db3
+
+# Site-specific robot and survey data
+/local/
+/*.local.yaml

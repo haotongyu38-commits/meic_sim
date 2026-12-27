@@ -1,0 +1,29 @@
+# Illustrative poses only. Measure in the same map as ramp.example.yaml.
+surveyed: false
+mechanism_verified: false
+descent_verified: false
+frame: map
+base_frame: base_link
+cloud_topic: /cloud_registered
+length: 0.62       # symmetric footprint with the mechanism extended
+breadth: 0.54
+height: 0.95       # include mast, sensor and any load
+base_z: 0.12
+uncertainty: 0.030
+reaction_s: 0.40
+brake_mps2: 0.55
+sections:
+  entry:
+    first_edge: [5.4, 0.0, 0.0, 3.141592653589793] # bottom centre x,y,z and uphill yaw
+    surfaces: [[0.0, 0.15], [0.30, 0.30], [0.60, 0.45], [0.90, 0.60]]
+    width: 1.0
+    trigger: 0.45
+    up_speed: 0.11
+    down_speed: 0.08
+  upper:
+    first_edge: [4.0, 2.5, 0.60, 1.5707963267948966]
+    surfaces: [[0.0, 0.30]]
+    width: 1.0  # clear strip on L2, not the full length of the platform
+    trigger: 0.45
+    up_speed: 0.075
+    down_speed: 0.06

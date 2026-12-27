@@ -1,0 +1,11 @@
+# Paths are relative to THIS file. Copy all three YAMLs to one directory.
+profile: match                  # match | training
+policy: ramp_first              # ramp_first | stairs_first | ramp_up_stairs_down | stairs_up_ramp_down
+itinerary: [entry_up]           # training example: [entry_up, upper_up, upper_down, entry_down]
+enabled: {ramp: true, stairs: true, upper: true}
+ramp_file: ramp.example.yaml
+stairs_file: stairs.example.yaml
+nav2_keepouts_verified: false    # flat Nav2 must exclude drops, risers, ramps and restricted zones
+loaded_upper_verified: false     # allow held cargo only for upper_up / upper_down, after separate tests
+nav_action: /navigate_to_pose
+nav_twist_topic: /meic/route_cmd_vel

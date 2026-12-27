@@ -1,0 +1,20 @@
+# Coordinates are placeholders. Survey the actual observation poses before enabling execution.
+surveyed: false
+frame: map
+# Real base_link positions at the marked starting poses: x, y, z [m], yaw [rad].
+anchors:
+  start_a: [0.0, 0.0, 0.0, 0.0]
+  start_b: [0.0, -2.0, 0.0, 1.57]
+targets:
+  - id: 1
+    name: handoff
+    actions: [acquire]
+    pose: [0.7, 0.0, 0.0]
+  - id: 2
+    name: tower_a
+    actions: [inspect, build]
+    pose: [2.0, 1.2, 1.57]
+  - id: 3
+    name: tower_b
+    actions: [inspect, build]
+    pose: [2.0, -1.2, -1.57]

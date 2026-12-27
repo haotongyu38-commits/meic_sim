@@ -1,0 +1,13 @@
+policy,scenario,passed,result,selected,goal_count,lift_tasks
+ramp_first,round_trip,True,DONE,ramp / upper / upper / ramp,4,2
+stairs_first,round_trip,True,DONE,stairs / upper / upper / stairs,4,4
+ramp_up_stairs_down,round_trip,True,DONE,ramp / upper / upper / stairs,4,3
+stairs_up_ramp_down,round_trip,True,DONE,stairs / upper / upper / ramp,4,3
+ramp_first,blocked,True,DONE,stairs,2,1
+ramp_first,reject,True,DONE,stairs,2,1
+stairs_first,blocked,True,DONE,ramp,2,0
+stairs_first,reject,True,DONE,ramp,2,0
+stairs_up_ramp_down,fixed_blocked,True,unexpected_surface,,1,0
+ramp_up_stairs_down,fixed_blocked,True,step_drop_obstacle,,1,0
+stairs_first,no_lift,True,DONE,ramp,1,0
+ramp_first,lost_cloud,True,cloud_timeout,,1,0

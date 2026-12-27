@@ -1,0 +1,20 @@
+/**:
+  ros__parameters:
+    camera:
+      model: Pinhole
+      # meic_sim BR 相机：MuJoCo 渲染 480x360。真实 fovy 来自场景 XML
+      # （nuwa_go2_field.xml 的 <camera name="br_camera" fovy="52"/>），
+      # fx=fy=0.5*360/tan(26°)=369.0547，cx/cy 为图像中心，无畸变。
+      # 注意：bridge 的 CameraInfo 默认 fovy=60（fx=311.77）与 XML 的 52 不一致，
+      # FAST-LIVO 读的是本配置而非 CameraInfo，故此处必须用 XML 的真实值。
+      width: 480
+      height: 360
+      scale: 1.0
+      fx: 369.054691
+      fy: 369.054691
+      cx: 239.5
+      cy: 179.5
+      d0: 0.0   # k1（MuJoCo 相机无畸变）
+      d1: 0.0   # k2
+      d2: 0.0   # p1
+      d3: 0.0   # p2
