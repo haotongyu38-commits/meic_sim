@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "zip-extrinsics-final",
+    "run_id": "match-scene-model-final",
     "required": [
       "logic",
       "physics"
@@ -75,7 +75,7 @@
       },
       "physics": {
         "status": "PASS",
-        "tests": 61
+        "tests": 63
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -354,7 +354,16 @@
     ],
     "total_mass_kg_estimated": 36.0,
     "source_status": "illustrative_from_vehicle_js",
-    "not_a_real_urdf": true
+    "not_a_real_urdf": true,
+    "visual_meshes": {
+      "source": "vehicle.js createVehicle(red,BR)",
+      "link_count": 9,
+      "color_groups": 56,
+      "triangles": 13276,
+      "urdf_mesh_visuals": 56,
+      "export_script": "Nuwa-R1/scripts/export_nuwa_v4_meshes.mjs",
+      "preview": "artifacts/demo-match-20261228/urdf_br_mesh_preview.png"
+    }
   },
   "provisional_sensor_extrinsics": {
     "config": "config/sensor_extrinsics.yaml",
@@ -401,14 +410,17 @@
     "not_measured": true
   },
   "demo_video": {
-    "path": "artifacts/demo-sim-closed-loop/sim_ramp_seed7.mp4",
-    "poster": "artifacts/demo-sim-closed-loop/poster.png",
-    "script": "scripts/render_sim_video.py",
-    "duration_s": 25.3,
-    "resolution": "1280x720",
+    "path": "artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4",
+    "poster": "artifacts/demo-match-20261228/poster_match_field.jpg",
+    "urdf_preview": "artifacts/demo-match-20261228/urdf_br_mesh_preview.png",
+    "duration_s": 53.5,
+    "resolution": "1440x900",
     "fps": 10,
-    "seed": 7,
-    "outcome": "DONE",
-    "scope": "sim_closed_loop ramp segment only; no full 3D navigation/OctoMap; provisional extrinsics"
+    "kind": "Nuwa-R1-V4 original web competition scene (logic simulation, 4x)",
+    "scope": "full 11x11 match scene with detailed vehicles; NOT MuJoCo physics closed loop; NOT real robot",
+    "final_score": {
+      "red": 890,
+      "blue": 600
+    }
   }
 }

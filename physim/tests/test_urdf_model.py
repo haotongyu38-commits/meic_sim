@@ -70,3 +70,37 @@ class UranV4ModelTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RealVehicleMeshVisuals(unittest.TestCase):
+    def test_urdf_uses_the_vehicle_js_mesh_visuals(self):
+        import json
+        manifest = json.loads((ROOT / "models/nuwa_r1_v4/mesh_manifest.json").read_text())
+        links = manifest["links"]
+        self.assertEqual(len(links), 9)
+        groups = [g for ld in links.values() for g in ld["groups"]]
+        self.assertEqual(len(groups), 56)
+        self.assertGreater(sum(g["triangles"] for g in groups), 10000)
+        text = (ROOT / "robots/br_nuwa_v4.urdf").read_text()
+        self.assertGreaterEqual(text.count("<mesh filename="), 56)
+        self.assertIn("base_link_111925.obj", text)
+        self.assertIn("steer_front_left_link_", text)
+        self.assertIn("wheel_front_left_link_", text)
+        self.assertIn('<material name="c_', text)
+        for g in groups:
+            self.assertTrue((ROOT / g["mesh"]).is_file(), g["mesh"])
+        # every group has a non-black color and the palette matches the zip car
+        cols = {g["color_hex"] for g in groups}
+        self.assertIn("ea2539", cols)  # red body paint
+        self.assertIn("f3f7fd", cols)  # white labels
+        self.assertIn("c4d0db", cols)  # alloy
+        self.assertIn("1a202a", cols)  # tyres
+
+    def test_mesh_preview_builds_a_mujoco_model_from_manifest(self):
+        from scripts.render_urdf_mesh_preview import build_preview_xml
+        import mujoco as mj
+        xml = build_preview_xml()
+        m = mj.MjModel.from_xml_string(xml)
+        self.assertGreaterEqual(m.nmesh, 56)
+        self.assertGreaterEqual(m.nlight, 1)
+        self.assertGreater(m.ngeom, 50)

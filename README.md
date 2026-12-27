@@ -10,6 +10,14 @@
 > 本仓库没有实车验证结论；未运行项标 BLOCKED。查看 [docs/BASELINE.md](docs/BASELINE.md)
 > 了解来源版本 `c8f760e` 的 9 个反例和整改结果。
 
+## 演示视频
+
+- **比赛场景（当前）**：[artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4](artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4)
+  —— 压缩包同源 11×11 完整比赛场景（L1/L2、阶梯、10 塔位、红蓝 TR/BR），4× 推演完整一局，
+  原版网页逻辑仿真；不是 MuJoCo 物理闭环或实车。
+- 同目录 `urdf_br_mesh_preview.png`：新版 BR URDF 的真实车模网格（来自 `vehicle.js`）。
+- 物理坡道段 `scripts/render_sim_video.py` 仅作为 `physics_test` 工具，不是比赛场景演示。
+
 ## 一分钟上手
 
 ```bash

@@ -1,0 +1,43 @@
+{
+  "source": "Nuwa-R1-V4.zip 同名原版网页比赛场景 (built Nuwa-R1.html)",
+  "kind": "web_logic_simulation_full_match",
+  "rate": "4",
+  "fps": 10,
+  "frames": 455,
+  "over": true,
+  "real_seconds": 45.77,
+  "view_schedule_seconds": [
+    [
+      0,
+      "1"
+    ],
+    [
+      8,
+      "2"
+    ],
+    [
+      16,
+      "3"
+    ],
+    [
+      22,
+      "4"
+    ],
+    [
+      28,
+      "1"
+    ]
+  ],
+  "final": {
+    "i": 454,
+    "t": 45.718,
+    "view": "1",
+    "time": "00:00",
+    "red": "890",
+    "blue": "600",
+    "phase": "已结束",
+    "play": "查看赛果"
+  },
+  "page_errors": [],
+  "note": "11x11 full competition field / stairs / L1 L2 / 10 tower sites / detailed TR+BR models; not MuJoCo physics; not real robot"
+}

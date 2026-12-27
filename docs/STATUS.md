@@ -1,5 +1,34 @@
 # STATUS · 阶段记录与验收证据
 
+## 更正（2026-12-28）· 回到压缩包的比赛场景与真实车模
+
+- **用户反馈**：上一段视频是坡道测试场、简化盒车，不是压缩包里的比赛场景和车。该视频已撤回并从
+  交付 tree 删除（`artifacts/demo-sim-closed-loop/`；`scripts/render_sim_video.py` 只保留
+  为 physics_test 工具，不再作为比赛演示）。
+- **车模修正**：`Nuwa-R1/scripts/export_nuwa_v4_meshes.mjs` 从压缩包 `vehicle.js` 的
+  `createVehicle('red','BR')` 直接导出**同一个详细程序化车模**的网格：
+  9 个 link、56 个按颜色拆分的 OBJ（共 2.8 MB），含 BR 上装、升降、伸缩、双夹爪、
+  4 个舵轮模块的原始几何/颜色；不再用 0.6 m 灰盒子代表车身。
+  `robots/br_nuwa_v4.urdf` 现在包含这 56 个 `<mesh>` visual（原色材质）；
+  collision 仍简化为盒/圆柱（物理稳定需要）；URDF 16 个关节、36.15 kg 估算。
+  `physim/urdf_check.py` 现在会检查 mesh 文件是否存在（valid=true）。
+  视觉检查：`artifacts/demo-match-20261228/urdf_br_mesh_preview.png`
+  （用 `scripts/render_urdf_mesh_preview.py` 从 mesh_manifest 生成，实际 MuJoCo 渲染，
+  能看到 BR、BR02、升降塔、夹爪、红白配色与轮胎细节）。
+- **比赛场景视频（真正替换版）**：`artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4`
+  （1440×900，10 fps，53.5 s，9.0 MB）。由 Playwright 在压缩包同名 11×11 比赛场景的
+  `Nuwa-R1.html` 上实际运行：4× 快速推演、红 TR 自动 + BR 自主，完整一局结束
+  红 890 : 蓝 600。镜头依次全场/跟随/第一人称/俯视/全场；片头强调场景来源，
+  片中有新版 URDF 网格展示卡，片尾是真实赛果（来自 match meta）。
+  这是**原版网页逻辑仿真**（不是 MuJoCo 物理闭环，也不是实车），视频和 README 均标注。
+- **云端**：当前会话仍没有云主机/凭据（本机 macOS），所以仍是本机实际跑；录制脚本
+  `Nuwa-R1/scripts/record_web_match.mjs` + `scripts/compose_web_demo.py` 只依赖
+  Chrome/Playwright/ffmpeg，可直接在云机复现（不依赖 ROS/权重）。
+- **清理**：107 MB 的临时比赛帧已删除，只保留 9 MB 成片、1 个 288 KB poster、
+  URDF preview 与 meta。旧 560 KB 坡道视频已撤回。
+
+---
+
 ## 追加轮次（2026-12-27 晚）：Nuwa-R1-V4.zip 模型替换 Go2；URDF 首版
 
 **用户指示**：URDF 先用 `女娲补天-R1-V4.zip` 里的模型；不要 Go2（完全放弃那只狗）；

@@ -100,6 +100,46 @@ def collision_cylinder(r, h, xyz="0 0 0", rpy="0 0 0"):
             f'<geometry><cylinder radius="{r:.6f}" length="{h:.6f}"/></geometry></collision>\n')
 
 
+def apply_colored_mesh_visuals(urdf_text: str, manifest_path: Path, urdf_dir: Path) -> str:
+    """Replace primitive visuals with the real vehicle.js mesh visuals (per-color OBJ)."""
+    if not manifest_path.is_file():
+        return urdf_text
+    manifest = json.loads(manifest_path.read_text())
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(urdf_text)
+    colors = set()
+    for link_def in manifest.get("links", {}).values():
+        for group in link_def.get("groups", []):
+            colors.add(group["color_hex"].lower())
+    # top-level materials before links (consumers may resolve names in document order)
+    mats = []
+    for hexcol in sorted(colors):
+        mat = ET.Element("material", {"name": "c_" + hexcol})
+        rgb = [int(hexcol[i:i+2], 16) / 255.0 for i in (0, 2, 4)]
+        ET.SubElement(mat, "color", {"rgba": f"{rgb[0]:.6f} {rgb[1]:.6f} {rgb[2]:.6f} 1.0"})
+        mats.append(mat)
+    for i, mat in enumerate(mats):
+        root.insert(i, mat)
+    for link_name, link_def in manifest.get("links", {}).items():
+        link = root.find(f"link[@name='{link_name}']")
+        if link is None:
+            continue
+        for vis in list(link.findall("visual")):
+            link.remove(vis)
+        for group in link_def.get("groups", []):
+            mesh_path = Path(group["mesh"])
+            # mesh filename is relative to the URDF file location
+            import os
+            rel = os.path.relpath(ROOT / mesh_path, urdf_dir)
+            vis = ET.SubElement(link, "visual")
+            ET.SubElement(vis, "origin", {"xyz": "0 0 0", "rpy": "0 0 0"})
+            geom = ET.SubElement(vis, "geometry")
+            ET.SubElement(geom, "mesh", {"filename": rel})
+            ET.SubElement(vis, "material", {"name": "c_" + group["color_hex"].lower()})
+    ET.indent(root, space="  ")
+    return ET.tostring(root, encoding="unicode") + "\n"
+
+
 def build_urdf(d: dict, extrinsics: dict | None = None) -> str:
     """URDF: base_link origin is the robot body frame (0.121 m above ground at rest)."""
     offset = d["offset_m"]
@@ -275,7 +315,11 @@ def main(argv=None):
     ext_path = ROOT / "config/sensor_extrinsics.yaml"
     ext = yaml.safe_load(ext_path.read_text(encoding="utf-8")) if ext_path.is_file() else None
     URDF_OUT.parent.mkdir(parents=True, exist_ok=True)
-    URDF_OUT.write_text(build_urdf(d, ext), encoding="utf-8")
+    urdf_text = build_urdf(d, ext)
+    # real visual meshes from vehicle.js (per-color OBJ); collisions stay simple
+    urdf_text = apply_colored_mesh_visuals(urdf_text,
+        ROOT / "models/nuwa_r1_v4/mesh_manifest.json", URDF_OUT.parent)
+    URDF_OUT.write_text(urdf_text, encoding="utf-8")
     DERIVED_OUT.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     PROVENANCE_OUT.write_text(
         "# Nuwa-R1-V4 模型来源\n\n"

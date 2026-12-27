@@ -1,0 +1,604 @@
+{
+  "source": "Nuwa-R1-V4.zip / Nuwa-R1/src/vehicle.js",
+  "coordinate_frame": "URDF robot link: x forward, y left, z up; base_link is 0.121 m above ground",
+  "mapping": "x_urdf=-z_three, y_urdf=-x_three, z_urdf=y_three-0.121",
+  "links": {
+    "base_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 2193
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 1552
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "rgba": [
+            0.8228,
+            0.0185,
+            0.0409
+          ],
+          "triangles": 904
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_f3f7fd.obj",
+          "color_hex": "f3f7fd",
+          "rgba": [
+            0.8963,
+            0.9301,
+            0.9823
+          ],
+          "triangles": 835
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 768
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "rgba": [
+            1,
+            0.4125,
+            0.0185
+          ],
+          "triangles": 480
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "rgba": [
+            0.552,
+            0.6308,
+            0.7084
+          ],
+          "triangles": 368
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_daffff.obj",
+          "color_hex": "daffff",
+          "rgba": [
+            0.7015,
+            2.2188,
+            2.3
+          ],
+          "triangles": 240
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "rgba": [
+            0.0103,
+            0.0144,
+            0.0232
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_2c679d.obj",
+          "color_hex": "2c679d",
+          "rgba": [
+            0.0252,
+            0.1356,
+            0.3372
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_ff412a.obj",
+          "color_hex": "ff412a",
+          "rgba": [
+            2.4,
+            0.0532,
+            0.0233
+          ],
+          "triangles": 72
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/base_link_f02020.obj",
+          "color_hex": "f02020",
+          "rgba": [
+            0.8714,
+            0.0144,
+            0.0144
+          ],
+          "triangles": 72
+        }
+      ]
+    },
+    "steer_front_left_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 120
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_left_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_left_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "rgba": [
+            1,
+            0.4125,
+            0.0185
+          ],
+          "triangles": 32
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_front_left_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_26303a.obj",
+          "color_hex": "26303a",
+          "rgba": [
+            0.0194,
+            0.0296,
+            0.0423
+          ],
+          "triangles": 240
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "rgba": [
+            0.552,
+            0.6308,
+            0.7084
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "rgba": [
+            0.0103,
+            0.0144,
+            0.0232
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_left_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "rgba": [
+            0.8228,
+            0.0185,
+            0.0409
+          ],
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_front_right_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 120
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_right_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_right_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "rgba": [
+            1,
+            0.4125,
+            0.0185
+          ],
+          "triangles": 32
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_front_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_front_right_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_26303a.obj",
+          "color_hex": "26303a",
+          "rgba": [
+            0.0194,
+            0.0296,
+            0.0423
+          ],
+          "triangles": 240
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "rgba": [
+            0.552,
+            0.6308,
+            0.7084
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "rgba": [
+            0.0103,
+            0.0144,
+            0.0232
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_front_right_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "rgba": [
+            0.8228,
+            0.0185,
+            0.0409
+          ],
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_rear_left_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 120
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_left_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_left_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "rgba": [
+            1,
+            0.4125,
+            0.0185
+          ],
+          "triangles": 32
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_rear_left_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_26303a.obj",
+          "color_hex": "26303a",
+          "rgba": [
+            0.0194,
+            0.0296,
+            0.0423
+          ],
+          "triangles": 240
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "rgba": [
+            0.552,
+            0.6308,
+            0.7084
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "rgba": [
+            0.0103,
+            0.0144,
+            0.0232
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_left_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "rgba": [
+            0.8228,
+            0.0185,
+            0.0409
+          ],
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_rear_right_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 120
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_right_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_right_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "rgba": [
+            1,
+            0.4125,
+            0.0185
+          ],
+          "triangles": 32
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/steer_rear_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_rear_right_link": {
+      "groups": [
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_26303a.obj",
+          "color_hex": "26303a",
+          "rgba": [
+            0.0194,
+            0.0296,
+            0.0423
+          ],
+          "triangles": 240
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_111925.obj",
+          "color_hex": "111925",
+          "rgba": [
+            0.0056,
+            0.0097,
+            0.0185
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "rgba": [
+            0.552,
+            0.6308,
+            0.7084
+          ],
+          "triangles": 192
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "rgba": [
+            0.0232,
+            0.0343,
+            0.0513
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "rgba": [
+            0.2232,
+            0.3005,
+            0.3916
+          ],
+          "triangles": 144
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "rgba": [
+            0.0103,
+            0.0144,
+            0.0232
+          ],
+          "triangles": 96
+        },
+        {
+          "mesh": "models/nuwa_r1_v4/meshes/wheel_rear_right_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "rgba": [
+            0.8228,
+            0.0185,
+            0.0409
+          ],
+          "triangles": 96
+        }
+      ]
+    }
+  },
+  "note": "Visual meshes exported from the exact procedural geometry (vertex colors split into material groups). Collision primitives in URDF remain simplified for stable physics."
+}

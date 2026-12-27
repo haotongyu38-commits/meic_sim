@@ -1,0 +1,24 @@
+{
+  "video": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4",
+  "width": 1440,
+  "height": 900,
+  "fps": 10,
+  "seconds": 53.5,
+  "frames": 535,
+  "source": "Nuwa-R1-V4.zip 同名原版网页比赛场景 (built Nuwa-R1.html)",
+  "match_rate": "4",
+  "match_over": true,
+  "match_frames": 455,
+  "final": {
+    "i": 454,
+    "t": 45.718,
+    "view": "1",
+    "time": "00:00",
+    "red": "890",
+    "blue": "600",
+    "phase": "已结束",
+    "play": "查看赛果"
+  },
+  "urdf_preview": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/demo-match-20261228/urdf_br_mesh_preview.png",
+  "note": "Original Nuwa-R1-V4 web logic competition scene; NOT MuJoCo physics closed loop; NOT real robot"
+}

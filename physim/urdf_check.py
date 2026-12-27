@@ -85,6 +85,16 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
     d = json.loads(Path(derived_path).read_text()) if Path(derived_path).is_file() else {}
     by_name = {j["name"]: j for j in joints}
 
+    # 0) mesh files exist (visual meshes from vehicle.js)
+    missing = []
+    for link_el in links.values():
+        for m_el in link_el.findall(".//mesh"):
+            f = Path(path).parent / m_el.get("filename", "")
+            if not f.is_file():
+                missing.append(m_el.get("filename"))
+    if missing:
+        errors.append(f"missing mesh files: {missing[:3]}")
+
     # 1) 四舵轮：4 steer continuous(z) + 4 wheel continuous(y)
     steer = [j for j in joints if j["name"].startswith("steer_") and j["type"] == "continuous"]
     wheel = [j for j in joints if j["name"].startswith("wheel_") and j["type"] == "continuous"]
@@ -193,7 +203,7 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
             "total_mass_kg_estimated": round(total_mass, 3),
             "mass_kg": {k: round(v, 3) for k, v in mass_by_link.items()},
             "inertia_positive": not bad_inertia_links,
-            "missing_meshes": [],
+            "missing_meshes": missing,
             "bounding_box_m": aabb,
             "sensor_extrinsics": {k: {"xyz_m": v["xyz_m"], "rpy_rad": v["rpy_rad"]} for k, v in (ext or {}).get("frames", {}).items()},
             "sensor_extrinsics_status": (ext or {}).get("status"),
