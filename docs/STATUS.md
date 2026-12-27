@@ -193,6 +193,10 @@ serial `status_seq=[0,1,2]`、`accepted=[true,true,true]`、`success_after_one_e
 
 ### 机器可读记录
 
+- **提交祖先说明**：为与上游 `c8f760e` 共享真实祖先，本地重建了上游两个 commit 对象并 rebase；
+  当前等价提交为 `c49ca09`（整改）、`13271ab`（stderr 修复）、`319af61`（文档指向）；
+  之前 run_id/文件名中的 `4e7e0f4` 等只是当时运行标签，不代表当前可达 commit。
+
 - **post-commit 复验**：`artifacts/final-verify-4e7e0f4/`（commit `4e7e0f4`，exit 0）与
   `artifacts/final-audit-00d443b/`（exit 0）。早期预提交 run 也保留在 artifacts/ 作为历史，
   不替代最新一次。
