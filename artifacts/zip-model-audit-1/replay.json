@@ -1,0 +1,1 @@
+{"cmd": ["python", "tools/meic_sim_audit.py", ".", "--seeds", "100"]}

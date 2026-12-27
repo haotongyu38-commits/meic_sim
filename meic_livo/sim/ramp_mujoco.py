@@ -113,8 +113,9 @@ def drive(data, command, hold):
 
 
 class Scanner:
-    def __init__(self, rng, upright):
+    def __init__(self, rng, upright, origin=(.255, 0., .13)):
         self.rng = rng
+        self.origin = tuple(float(v) for v in origin)  # raster origin in base frame (m)
         # Generic downward coverage, not a vendor scan pattern. Upright test uses -7 degrees.
         az, el = np.meshgrid(np.linspace(-68, 68, 94), np.linspace(-7 if upright else -51, 4, 38))
         a, e = np.deg2rad(az.ravel()), np.deg2rad(el.ravel())
@@ -131,7 +132,7 @@ class Scanner:
 
     def scan(self, model, data, case):
         rot = data.xmat[1].reshape(3, 3)
-        origin = data.xpos[1] + rot @ [.255, 0., .13]
+        origin = data.xpos[1] + rot @ np.array(self.origin)
         rays = (self.sweeps[self.index] @ rot.T).copy(order="C")
         self.index = (self.index + 1) % len(self.sweeps)
         mj.mj_multiRay(model, data, origin, rays.ravel(), self.groups, 1, -1, self.ids,

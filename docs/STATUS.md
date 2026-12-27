@@ -1,5 +1,92 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加轮次（2026-12-27 晚）：Nuwa-R1-V4.zip 模型替换 Go2；URDF 首版
+
+**用户指示**：URDF 先用 `女娲补天-R1-V4.zip` 里的模型；不要 Go2（完全放弃那只狗）；
+R9 权重后续再给；机构先用该 zip 的机构。
+
+### 来源与事实
+
+- zip：`女娲补天-R1-V4.zip`（用户 2026-12-27 提供）
+  - sha256 `17500177f2789634636a4fe5cb9b904153aead983861a95d67396bf175d436ee`
+  - 37 个文件，只有 `Nuwa-R1/`；**没有 .urdf/.xacro/.step/.stl/网格**；是带程序化三维
+    车辆模型的网页工程（`Nuwa-R1/src/vehicle.js`）。
+  - `vehicle.js` sha256 `9991154e2a20fdc2d4965c872b34272ddb1872ca5ff54b1f1b418de69bc5f158`；
+    已复制到 `models/nuwa_r1_v4/vehicle.js` 作为来源，派生数据在
+    `models/nuwa_r1_v4/derived_model.json`，来源说明在 `PROVENANCE.md`。
+  - zip README 原文：TR 原型四舵轮前后/左右间距 420 mm、轮半径 54 mm 参考
+    `app_chassis_data.c`；**上装、BR 与动作时长是示意，不是实测 CAD**。zip 也不含
+    `app_chassis_data.c`。
+- zip 中没有 URDF；“用里面的模型”按 vehicle.js 的毫米几何参数重建为 **参数化 URDF**（非
+  mesh/CAD URDF），并明确 `source_status: illustrative_from_vehicle_js`。
+
+### 提取/生成
+
+- `scripts/import_nuwa_v4_model.py --zip <zip>` 从 vehicle.js 提取并生成：
+  `robots/br_nuwa_v4.urdf`、`models/nuwa_r1_v4/derived_model.json`、`PROVENANCE.md`。
+- 四舵轮：4 个 steer（continuous，axis z）+ 4 个 wheel（continuous，axis y）；模块
+  (±0.21, ±0.21) m；轮半径 0.054 m、宽 0.057 m。
+- 车辆：base 约 0.606×0.588 m、高 0.083 m（base 原点在地面上 0.121 m）；BR crest 0.634 m。
+- 机构（来自 vehicle.js `makeLift`）：升降 joint 0–0.815 m（手高 0.245–1.06 m）；伸缩
+  joint 0.065–0.586 m（vehicle z −0.586…−0.065）；左右夹爪 joint 各 0–0.075 m
+  （开度半宽 0.10–0.175 m，初始 0.183 m）；block/cap/ball 夹持半径 0.175/0.10/0.105 m；
+  BR 槽位 2。
+- 零位 TCP（base_link 坐标）=`[0.065, 0, 0.124]`（由 URDF 关节链计算）。URDF 共 13 个
+  关节（含 fixed tcp_joint），MuJoCo 3.14 URDF 解析通过（12 个可动关节）。
+- URDF 惯量/质量是估算（zip 不提供质量）：base 26、每个 wheel 1、每个 steer 0.5、lift 2、
+  reach 1、jaw 0.4×2、tcp 0.2，总 36.0 kg；全部在 `derived_model.json.assumptions` 标记，
+  **不能当实车参数**。
+- 无 mesh 缺失；无 D455/MID360 外参（zip 没有这两个传感器位姿；不伪造）。
+- 检查器：`physim/urdf_check.py`（4 转向/4 轮轴向/位置/轮半径/限位/零位 TCP/质量/惯量/
+  外廓/缺 mesh），`physim/tests/test_urdf_model.py` 4 项通过。
+
+### 运行链修改
+
+- `config/robot.profile.yaml`：active 改为 `br_nuwa_v4_zip`；删除 `go2_reference`。
+  Go2 四足不再出现在任何 robot profile；robot_id/URDF 指向本 zip 模型。
+- `physim/full_field.py`：默认 profile 从 `config/robot.profile.yaml` 读取；base 0.606×0.588,
+  base_z 0.121, wheel r 0.054, 4 模块 ±0.21；`scene(profile)`/`drive(..., profile)`。
+- `physim/integrated_loop.py`：使用新 profile 的 scene、模块、轮半径；`ProprioceptiveOdometry`
+  的轮半径/模块也从 profile 取。因新底盘更高更宽：
+  - 扫描原点改为 body 上方 0.20 m（`MEIC_SCAN_ORIGIN_Z` 覆盖仅调试）；这是**临时仿真安装**，
+    不是 D455/MID360 外参。原 0.13 m 在新底盘中像被底盘遮挡，0.16–0.24 m 可稳定 DONE；
+    0.28 m+ 会出现 unknown_support（实测过，不藏）。
+  - 新增 `meic_livo/ros/meic_livo/config/ramp.nuwa_v4.yaml`（该车的坡道控制器包络：
+    length 0.66 / breadth 0.62 / height 0.65 m，base_z 0.12，跑高 0.6，run 3.5）；集成闭环默认用它，
+    meic_livo 原有 15/15、27/27 测试仍使用 `ramp.example.yaml`，未改原有测试基准。
+- `scripts/doctor.py`：physics 的 `full_go2_field` 检查移除，换成 `nuwa_v4_urdf`。
+- `scripts/verify_all.py`：删除 `full_go2_field` 验收组；physics 测试组加入 `test_urdf_model`
+  （当前 55 项）。旧 Go2 engine (`physim/engine.py`、`nuwa_simulator.py`) 及 `test_engine`、
+  vision/KISS 的 Go2 测试文件保留为历史资料但**不在 active 验收组**；等 R9 权重到后改接四舵轮
+  engine，不能再拿 Go2 资产作为通过条件。
+
+### 追加轮次实测
+
+- `scripts/verify_all.sh --groups logic,physics --run-id zip-model-verify-1`：exit 0，
+  logic 52 JS + 8 Python，physics 55（含新 URDF 4 项）。
+- `tools/meic_sim_audit.py . --seeds 100`（run `zip-model-audit-1`）：exit 0，
+  counterexamples=[]，normal slope DONE x=3.96899，drop_all TIMEOUT；
+  generated 100，锁观测 800 变体 changed=0（与上一轮同）。
+- seed 7 集成闭环：DONE，x=3.96899，base_z=0.735，估计误差约 0.012 m。
+- 扫描高度实测表（seed 7）：0.13 FAULT cloud_timeout @3.907；0.16/0.20/0.24 DONE；
+  0.28 FAULT unknown_support；≥0.32 更差。选 0.20，不隐藏失败高度。
+- `urdf_check`: valid=true，joints=13（steer4/wheel4/lift1/reach1/jaw2/tcp fixed），
+  wheel_radius=[0.054]，module (±0.21,±0.21)，TCP [0.065,0,0.124]，mass=36.0 kg（估算）。
+
+### 本轮未完成（仍然 BLOCKED）
+
+- 没有实车认证 URDF/mesh/惯量/摩擦/制动/夹持力；本轮是“示意模型→URDF”的首版，不是实车通过。
+- zip 的机构只体现在 URDF/config 的几何与限位，**尚未接入物理夹爪/升降的接触与成功判据**
+  （P12 仍 BLOCKED）。现有 `full_field` 的 MCU 机构能力位仍为说明性接口。
+- D455/MID360 安装外参未提供；扫描高度是临时仿真量。R9 权重待用户后续发送；
+  原 `vision/test_vision.py` 仍依赖旧 Go2 engine，未接新四舵轮 camera。
+- Go2 旧 engine / nuwa_simulator / Go2 资产加载路径仍作为历史文件在仓库中，但不再出现在
+  active profile、doctor 或 verify 组；用户要求“完全放弃”后，下一步应把 vision/KISS 测试
+  切到新四舵轮 engine 并删除旧 Go2 入口（未冒充已完成）。
+
+---
+
+
 ## 最新：MEIC_SIM_FINAL 整改 P00–P15（2026-12-27）
 
 > 总要求：`/Users/yuhaotong/Downloads/MEIC_SIM_FINAL.md`（审查日期 2026-12-27，基线 c8f760e）。

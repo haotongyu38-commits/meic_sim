@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# GONE: Go2 legacy engine. 2026-12-27 后 active BR 模型是 Nuwa-R1-V4.zip 派生的
+# `config/robot.profile.yaml::br_nuwa_v4_zip` / `robots/br_nuwa_v4.urdf`；
+# 本文件不再被 doctor/verify 使用，待 vision/KISS 测试迁到新四舵轮 engine 后删除。
 """物理仿真引擎（复用 nuwa_robotics 的 MuJoCo 场景 + 传感器 + 虚拟机器人）。
 
 **不重新建模**场地和机器人，直接复用开源包

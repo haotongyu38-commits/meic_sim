@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import importlib.util
 import math
+import os
 import time
 from collections import deque
 from dataclasses import dataclass, field
@@ -32,12 +33,14 @@ try:  # 包内 import
     from .full_field import scene, spawn_at_ramp_bottom, drive
     from .serial_sim import SimulatedTransport
     from .odometry import ProprioceptiveOdometry
+    from .robot_profile import load_robot_profile
 except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from paths import ROOT, ensure_meic_livo, resolve_meic_livo
     from mcu import VirtualMCU
     from full_field import scene, spawn_at_ramp_bottom, drive
     from serial_sim import SimulatedTransport
     from odometry import ProprioceptiveOdometry
+    from robot_profile import load_robot_profile
 
 ensure_meic_livo()
 from meic_livo.ramp import Ramp, load_route, ZERO  # noqa: E402
@@ -45,7 +48,7 @@ from meic_livo.protocol import Link, Flag, Decoder, READY  # noqa: E402
 from meic_livo.calibration import wrap  # noqa: E402
 
 _livo_root, _livo_ros = resolve_meic_livo()
-CONFIG = _livo_root / "ros/meic_livo/config/ramp.example.yaml"
+CONFIG = Path(os.environ.get("MEIC_RAMP_CONFIG", str(_livo_root / "ros/meic_livo/config/ramp.nuwa_v4.yaml")))
 DT = 0.0025
 CONTROL_EVERY = 8       # 50 Hz
 SCAN_EVERY = 20         # 20 Hz
@@ -135,15 +138,19 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     faults = dict(faults or {})
 
     rng = np.random.default_rng(seed)
+    robot = load_robot_profile()
     route = load_route(CONFIG, "up", training=True)
     ctrl = Ramp(route)
-    model = mj.MjModel.from_xml_string(scene())
+    model = mj.MjModel.from_xml_string(scene(robot))
     data = mj.MjData(model)
     base_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, "base")
-    spawn_at_ramp_bottom(data)
+    spawn_at_ramp_bottom(data, robot)
     mj.mj_step(model, data, nstep=200)
 
-    scanner = scanner_module().Scanner(rng, False)
+    scan_origin = tuple(robot.raw.get("sensors", {}).get("lidar_scan_origin_m", (0.255, 0.0, 0.52)))
+    if os.environ.get("MEIC_SCAN_ORIGIN_Z"):
+        scan_origin = (scan_origin[0], scan_origin[1], float(os.environ["MEIC_SCAN_ORIGIN_Z"]))
+    scanner = scanner_module().Scanner(rng, False, origin=scan_origin)
     transport = SimulatedTransport(
         down_latency=float(faults.get("down_latency_s", 0.006)),
         up_latency=float(faults.get("up_latency_s", 0.006)),
@@ -156,7 +163,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     decoder = Decoder()
 
     odo = ProprioceptiveOdometry(
-        SPAWN, start_yaw=0.0,
+        (float(SPAWN[0]), float(SPAWN[1]), float(robot.base_z)), start_yaw=0.0,
+        wheel_radius=robot.wheel_radius, modules=robot.modules,
         wheel_noise=0.004 if odometry_noise else 0.0,
         gyro_noise=0.0008 if odometry_noise else 0.0,
         seed=seed + 101,
@@ -195,6 +203,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     crash = None
     ctrl_phase_before = None
     action_task = None
+    last_scan_count = 0
 
     def send_command(cmd, now, note=""):
         nonlocal last_reject
@@ -269,7 +278,9 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
         if k % CONTROL_EVERY == 0:
             control_ticks = k // CONTROL_EVERY
             if k % SCAN_EVERY == 0:
-                ctrl.terrain.observe(now, scanner.scan(model, data, scanner_module().Case("up")))
+                pts = scanner.scan(model, data, scanner_module().Case("up"))
+                last_scan_count = int(len(pts))
+                ctrl.terrain.observe(now, pts)
 
             if pose_source == "odometry":
                 last_pose = odo.pose(now, route)
@@ -407,6 +418,9 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 "est": [round(float(x), 4) for x in odo.xyz] if pose_source == "odometry" else None,
                 "truth_x": round(float(data.xpos[base_id][0]), 4),
                 "truth_z": round(float(data.xpos[base_id][2]), 4),
+                "terrain_stamp": (round(float(ctrl.terrain.stamp), 3) if math.isfinite(ctrl.terrain.stamp) else None),
+                "scan_age": (round(float(now - ctrl.terrain.stamp), 3) if math.isfinite(ctrl.terrain.stamp) else None),
+                "scan_points": int(last_scan_count),
             }
             control_records.append(rec)
             if trace_list is not None and (control_ticks % 5 == 0 or ctrl.phase != ctrl_phase_before
@@ -418,7 +432,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 action_task = None
 
         # ---- 物理推进：只吃 MCU 输出（绝不旁路 command）-------------
-        drive(data, mcu.last_cmd)
+        drive(data, mcu.last_cmd, robot)
         mj.mj_step(model, data)
 
         if outcome in ("DONE", "UNCONFIRMED"):

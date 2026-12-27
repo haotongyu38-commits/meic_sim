@@ -12,7 +12,13 @@
     "ros2": null,
     "r9_weights": null,
     "real_urdf": null,
-    "go2_full_assets": null
+    "vehicle_model": {
+      "source_zip": "女娲补天-R1-V4.zip",
+      "zip_sha256": "17500177f2789634636a4fe5cb9b904153aead983861a95d67396bf175d436ee",
+      "vehicle_js_sha256": "9991154e2a20fdc2d4965c872b34272ddb1872ca5ff54b1f1b418de69bc5f158",
+      "urdf": "robots/br_nuwa_v4.urdf",
+      "status": "illustrative_from_vehicle_js"
+    }
   },
   "field_profile": {
     "active": "web_v4",
@@ -40,10 +46,15 @@
       "A7",
       "A8",
       "A9"
-    ]
+    ],
+    "final_after_zip_model": {
+      "run_id": "zip-model-audit-1",
+      "exit_code": 0,
+      "counterexamples": 0
+    }
   },
   "verification": {
-    "run_id": "final-verify-4e7e0f4",
+    "run_id": "zip-model-final",
     "required": [
       "logic",
       "physics"
@@ -59,7 +70,7 @@
       },
       "physics": {
         "status": "PASS",
-        "tests": 51
+        "tests": 55
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -82,11 +93,7 @@
       },
       "localization": {
         "status": "BLOCKED",
-        "reason": "缺 kiss_icp/Go2 场景资产"
-      },
-      "full_go2_field": {
-        "status": "BLOCKED",
-        "reason": "nuwa_robotics 完整资产缺失"
+        "reason": "缺 kiss_icp；BR 定位测试待接新四舵轮 engine"
       },
       "ros": {
         "status": "BLOCKED",
@@ -179,19 +186,26 @@
       "id": "P07",
       "status": "BLOCKED",
       "evidence": [
+        "robots/br_nuwa_v4.urdf",
+        "models/nuwa_r1_v4/PROVENANCE.md",
         "config/robot.profile.yaml",
-        "physim/robot_profile.py"
+        "physim/tests/test_urdf_model.py",
+        "config/ramp.nuwa_v4.yaml"
       ],
       "passed": [
-        "参数化四舵轮 profile",
-        "4 项 profile 测试",
-        "engine 蓝覆盖红/塔顶高度修复代码"
+        "用户 zip 的 vehicle.js→URDF：4 转向/4 轮/升降/伸缩/双夹爪/TCP",
+        "URDF 结构检查 4 项通过",
+        "四舵轮模型替换 Go2、默认几何/轮半径/机构参数均来自 zip",
+        "坡道集成 seed7 DONE",
+        "engine 蓝覆盖红/塔顶高度修复代码仍保留"
       ],
       "blocked": [
-        "实车 URDF",
-        "Go2 资产",
-        "实测摩擦/横向运动"
-      ]
+        "实车 URDF/mesh/惯量/摩擦",
+        "机构物理接触与成功判据",
+        "D455/MID360 外参",
+        "Go2 engine/vision/KISS 旧测试尚未迁到新 BR engine"
+      ],
+      "note": "模型来自用户提供的 Nuwa-R1-V4.zip（vehicle.js 的程序化几何，非实车认证 CAD）"
     },
     {
       "id": "P08",
@@ -235,7 +249,8 @@
       "evidence": [
         "vision/r9_inference.py"
       ],
-      "see": "无权重/torch，无 RGB-D PnP/TCP 对准"
+      "see": "无权重/torch，无 RGB-D PnP/TCP 对准",
+      "note": "R9 权重用户后续发送；当前先用新四舵轮模型，旧 Go2-based vision test 待迁"
     },
     {
       "id": "P11",
@@ -304,5 +319,28 @@
       ]
     }
   ],
-  "next_command": "./scripts/sim.sh verify --run-id next-verify"
+  "next_command": "./scripts/sim.sh verify --run-id next-verify",
+  "vehicle_model_update": {
+    "date": "2026-12-27 晚",
+    "active_profile": "br_nuwa_v4_zip",
+    "go2_profile_removed": true,
+    "go2_verify_group_removed": true,
+    "wheel_radius_m": 0.054,
+    "module_spacing_m": 0.21,
+    "joints": {
+      "steer": 4,
+      "wheel": 4,
+      "lift": 1,
+      "reach": 1,
+      "jaw": 2
+    },
+    "tcp_zero_xyz_m": [
+      0.065,
+      0.0,
+      0.124
+    ],
+    "total_mass_kg_estimated": 36.0,
+    "source_status": "illustrative_from_vehicle_js",
+    "not_a_real_urdf": true
+  }
 }

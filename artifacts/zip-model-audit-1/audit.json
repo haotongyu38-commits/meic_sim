@@ -1,0 +1,4353 @@
+{
+  "errors": {},
+  "counterexamples": [],
+  "physics_requested": true,
+  "logic": {
+    "pad0": {
+      "bearing_rad": 2.3042,
+      "distance_m": 4.93,
+      "blocks": null,
+      "caps": null,
+      "visible": false,
+      "state": "unknown",
+      "evidence_age_s": null,
+      "action": "wait"
+    },
+    "pad1": {
+      "bearing_rad": 2.3042,
+      "distance_m": 4.93,
+      "blocks": null,
+      "caps": null,
+      "visible": false,
+      "state": "unknown",
+      "evidence_age_s": null,
+      "action": "wait"
+    },
+    "east": {
+      "id": 1,
+      "level": 1,
+      "bearing_rad": 0,
+      "distance_m": 1,
+      "observed_layers": [],
+      "visible": true,
+      "occluded": false,
+      "state": "visible",
+      "evidence_age_s": 0
+    },
+    "t05": {
+      "actual": 8,
+      "wanted": 8,
+      "reachable": "slice_of_legal_match",
+      "mutations": [
+        {
+          "op": "place_br",
+          "side": "red",
+          "x": -2.1,
+          "z": 0.5,
+          "upper": true,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "op": "template",
+          "id": "t05",
+          "evidence": {
+            "emptyTower": 0
+          }
+        },
+        {
+          "op": "template_evidence",
+          "id": "t05",
+          "evidence": {
+            "remaining_s": 8,
+            "cargo": [
+              "block"
+            ],
+            "empty_level1": [
+              0
+            ]
+          }
+        }
+      ],
+      "implemented": true
+    },
+    "t12": {
+      "actual": null,
+      "wanted": 25,
+      "reachable": "unsupported_template",
+      "implemented": false
+    },
+    "logic_comparison": {
+      "n": 100,
+      "mean_delta": -24.95,
+      "sd": 75.473,
+      "ci95": 14.793,
+      "wins": {
+        "baseline": 5,
+        "greedy": 23,
+        "draw": 72
+      },
+      "same_first_decision": 97,
+      "same_first_rate": 0.97,
+      "mean_score_delta": {
+        "baseline": -15.55,
+        "greedy": 9.4
+      },
+      "violations": 0,
+      "conclusion": "greedy 显著占优",
+      "all_first_inputs_equal": true
+    },
+    "generated": {
+      "generated": 100,
+      "over": 0,
+      "noDecision": 0,
+      "validForks": 800,
+      "changed": 0,
+      "oppChanged": 0,
+      "padChanged": 0,
+      "trials": 800,
+      "locks": 0,
+      "unique": 99,
+      "skipped": 0,
+      "retried": 3,
+      "wrongTime": 0
+    },
+    "field": [
+      [
+        -3.5,
+        -2.55,
+        0.15
+      ],
+      [
+        -3.5,
+        -2.25,
+        0.3
+      ],
+      [
+        -3.5,
+        -1.65,
+        0.6
+      ],
+      [
+        -3.5,
+        1,
+        0.2914285714285714
+      ],
+      [
+        -1.65,
+        0,
+        0.6
+      ],
+      [
+        1.65,
+        0,
+        0.6
+      ],
+      [
+        3.5,
+        -2.55,
+        0.15
+      ],
+      [
+        3.5,
+        1,
+        0.2914285714285714
+      ]
+    ]
+  },
+  "serial": {
+    "status_seq": [
+      0,
+      1,
+      2
+    ],
+    "accepted": [
+      true,
+      true,
+      true
+    ],
+    "lift_capable": false,
+    "success_after_one_execute": false,
+    "output": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "collision": [
+    {
+      "x": -3.5,
+      "y": -2.55,
+      "js_m": 0.15,
+      "xml_m": 0.15,
+      "delta_mm": 0.0,
+      "geom": "red_ground_step_3_solid_collision_0"
+    },
+    {
+      "x": -3.5,
+      "y": -2.25,
+      "js_m": 0.3,
+      "xml_m": 0.3,
+      "delta_mm": -0.0,
+      "geom": "red_ground_step_2_solid_collision_0"
+    },
+    {
+      "x": -3.5,
+      "y": -1.65,
+      "js_m": 0.6,
+      "xml_m": 0.6,
+      "delta_mm": -0.0,
+      "geom": "red_transfer_solid_collision_0"
+    },
+    {
+      "x": -3.5,
+      "y": 1,
+      "js_m": 0.29143,
+      "xml_m": 0.29317,
+      "delta_mm": 1.74,
+      "geom": "red_ramp_solid_collision_0"
+    },
+    {
+      "x": -1.65,
+      "y": 0,
+      "js_m": 0.6,
+      "xml_m": 0.6,
+      "delta_mm": -0.0,
+      "geom": "l1_red_solid_collision_0"
+    },
+    {
+      "x": 1.65,
+      "y": 0,
+      "js_m": 0.6,
+      "xml_m": 0.6,
+      "delta_mm": -0.0,
+      "geom": "l1_blue_solid_collision_0"
+    },
+    {
+      "x": 3.5,
+      "y": -2.55,
+      "js_m": 0.15,
+      "xml_m": 0.15,
+      "delta_mm": 0.0,
+      "geom": "blue_ground_step_3_solid_collision_0"
+    },
+    {
+      "x": 3.5,
+      "y": 1,
+      "js_m": 0.29143,
+      "xml_m": 0.29317,
+      "delta_mm": 1.74,
+      "geom": "blue_ramp_solid_collision_0"
+    }
+  ],
+  "slope": {
+    "mujoco": "3.14.0",
+    "normal": {
+      "outcome": "DONE",
+      "reason": "",
+      "phase": "DONE",
+      "x": 3.9689885918734613,
+      "z": 0.7349790255792517,
+      "base_z": 0.7349790255792517,
+      "truth_xyz": [
+        3.9689885918734613,
+        -0.000747768750674608,
+        0.7349790255792517
+      ],
+      "estimate_xyz": [
+        3.981030542453765,
+        -4.82700637362509e-06,
+        0.7372127900914742
+      ],
+      "estimate_error_m": 0.012269891609544408,
+      "pose_source": "odometry",
+      "action_success": false,
+      "mcu_status": 0,
+      "mcu_task": 0,
+      "mcu_fault": 0,
+      "mcu_status_seq": 1015,
+      "last_ctrl_flag": 0,
+      "max_s": 3.969212022886728,
+      "max_truth_x": 3.969212022886728,
+      "fault_first_t": null,
+      "fault_first_x": null,
+      "post_fault_travel_m": null,
+      "final_speed": 1.0341241064221185e-11,
+      "final_pitch": 5.522257207635051e-14,
+      "mcu_events": [
+        {
+          "t": 13.307500000000001,
+          "seq": 27621,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.3275,
+          "seq": 27622,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.3475,
+          "seq": 27623,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.3675,
+          "seq": 27624,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.387500000000001,
+          "seq": 27625,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.4075,
+          "seq": 27626,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.4275,
+          "seq": 27627,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.4475,
+          "seq": 27628,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.467500000000001,
+          "seq": 27629,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.4875,
+          "seq": 27630,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.5075,
+          "seq": 27631,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.5275,
+          "seq": 27632,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.5475,
+          "seq": 27633,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.5675,
+          "seq": 27634,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.5875,
+          "seq": 27635,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.6075,
+          "seq": 27636,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.6275,
+          "seq": 27637,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.6475,
+          "seq": 27638,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.6675,
+          "seq": 27639,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.6875,
+          "seq": 27640,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.7075,
+          "seq": 27641,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.727500000000001,
+          "seq": 27642,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.7475,
+          "seq": 27643,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.7675,
+          "seq": 27644,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.7875,
+          "seq": 27645,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.807500000000001,
+          "seq": 27646,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.8275,
+          "seq": 27647,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.8475,
+          "seq": 27648,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.8675,
+          "seq": 27649,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.887500000000001,
+          "seq": 27650,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.9075,
+          "seq": 27651,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.9275,
+          "seq": 27652,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.9475,
+          "seq": 27653,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.967500000000001,
+          "seq": 27654,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 13.9875,
+          "seq": 27655,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.0075,
+          "seq": 27656,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.0275,
+          "seq": 27657,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.0475,
+          "seq": 27658,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.0675,
+          "seq": 27659,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.0875,
+          "seq": 27660,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.1075,
+          "seq": 27661,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.1275,
+          "seq": 27662,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.1475,
+          "seq": 27663,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.1675,
+          "seq": 27664,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.1875,
+          "seq": 27665,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.2075,
+          "seq": 27666,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.227500000000001,
+          "seq": 27667,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.2475,
+          "seq": 27668,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.2675,
+          "seq": 27669,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.2875,
+          "seq": 27670,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.307500000000001,
+          "seq": 27671,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.3275,
+          "seq": 27672,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.3475,
+          "seq": 27673,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.3675,
+          "seq": 27674,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.387500000000001,
+          "seq": 27675,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.4075,
+          "seq": 27676,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.4275,
+          "seq": 27677,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.4475,
+          "seq": 27678,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.467500000000001,
+          "seq": 27679,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.4875,
+          "seq": 27680,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.5075,
+          "seq": 27681,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.5275,
+          "seq": 27682,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.5475,
+          "seq": 27683,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.5675,
+          "seq": 27684,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.5875,
+          "seq": 27685,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.6075,
+          "seq": 27686,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.6275,
+          "seq": 27687,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.6475,
+          "seq": 27688,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.6675,
+          "seq": 27689,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.6875,
+          "seq": 27690,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.7075,
+          "seq": 27691,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.727500000000001,
+          "seq": 27692,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.7475,
+          "seq": 27693,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.7675,
+          "seq": 27694,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.7875,
+          "seq": 27695,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.807500000000001,
+          "seq": 27696,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.8275,
+          "seq": 27697,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.8475,
+          "seq": 27698,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.8675,
+          "seq": 27699,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.887500000000001,
+          "seq": 27700,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.9075,
+          "seq": 27701,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.9275,
+          "seq": 27702,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.9475,
+          "seq": 27703,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.967500000000001,
+          "seq": 27704,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 14.9875,
+          "seq": 27705,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.0075,
+          "seq": 27706,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.0275,
+          "seq": 27707,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.0475,
+          "seq": 27708,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.0675,
+          "seq": 27709,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.0875,
+          "seq": 27710,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.1075,
+          "seq": 27711,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.1275,
+          "seq": 27712,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.1475,
+          "seq": 27713,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.1675,
+          "seq": 27714,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.1875,
+          "seq": 27715,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.32,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.2075,
+          "seq": 27716,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.317,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.227500000000001,
+          "seq": 27717,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.31,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.2475,
+          "seq": 27718,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.303,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.2675,
+          "seq": 27719,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.296,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.2875,
+          "seq": 27720,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.288,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.307500000000001,
+          "seq": 27721,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.281,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.3275,
+          "seq": 27722,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.274,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.3475,
+          "seq": 27723,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.267,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.3675,
+          "seq": 27724,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.26,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.387500000000001,
+          "seq": 27725,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.253,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.4075,
+          "seq": 27726,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.245,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.4275,
+          "seq": 27727,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.238,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.4475,
+          "seq": 27728,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.231,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.467500000000001,
+          "seq": 27729,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.224,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.4875,
+          "seq": 27730,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.217,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.5075,
+          "seq": 27731,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.209,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.5275,
+          "seq": 27732,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.202,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.5475,
+          "seq": 27733,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.195,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.5675,
+          "seq": 27734,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.5875,
+          "seq": 27735,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.6075,
+          "seq": 27736,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.6275,
+          "seq": 27737,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.6475,
+          "seq": 27738,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.6675,
+          "seq": 27739,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.6875,
+          "seq": 27740,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.7075,
+          "seq": 27741,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.727500000000001,
+          "seq": 27742,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.7475,
+          "seq": 27743,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.7675,
+          "seq": 27744,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.7875,
+          "seq": 27745,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.807500000000001,
+          "seq": 27746,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.8275,
+          "seq": 27747,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.8475,
+          "seq": 27748,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.8675,
+          "seq": 27749,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.887500000000001,
+          "seq": 27750,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.9075,
+          "seq": 27751,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.9275,
+          "seq": 27752,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.9475,
+          "seq": 27753,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.967500000000001,
+          "seq": 27754,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 15.9875,
+          "seq": 27755,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.0075,
+          "seq": 27756,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.0275,
+          "seq": 27757,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.0475,
+          "seq": 27758,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.067500000000003,
+          "seq": 27759,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.0875,
+          "seq": 27760,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.1075,
+          "seq": 27761,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.127499999999998,
+          "seq": 27762,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.1475,
+          "seq": 27763,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.1675,
+          "seq": 27764,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.1875,
+          "seq": 27765,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.2075,
+          "seq": 27766,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.2275,
+          "seq": 27767,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.247500000000002,
+          "seq": 27768,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.2675,
+          "seq": 27769,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.2875,
+          "seq": 27770,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.3075,
+          "seq": 27771,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.3275,
+          "seq": 27772,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.3475,
+          "seq": 27773,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.3675,
+          "seq": 27774,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.387500000000003,
+          "seq": 27775,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.4075,
+          "seq": 27776,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.427500000000002,
+          "seq": 27777,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.447499999999998,
+          "seq": 27778,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.4675,
+          "seq": 27779,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.4875,
+          "seq": 27780,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.5075,
+          "seq": 27781,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.5275,
+          "seq": 27782,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.5475,
+          "seq": 27783,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.567500000000003,
+          "seq": 27784,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.5875,
+          "seq": 27785,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.6075,
+          "seq": 27786,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.627499999999998,
+          "seq": 27787,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.6475,
+          "seq": 27788,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.6675,
+          "seq": 27789,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.6875,
+          "seq": 27790,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.7075,
+          "seq": 27791,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.7275,
+          "seq": 27792,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.747500000000002,
+          "seq": 27793,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.7675,
+          "seq": 27794,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.7875,
+          "seq": 27795,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.8075,
+          "seq": 27796,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.8275,
+          "seq": 27797,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.8475,
+          "seq": 27798,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.8675,
+          "seq": 27799,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.887500000000003,
+          "seq": 27800,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.9075,
+          "seq": 27801,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.927500000000002,
+          "seq": 27802,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.947499999999998,
+          "seq": 27803,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.9675,
+          "seq": 27804,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 16.9875,
+          "seq": 27805,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.0075,
+          "seq": 27806,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.0275,
+          "seq": 27807,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.0475,
+          "seq": 27808,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.0675,
+          "seq": 27809,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.0875,
+          "seq": 27810,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.1075,
+          "seq": 27811,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.1275,
+          "seq": 27812,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.1475,
+          "seq": 27813,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.1675,
+          "seq": 27814,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.1875,
+          "seq": 27815,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.2075,
+          "seq": 27816,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.2275,
+          "seq": 27817,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.2475,
+          "seq": 27818,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.267500000000002,
+          "seq": 27819,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.2875,
+          "seq": 27820,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.3075,
+          "seq": 27821,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.3275,
+          "seq": 27822,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.3475,
+          "seq": 27823,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.3675,
+          "seq": 27824,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.3875,
+          "seq": 27825,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.4075,
+          "seq": 27826,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.427500000000002,
+          "seq": 27827,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.4475,
+          "seq": 27828,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.4675,
+          "seq": 27829,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.4875,
+          "seq": 27830,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.5075,
+          "seq": 27831,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.5275,
+          "seq": 27832,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.5475,
+          "seq": 27833,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.5675,
+          "seq": 27834,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.5875,
+          "seq": 27835,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.6075,
+          "seq": 27836,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.6275,
+          "seq": 27837,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.6475,
+          "seq": 27838,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.6675,
+          "seq": 27839,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.6875,
+          "seq": 27840,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.7075,
+          "seq": 27841,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.7275,
+          "seq": 27842,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.7475,
+          "seq": 27843,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.767500000000002,
+          "seq": 27844,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.7875,
+          "seq": 27845,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.8075,
+          "seq": 27846,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.8275,
+          "seq": 27847,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.8475,
+          "seq": 27848,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.8675,
+          "seq": 27849,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.8875,
+          "seq": 27850,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.9075,
+          "seq": 27851,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.927500000000002,
+          "seq": 27852,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.9475,
+          "seq": 27853,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.9675,
+          "seq": 27854,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 17.9875,
+          "seq": 27855,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.0075,
+          "seq": 27856,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.0275,
+          "seq": 27857,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.0475,
+          "seq": 27858,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.0675,
+          "seq": 27859,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.087500000000002,
+          "seq": 27860,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.1075,
+          "seq": 27861,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.1275,
+          "seq": 27862,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.1475,
+          "seq": 27863,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.1675,
+          "seq": 27864,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.1875,
+          "seq": 27865,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.2075,
+          "seq": 27866,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.2275,
+          "seq": 27867,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.2475,
+          "seq": 27868,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.267500000000002,
+          "seq": 27869,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.2875,
+          "seq": 27870,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.3075,
+          "seq": 27871,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.3275,
+          "seq": 27872,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.3475,
+          "seq": 27873,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.3675,
+          "seq": 27874,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.3875,
+          "seq": 27875,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.4075,
+          "seq": 27876,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.427500000000002,
+          "seq": 27877,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.4475,
+          "seq": 27878,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.4675,
+          "seq": 27879,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.4875,
+          "seq": 27880,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.5075,
+          "seq": 27881,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.5275,
+          "seq": 27882,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.5475,
+          "seq": 27883,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.5675,
+          "seq": 27884,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.587500000000002,
+          "seq": 27885,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.6075,
+          "seq": 27886,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.6275,
+          "seq": 27887,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.6475,
+          "seq": 27888,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.6675,
+          "seq": 27889,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.6875,
+          "seq": 27890,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.7075,
+          "seq": 27891,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.7275,
+          "seq": 27892,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.7475,
+          "seq": 27893,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.767500000000002,
+          "seq": 27894,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.7875,
+          "seq": 27895,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.8075,
+          "seq": 27896,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.8275,
+          "seq": 27897,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.8475,
+          "seq": 27898,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.8675,
+          "seq": 27899,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.8875,
+          "seq": 27900,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.9075,
+          "seq": 27901,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.927500000000002,
+          "seq": 27902,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.9475,
+          "seq": 27903,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.9675,
+          "seq": 27904,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 18.9875,
+          "seq": 27905,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.0075,
+          "seq": 27906,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.0275,
+          "seq": 27907,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.0475,
+          "seq": 27908,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.0675,
+          "seq": 27909,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.087500000000002,
+          "seq": 27910,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.1075,
+          "seq": 27911,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.1275,
+          "seq": 27912,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.1475,
+          "seq": 27913,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.1675,
+          "seq": 27914,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.1875,
+          "seq": 27915,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.2075,
+          "seq": 27916,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.2275,
+          "seq": 27917,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.2475,
+          "seq": 27918,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.267500000000002,
+          "seq": 27919,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.2875,
+          "seq": 27920,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.3075,
+          "seq": 27921,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.3275,
+          "seq": 27922,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.3475,
+          "seq": 27923,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.3675,
+          "seq": 27924,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.3875,
+          "seq": 27925,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.4075,
+          "seq": 27926,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.427500000000002,
+          "seq": 27927,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.4475,
+          "seq": 27928,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.4675,
+          "seq": 27929,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.4875,
+          "seq": 27930,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.5075,
+          "seq": 27931,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.5275,
+          "seq": 27932,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.5475,
+          "seq": 27933,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.5675,
+          "seq": 27934,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.587500000000002,
+          "seq": 27935,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.6075,
+          "seq": 27936,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.6275,
+          "seq": 27937,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.6475,
+          "seq": 27938,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.6675,
+          "seq": 27939,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.6875,
+          "seq": 27940,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.7075,
+          "seq": 27941,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.7275,
+          "seq": 27942,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.19,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.7475,
+          "seq": 27943,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.189,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.767500000000002,
+          "seq": 27944,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.183,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.7875,
+          "seq": 27945,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.177,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.8075,
+          "seq": 27946,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.171,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.8275,
+          "seq": 27947,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.166,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.8475,
+          "seq": 27948,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.161,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.8675,
+          "seq": 27949,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.156,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.8875,
+          "seq": 27950,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.151,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.9075,
+          "seq": 27951,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.146,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.927500000000002,
+          "seq": 27952,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.141,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.9475,
+          "seq": 27953,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.137,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.9675,
+          "seq": 27954,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.133,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 19.9875,
+          "seq": 27955,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.129,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.0075,
+          "seq": 27956,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.124,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.0275,
+          "seq": 27957,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.121,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.0475,
+          "seq": 27958,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.117,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.0675,
+          "seq": 27959,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.113,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.087500000000002,
+          "seq": 27960,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.109,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.1075,
+          "seq": 27961,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.106,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.1275,
+          "seq": 27962,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.103,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.1475,
+          "seq": 27963,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.099,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.1675,
+          "seq": 27964,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.096,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.1875,
+          "seq": 27965,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.093,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.2075,
+          "seq": 27966,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.09,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.2275,
+          "seq": 27967,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.088,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.2475,
+          "seq": 27968,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.085,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.267500000000002,
+          "seq": 27969,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.082,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.2875,
+          "seq": 27970,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.079,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.3075,
+          "seq": 27971,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.077,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.3275,
+          "seq": 27972,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.075,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.3475,
+          "seq": 27973,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.072,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.3675,
+          "seq": 27974,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.07,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.3875,
+          "seq": 27975,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.068,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.4075,
+          "seq": 27976,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.066,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.427500000000002,
+          "seq": 27977,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.063,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.4475,
+          "seq": 27978,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.062,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.4675,
+          "seq": 27979,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.06,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.4875,
+          "seq": 27980,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.058,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.5075,
+          "seq": 27981,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.056,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.5275,
+          "seq": 27982,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.5475,
+          "seq": 27983,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.5675,
+          "seq": 27984,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.587500000000002,
+          "seq": 27985,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.6075,
+          "seq": 27986,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.6275,
+          "seq": 27987,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.6475,
+          "seq": 27988,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.6675,
+          "seq": 27989,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.6875,
+          "seq": 27990,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.7075,
+          "seq": 27991,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.7275,
+          "seq": 27992,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.7475,
+          "seq": 27993,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.767500000000002,
+          "seq": 27994,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.7875,
+          "seq": 27995,
+          "flag": 4,
+          "task": 0,
+          "vx": 0.055,
+          "vy": 0.0,
+          "bits": 49,
+          "kind": "control"
+        },
+        {
+          "t": 20.8075,
+          "seq": 27996,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.8275,
+          "seq": 27997,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.8475,
+          "seq": 27998,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.8675,
+          "seq": 27999,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.8875,
+          "seq": 28000,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.9075,
+          "seq": 28001,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.927500000000002,
+          "seq": 28002,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.9475,
+          "seq": 28003,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.9675,
+          "seq": 28004,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 20.9875,
+          "seq": 28005,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.0075,
+          "seq": 28006,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.0275,
+          "seq": 28007,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.0475,
+          "seq": 28008,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.0675,
+          "seq": 28009,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.087500000000002,
+          "seq": 28010,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.1075,
+          "seq": 28011,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.1275,
+          "seq": 28012,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.1475,
+          "seq": 28013,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.1675,
+          "seq": 28014,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.1875,
+          "seq": 28015,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.2075,
+          "seq": 28016,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.2275,
+          "seq": 28017,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.2475,
+          "seq": 28018,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.267500000000002,
+          "seq": 28019,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        },
+        {
+          "t": 21.2875,
+          "seq": 28020,
+          "flag": 0,
+          "task": 0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "bits": 2,
+          "kind": "control"
+        }
+      ],
+      "transport_stats": {
+        "down_sent": 1016,
+        "down_dropped": 0,
+        "up_sent": 1015,
+        "up_dropped": 0,
+        "down_delivered": 1015,
+        "up_delivered": 1015,
+        "corrupt_injected": 0,
+        "duplicates_injected": 0,
+        "late_injected": 0
+      },
+      "link_error": null,
+      "last_reject": null,
+      "send_reject": null,
+      "trace": null,
+      "trace_len": 1016,
+      "elapsed_sim_s": 20.802500000001416,
+      "scan_stamp": 21.3,
+      "report_count": 119
+    },
+    "drop_all": {
+      "outcome": "TIMEOUT",
+      "reason": "max_time_reached",
+      "phase": "WAIT",
+      "x": -0.4999999999990854,
+      "z": 0.11997902557924975,
+      "base_z": 0.11997902557924975,
+      "truth_xyz": [
+        -0.4999999999990854,
+        -2.5161955812131136e-14,
+        0.11997902557924975
+      ],
+      "estimate_xyz": [
+        -0.5009484476374674,
+        -8.909325884341631e-08,
+        0.12100001724713942
+      ],
+      "estimate_error_m": 0.0013935483187138113,
+      "pose_source": "odometry",
+      "action_success": false,
+      "mcu_status": 0,
+      "mcu_task": 0,
+      "mcu_fault": 0,
+      "mcu_status_seq": 0,
+      "last_ctrl_flag": 0,
+      "max_s": 0.0,
+      "max_truth_x": -0.49999999999902234,
+      "fault_first_t": null,
+      "fault_first_x": null,
+      "post_fault_travel_m": null,
+      "final_speed": 3.0929576191636614e-11,
+      "final_pitch": -3.192470767661404e-12,
+      "mcu_events": [],
+      "transport_stats": {
+        "down_sent": 2400,
+        "down_dropped": 0,
+        "up_sent": 0,
+        "up_dropped": 0,
+        "down_delivered": 2400,
+        "up_delivered": 0,
+        "corrupt_injected": 0,
+        "duplicates_injected": 0,
+        "late_injected": 0
+      },
+      "link_error": null,
+      "last_reject": null,
+      "send_reject": null,
+      "trace": null,
+      "trace_len": 2400,
+      "elapsed_sim_s": 48.499999999992134,
+      "scan_stamp": 48.9,
+      "report_count": 0
+    },
+    "blocked_frames": 2400
+  }
+}

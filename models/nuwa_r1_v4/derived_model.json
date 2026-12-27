@@ -1,0 +1,44 @@
+{
+  "offset_m": 0.21,
+  "wheel_radius_m": 0.054,
+  "deck_height_m": 0.204,
+  "br_crest_m": 0.634,
+  "wheel_width_m": 0.057,
+  "base_length_m": 0.606,
+  "base_width_m": 0.588,
+  "base_height_m": 0.083,
+  "base_link_height_m": 0.121,
+  "lift_min_m": 0.245,
+  "lift_max_m": 1.06,
+  "reach_min_m": 0.065,
+  "reach_max_m": 0.586,
+  "jaw_span_min_m": 0.1,
+  "jaw_span_max_m": 0.175,
+  "jaw_span_initial_m": 0.183,
+  "grip_radius_block_m": 0.175,
+  "grip_radius_cap_m": 0.1,
+  "grip_radius_ball_m": 0.105,
+  "br_cargo_slots": 2,
+  "steer_axes": 4,
+  "wheel_axes": 4,
+  "provenance": {
+    "zip_sha256_expected": "17500177f2789634636a4fe5cb9b904153aead983861a95d67396bf175d436ee",
+    "vehicle_js_sha256": "9991154e2a20fdc2d4965c872b34272ddb1872ca5ff54b1f1b418de69bc5f158",
+    "vehicle_js_sha256_expected": "9991154e2a20fdc2d4965c872b34272ddb1872ca5ff54b1f1b418de69bc5f158",
+    "source_status": "illustrative_from_vehicle_js",
+    "note": "README: 原型 TR 四舵轮 420 mm 间距/54 mm 轮半径参考 app_chassis_data.c；上装、BR 与动作时长为示意；不是实测 CAD。"
+  },
+  "assumptions": {
+    "masses_kg": {
+      "base": 26.0,
+      "wheel_each": 1.0,
+      "steer_each": 0.5,
+      "lift": 2.0,
+      "reach": 1.0,
+      "jaw_each": 0.4,
+      "tcp": 0.2,
+      "total": 36.0
+    },
+    "note": "zip 不含质量/惯量；质量分配为仿真示意值，惯量由盒/圆柱公式估算，不得当实车参数。"
+  }
+}

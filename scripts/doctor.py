@@ -98,14 +98,13 @@ def check_physics():
         return "PASS", "integrated_loop 可导入"
     checks.append(_probe("integrated_loop", loop))
 
-    def go2():
-        try:
-            from physim.engine import PhysicalEngine
-            PhysicalEngine()
-            return "PASS", "nuwa_robotics 完整资产可用"
-        except Exception as exc:  # noqa: BLE001
-            return _missing(f"nuwa_robotics Go2 完整资产不可用: {type(exc).__name__}: {str(exc)[-200:]}")
-    checks.append(_probe("full_go2_field", go2))
+    def nuwa_v4_urdf():
+        from physim.urdf_check import check
+        rep = check()
+        if not rep.get("valid"):
+            return "FAIL", "; ".join(rep.get("errors", [])[:3])
+        return "PASS", f"br_nuwa_v4.urdf joints={rep['joints']['total']} wheel_r={rep['wheel_radius_m']}"
+    checks.append(_probe("nuwa_v4_urdf", nuwa_v4_urdf))
     return checks
 
 

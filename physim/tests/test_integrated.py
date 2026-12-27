@@ -121,7 +121,7 @@ class IntegratedLoop(unittest.TestCase):
         self.assertLess(abs(r["x"] - (-0.5)), 0.005)
 
     def test_disabled_wheel_drive_cannot_move_or_pass(self):
-        with patch("physim.integrated_loop.drive", lambda data, cmd: None):
+        with patch("physim.integrated_loop.drive", lambda data, cmd, *a, **k: None):
             r = _normal()
         self.assertNotEqual(r["outcome"], "DONE")
         self.assertLess(abs(r["x"] - (-0.5)), 0.005)

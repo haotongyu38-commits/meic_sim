@@ -17,12 +17,15 @@ from physim.full_field import scene, drive, spawn_at_ramp_bottom  # noqa: E402
 
 
 class RobotProfileTest(unittest.TestCase):
-    def test_default_profile_is_four_swerve_parametric(self):
+    def test_default_profile_comes_from_nuwa_v4_zip(self):
         p = load_robot_profile()
         self.assertEqual(p.drive, "four_swerve")
         self.assertEqual(len(p.modules), 4)
-        self.assertEqual(p.status, "parametric_sample_unverified")
-        self.assertIsNone(p.urdf, "没有实车文件时不能被标成有 URDF")
+        self.assertEqual(p.status, "illustrative_from_vehicle_js")
+        self.assertEqual(p.urdf, "robots/br_nuwa_v4.urdf")
+        self.assertAlmostEqual(p.wheel_radius, 0.054)
+        self.assertEqual(sorted(tuple(round(v, 3) for v in m) for m in p.modules),
+                         [(-0.21, -0.21), (-0.21, 0.21), (0.21, -0.21), (0.21, 0.21)])
 
     def test_profile_geometry_really_switches_scene(self):
         p = load_robot_profile()

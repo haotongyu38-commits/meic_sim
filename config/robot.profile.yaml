@@ -1,27 +1,40 @@
-# P07 robot_profile（无实车 URDF 时的参数化样车，不是实车实测参数）。
+# P07 robot_profile（2026-12-27 起默认使用用户提供的 Nuwa-R1-V4.zip 里的四舵轮模型）。
+# 来源：models/nuwa_r1_v4/vehicle.js（zip 内 Nuwa-R1/src/vehicle.js，sha256 9991154e...）。
+# README 说明：TR 原型四舵轮间距 420 mm、轮半径 54 mm 来自 app_chassis_data.c；
+# 上装、BR 与动作时长为示意，不是实测 CAD。质量/惯量/夹爪力等未提供，见 derived_model.json。
+# 只保留四舵轮 BR profile（已移除四足参考 profile）。
 schema: meic_sim.robot_profile.v1
-active: br_parametric_v1
+active: br_nuwa_v4_zip
 profiles:
-  br_parametric_v1:
-    robot_id: br_parametric_v1
-    status: parametric_sample_unverified
-    urdf: null
+  br_nuwa_v4_zip:
+    robot_id: br_nuwa_v4_zip
+    status: illustrative_from_vehicle_js
+    urdf: robots/br_nuwa_v4.urdf
     drive: four_swerve
-    modules: [[0.21, 0.185], [0.21, -0.185], [-0.21, 0.185], [-0.21, -0.185]]
-    wheel_radius: 0.065
+    modules: [[0.21, 0.21], [0.21, -0.21], [-0.21, 0.21], [-0.21, -0.21]]
+    wheel_radius: 0.054
+    wheel_width: 0.057
     base_mass: 30.0
     wheel_mass: 1.0
     steer_mass: 0.5
-    base_half_size: [0.298, 0.25, 0.036]
-    base_pos_z: 0.015
+    base_half_size: [0.303, 0.294, 0.0415]
+    base_pos_z: 0.0415
     base_z: 0.121
     wheel_sphere: true
-    sensors: {imu_site: imu, camera: null, lidar: null}
-    mechanisms: {lift: false, gripper: false, climb: false}
-    notes: "复用 meic_livo ramp_mujoco 的四舵轮几何；真实 URDF/网格/惯量/机构未提供。"
-  go2_reference:
-    robot_id: go2_reference
-    status: reference_only_assets_missing
-    drive: quadruped
-    urdf: null
-    notes: "原有 Go2 参考；完整网格/策略未随仓库打包，不可作为四舵轮 BR 验收对象。"
+    sensors:
+      imu_site: imu
+      camera: null
+      lidar: null
+      lidar_scan_origin_m: [0.255, 0.0, 0.20]
+      note: "vehicle.js 没有 MID360 安装位姿；0.20 m 是临时扫描原点（由集成闭环测试使用），不是实测外参。"
+    mechanisms:
+      source: vehicle.js makeLift/makeWheel
+      lift: {min_m: 0.245, max_m: 1.06}
+      reach: {min_m: 0.065, max_m: 0.586}
+      jaw_span: {min_m: 0.10, max_m: 0.175, initial_m: 0.183}
+      grip_radius: {block_m: 0.175, cap_m: 0.10, ball_m: 0.105}
+      cargo_slots: 2
+      lift_capable: false
+      gripper_capable: false
+      note: "机构几何/行程来自 zip 的示意模型；尚未接入真实接触、力反馈和成功判据。"
+    notes: "四舵轮、轮半径、升降/伸缩/夹爪行程来自 Nuwa-R1-V4.zip 的 vehicle.js；不是实车 URDF。"

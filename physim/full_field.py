@@ -10,8 +10,14 @@ import math
 import mujoco as mj
 import numpy as np
 
-MODULES = [(x, y) for x in (.21, -.21) for y in (.185, -.185)]
-RADIUS = 0.065
+try:  # 包内 import
+    from .robot_profile import load_robot_profile
+except ImportError:  # audit / 直接 sys.path
+    from robot_profile import load_robot_profile
+
+PROFILE = load_robot_profile()
+MODULES = PROFILE.modules
+RADIUS = PROFILE.wheel_radius
 RUN, RISE = 3.5, 0.6
 ANGLE = math.atan2(RISE, RUN)
 DT = 0.0025
@@ -25,11 +31,7 @@ def _box(name, pos, size, angle=0.0, rgba="0.5 0.5 0.55 1"):
 
 def scene(profile=None):
     """全场地：地面 + 坡道 + L1 平台 + L2 平台 + 三级入口阶梯（x 沿坡道方向）。"""
-    try:
-        from .robot_profile import load_robot_profile
-    except ImportError:  # audit / 直接落到 sys.path 的 exec 场景
-        from robot_profile import load_robot_profile
-    p = profile or load_robot_profile()
+    p = profile or PROFILE
     modules_list = p.modules
     radius = p.wheel_radius
     terrain = ''
@@ -98,8 +100,9 @@ def drive(data, command, profile=None):
         data.ctrl[2 * i + 1] = (u * math.cos(actual) + v * math.sin(actual)) / radius
 
 
-def spawn_at_ramp_bottom(data):
-    data.qpos[:7] = [-0.5, 0.0, 0.121, 1, 0, 0, 0]  # 坡底，朝 +x（参数化起点锚点）
+def spawn_at_ramp_bottom(data, profile=None):
+    p = profile or PROFILE
+    data.qpos[:7] = [-0.5, 0.0, float(p.base_z), 1, 0, 0, 0]  # 坡底，朝 +x（参数化起点锚点）
 
 
 def main():

@@ -1,0 +1,24 @@
+{
+  "run_id": "zip-model-audit-1",
+  "kind": "audit-after-zip-model",
+  "command": "python tools/meic_sim_audit.py . --seeds 100",
+  "exit_code": 0,
+  "counterexamples": [],
+  "errors": {},
+  "inputs": {
+    "audit_script_sha256": "f2d05dc19cb435b153985f0ac6db73e4c48b94d670aa50f4a1678b6f0a516bd5",
+    "seeds": 100
+  },
+  "git_commit": "4d665266e4414962af80a360978298248da3b63d",
+  "note": "工作树修改尚未提交；模型=Nuwa-R1-V4.zip vehicle.js 派生的 br_nuwa_v4_zip",
+  "environment": {
+    "platform": "macOS 15.3.1 arm64",
+    "mujoco": "3.14.0"
+  },
+  "config_fingerprints": {
+    "field.yaml": "4ef7e16c75c99bc30110b529524cf9549b0f7d15d7d93f3955a0a62979b31553",
+    "robot.profile.yaml": "a5dcce7b65aaa78377fb57eb77a73bf1635db3398a5a3015a3e9916352cd2517",
+    "urdf": "202d4c94508ec2d61566a9c936838722eb37b5cdf7da999eb0bf5ca54669971f",
+    "ramp.nuwa_v4.yaml": "8424cb1eae03e652cc235a354b256d686c09191ab258ca6e8c71b2a7f053523c"
+  }
+}

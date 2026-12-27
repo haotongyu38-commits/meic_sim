@@ -71,7 +71,8 @@ def _groups():
                  "cmd": [PY, "-m", "unittest", "physim.tests.test_mcu", "physim.tests.test_closed_loop",
                          "physim.tests.test_full_field", "physim.tests.test_integrated",
                          "physim.tests.test_field_consistency", "physim.tests.test_robot_profile",
-                         "physim.tests.test_sensor_clock", "localization.test_metrics"],
+                         "physim.tests.test_sensor_clock", "localization.test_metrics",
+                         "physim.tests.test_urdf_model"],
                  "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5},
             ],
         },
@@ -107,15 +108,8 @@ def _groups():
         {
             "name": "localization", "required": False,
             "available": lambda: _has_python("import kiss_icp"),
-            "blocked_reason": "缺 kiss_icp 或 Go2 场景资产",
+            "blocked_reason": "缺 kiss_icp；BR 定位测试待接新四舵轮 engine",
             "commands": [{"label": "kiss_icp", "cmd": [PY, "-m", "unittest", "localization.kiss_icp_test"],
-                          "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 1}],
-        },
-        {
-            "name": "full_go2_field", "required": False,
-            "available": lambda: _has_python("from physim.engine import PhysicalEngine; PhysicalEngine()"),
-            "blocked_reason": "nuwa_robotics 完整 Go2 资产/场景缺失（仓库仅打包 3 个文件）",
-            "commands": [{"label": "engine", "cmd": [PY, "-m", "unittest", "physim.tests.test_engine"],
                           "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 1}],
         },
         {

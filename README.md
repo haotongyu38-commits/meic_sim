@@ -6,7 +6,7 @@
 **先看 [docs/STATUS.md](docs/STATUS.md)**：那里按 `MEIC_SIM_FINAL.md` 的 P00–P15 记录实际
 命令、结果、失败原因、未完成项。摘要：[docs/ACCEPTANCE.json](docs/ACCEPTANCE.json)。
 
-> 本机验收环境是 macOS，**没有 ROS 2、R9 权重、完整 Go2 资产、实车 URDF 或真实串口**。
+> 本机验收环境是 macOS，**没有 ROS 2、R9 权重或真实串口；当前 URDF 来自你提供的 Nuwa-R1-V4.zip 的示意模型，不是实车实测 CAD**。
 > 本仓库没有实车验证结论；未运行项标 BLOCKED。查看 [docs/BASELINE.md](docs/BASELINE.md)
 > 了解来源版本 `c8f760e` 的 9 个反例和整改结果。
 
@@ -116,11 +116,18 @@ artifacts/              每次运行 manifest/日志/测试结果（本地证据
   `scripts/generate_field.py` 从 active profile 生成 `Nuwa-R1/src/field.generated.js` 与
   `nuwa_robotics/mujoco/nuwa_go2_field.xml` 地形几何（幂等）。
   原 XML 保存在 `nuwa_go2_field.xml_field_baked.xml` 仅对照。详见 [docs/FIELD_REVIEW.md](docs/FIELD_REVIEW.md)。
-- `config/robot.profile.yaml`：`br_parametric_v1`（四舵轮、3 个参数化轮/质量/尺寸、IMU site）
-  或 `go2_reference`；**当前没有实车 URDF，`urdf: null`**。切换 profile：`full_field.scene(profile=...)`
-  / `drive(data, cmd, profile)`；独立检查器可看 `robot_profile.py`。
+- `config/robot.profile.yaml` 的 active profile 是 **`br_nuwa_v4_zip`**，来自用户提供的
+  `女娲补天-R1-V4.zip` → `Nuwa-R1/src/vehicle.js`：四舵轮 ±0.21 m、轮半径 0.054 m、
+  base 约 0.606×0.588 m、升降 0.245–1.06 m、伸缩 0.065–0.586 m、双夹爪 0.10–0.175 m。
+  Go2 四足 profile 已移除，不再进入任何 active 模型/验收入口。
+- `robots/br_nuwa_v4.urdf` 由 `scripts/import_nuwa_v4_model.py` 生成（13 个关节：4 转向 +
+  4 轮 + 升降 + 伸缩 + 双夹爪 + 固定 TCP；质量/惯量为仿真估算，`source: illustrative_from_vehicle_js`）。
+  检查器：`.venv/bin/python -m physim.urdf_check --json`；来源与限制：
+  [models/nuwa_r1_v4/PROVENANCE.md](models/nuwa_r1_v4/PROVENANCE.md)。
 - 环境变量：`MEIC_LIVO_ROOT`、`MEIC_R9_DIR`、`MEIC_NUWA_ROOT`、`MEIC_PYTHON`、`MEIC_NODE`。
-- 场地数据与 Go2 完整资产不在仓库内；Go2 测试在本机 BLOCKED。
+- 四舵轮坡道集成闭环使用 `meic_livo/ros/meic_livo/config/ramp.nuwa_v4.yaml`（按 zip 模型包络
+  length/breadth/height = 0.66/0.62/0.65 m）；扫描原点在 body 上方 0.20 m 是临时仿真安装，
+  不是实测外参。旧 `full_go2_field` 验收组已删除。
 
 ## 实现事实（与旧 README 不同、已修复）
 
