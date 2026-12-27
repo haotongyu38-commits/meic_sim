@@ -54,7 +54,7 @@ meic_setup_node() {
     export MEIC_NODE_SHIM_DIR="$shim"
     export PATH="$shim:$PATH"
   fi
-  echo "[meic] node=$n (v$major)"
+  echo "[meic] node=$n (v$major)" >&2
   return 0
 }
 

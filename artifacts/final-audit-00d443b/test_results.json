@@ -1,0 +1,43 @@
+{
+  "counterexamples_total": 0,
+  "logic_generated": {
+    "generated": 100,
+    "over": 0,
+    "noDecision": 0,
+    "validForks": 800,
+    "changed": 0,
+    "oppChanged": 0,
+    "padChanged": 0,
+    "trials": 800,
+    "locks": 0,
+    "unique": 99,
+    "skipped": 0,
+    "retried": 3,
+    "wrongTime": 0
+  },
+  "slope": {
+    "normal": "DONE",
+    "normal_x": 3.9712715954699576,
+    "drop_all": "TIMEOUT",
+    "blocked_frames": 2400
+  },
+  "serial": {
+    "status_seq": [
+      0,
+      1,
+      2
+    ],
+    "accepted": [
+      true,
+      true,
+      true
+    ],
+    "lift_capable": false,
+    "success_after_one_execute": false,
+    "output": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

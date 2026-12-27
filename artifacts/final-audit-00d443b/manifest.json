@@ -1,0 +1,28 @@
+{
+  "run_id": "final-audit-00d443b",
+  "kind": "audit-final-postcommit",
+  "command": "./scripts/sim.sh audit --seeds 100",
+  "exit_code": 0,
+  "counterexamples": [],
+  "errors": {},
+  "inputs": {
+    "audit_script_sha256": "f2d05dc19cb435b153985f0ac6db73e4c48b94d670aa50f4a1678b6f0a516bd5",
+    "seeds": 100
+  },
+  "artifacts": {
+    "audit_json_sha256": "10f2400422d00a0ada2cec03f4ae3ee2a6d13ac453f2b4806b17e6c603732aee",
+    "audit_stderr_sha256": "1ea6ce239a22848678629b446703a7cc6c94b9d70142ce554828006f842b81c5"
+  },
+  "git_commit": "00d443be71a9b04fc77e9535728bbb513e0893ba",
+  "environment": {
+    "platform": "macOS 15.3.1 arm64",
+    "python": "3.13.5",
+    "mujoco": "3.14.0",
+    "node": "24.22.3"
+  },
+  "config_fingerprints": {
+    "field.yaml": "4ef7e16c75c99bc30110b529524cf9549b0f7d15d7d93f3955a0a62979b31553",
+    "perception.js": "1401322f380c8794dbb948dca13927baee12d8ea4406a3e7030d1e543b2fe5ce",
+    "mcu.py": "6d3ea8328acbaa324ee8a992185d9e3d6d7c0cedbec057cc6acfbc506dee8b86"
+  }
+}
