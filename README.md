@@ -13,8 +13,9 @@
 ## 演示视频
 
 - **比赛场景（当前）**：[artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4](artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4)
-  —— 压缩包同源 11×11 完整比赛场景（L1/L2、阶梯、10 塔位、红蓝 TR/BR），4× 推演完整一局，
-  原版网页逻辑仿真；不是 MuJoCo 物理闭环或实车。
+  —— 压缩包原版 11×11 完整场地（L1/L2、阶梯、10 塔位、红蓝 TR/BR），通过网页「导入模型」
+  把 `models/nuwa_r1_v4/br_nuwa_v4_visual.glb`（我们的 URDF 同源网格）载入 BR，4× 跑完整局
+  （红 920：蓝 565）；这是原版网页逻辑仿真，不是 MuJoCo 物理闭环或实车。
 - 同目录 `urdf_br_mesh_preview.png`：新版 BR URDF 的真实车模网格（来自 `vehicle.js`）。
 - 物理坡道段 `scripts/render_sim_video.py` 仅作为 `physics_test` 工具，不是比赛场景演示。
 

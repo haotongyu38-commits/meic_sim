@@ -1,5 +1,26 @@
 # STATUS · 阶段记录与验收证据
 
+## 更正（2026-12-28 晚）· URDF 已导入压缩包原版场地，撤掉简陋场地版
+
+- 用户指出：不要用 `physim/competition.py` 的简化 MJCF 场地，直接用压缩包里的场地+车。
+  该简化场地版本未提交并已删除（`physim/competition.py`、`ramp.nuwa_v4_field_red.yaml` 等）；
+  不再作为比赛场景演示。
+- `Nuwa-R1/scripts/export_br_glb.mjs` 从 `vehicle.js` 的同一 BR 生成浏览器可导入 GLB：
+  `models/nuwa_r1_v4/br_nuwa_v4_visual.glb`（1.03 MB，导入界面读到的尺寸为
+  宽×长×高约 620×645×689 mm，与 zip 的车一致）。
+- `Nuwa-R1/scripts/record_web_match.mjs --import-glb ...` 实际走原版网页
+  「导入模型」流程：选 BR → 选择 GLB → `#apply` 成功，随后在**压缩包原版 11×11 场地**
+  （L1/L2、阶梯、10 塔位、红蓝 TR/BR、纹理/看台/计分 UI）跑完整一局。
+  新视频 `artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4`：
+  1440×900 / 10fps / 52.4s，4× 推演，红 **920 : 565** 蓝；导入状态写入
+  `match_record_meta.json` 的 `imported_glb`。片头说明 BR 已载入我们的 URDF 同源网格 GLB。
+- 仍未把 D455/MID360 放进网页逻辑仿真（网页没有物理传感器循环）；它们已实际接入
+  `physim/full_field.py` 的四舵轮 MuJoCo 测试闭环（D455 RGB-D、MID360 射线、IMU、
+  轮编码器、MEIC v2→MCU 相同出口的测试见 physics 63 项）。原版场地的纹理/物件完全进入
+  MuJoCo 仍是下一步，不冒充已经完成。
+
+---
+
 ## 更正（2026-12-28）· 回到压缩包的比赛场景与真实车模
 
 - **用户反馈**：上一段视频是坡道测试场、简化盒车，不是压缩包里的比赛场景和车。该视频已撤回并从

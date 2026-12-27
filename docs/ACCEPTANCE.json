@@ -362,7 +362,8 @@
       "triangles": 13276,
       "urdf_mesh_visuals": 56,
       "export_script": "Nuwa-R1/scripts/export_nuwa_v4_meshes.mjs",
-      "preview": "artifacts/demo-match-20261228/urdf_br_mesh_preview.png"
+      "preview": "artifacts/demo-match-20261228/urdf_br_mesh_preview.png",
+      "glb": "models/nuwa_r1_v4/br_nuwa_v4_visual.glb"
     }
   },
   "provisional_sensor_extrinsics": {
@@ -413,14 +414,16 @@
     "path": "artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4",
     "poster": "artifacts/demo-match-20261228/poster_match_field.jpg",
     "urdf_preview": "artifacts/demo-match-20261228/urdf_br_mesh_preview.png",
-    "duration_s": 53.5,
+    "duration_s": 52.4,
     "resolution": "1440x900",
     "fps": 10,
     "kind": "Nuwa-R1-V4 original web competition scene (logic simulation, 4x)",
     "scope": "full 11x11 match scene with detailed vehicles; NOT MuJoCo physics closed loop; NOT real robot",
     "final_score": {
-      "red": 890,
-      "blue": 600
-    }
+      "red": 920,
+      "blue": 565
+    },
+    "imported_glb": "models/nuwa_r1_v4/br_nuwa_v4_visual.glb",
+    "import_status": "br_nuwa_v4_visual.glb · 宽 × 长 × 高约 620.0 × 645.0 × 689.2 mm"
   }
 }

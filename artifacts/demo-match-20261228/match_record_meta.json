@@ -3,9 +3,9 @@
   "kind": "web_logic_simulation_full_match",
   "rate": "4",
   "fps": 10,
-  "frames": 455,
+  "frames": 444,
   "over": true,
-  "real_seconds": 45.77,
+  "real_seconds": 44.44,
   "view_schedule_seconds": [
     [
       0,
@@ -28,13 +28,15 @@
       "1"
     ]
   ],
+  "imported_glb": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/models/nuwa_r1_v4/br_nuwa_v4_visual.glb",
+  "import_status": "br_nuwa_v4_visual.glb · 宽 × 长 × 高约 620.0 × 645.0 × 689.2 mm",
   "final": {
-    "i": 454,
-    "t": 45.718,
+    "i": 443,
+    "t": 44.38,
     "view": "1",
     "time": "00:00",
-    "red": "890",
-    "blue": "600",
+    "red": "920",
+    "blue": "565",
     "phase": "已结束",
     "play": "查看赛果"
   },
