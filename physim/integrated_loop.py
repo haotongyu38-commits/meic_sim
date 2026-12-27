@@ -125,7 +125,8 @@ def _evidence_ramp(data, base_id, route, stable_since, now):
 def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                    max_time_s: float = 48.0, pose_source: str = "odometry",
                    use_odometry: bool = None, odometry_noise: bool = True,
-                   settle_after_success: bool = True) -> LoopResult:
+                   settle_after_success: bool = True, record_callback=None,
+                   record_every: int = 40) -> LoopResult:
     """跑一局坡道闭环，返回结果与（可选）逐控制帧 trace。
 
     faults:
@@ -178,6 +179,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
 
     trace_list = trace if isinstance(trace, list) else None
     control_records = []
+    last_ev = None
+    last_ready = False
 
     last_pose = None
     last_report = None
@@ -319,6 +322,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 mcu.confirm(now, mcu.task, mcu.flag, ev)
             max_s = max(max_s, ev["s"])
             max_truth_x = max(max_truth_x, float(data.xpos[base_id][0]))
+            last_ev = dict(ev)
+            last_ready = bool(ready)
 
             # ---- 把控制器期望转成协议合法序列（请求零速→同号执行）----
             if ctrl.phase == "FAULT":
@@ -439,6 +444,21 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
         drive(data, mcu.last_cmd, robot)
         mj.mj_step(model, data)
 
+        if record_callback is not None and k % max(1, int(record_every)) == 0:
+            record_callback({
+                "k": k, "sim_t": float(now), "phase": ctrl.phase,
+                "ctrl_reason": ctrl.reason, "x": float(data.xpos[base_id][0]),
+                "z": float(data.xpos[base_id][2]), "base_z": float(data.qpos[2]),
+                "est": [float(v) for v in odo.xyz],
+                "speed": float(np.linalg.norm(data.qvel[:3])),
+                "mcu_status": int(mcu.status), "mcu_output": tuple(float(v) for v in mcu.last_cmd),
+                "mcu_ack": int(mcu.ack), "mcu_status_seq": int(mcu.status_seq),
+                "ready": bool(last_ready), "action_success": bool(action_success),
+                "evidence": last_ev or {}, "outcome": outcome,
+                "link_task": int(link.task), "link_running": bool(link.running),
+                "model": model, "data": data, "final": False,
+            })
+
         if outcome in ("DONE", "UNCONFIRMED"):
             break
         if outcome == "FAULT":
@@ -448,6 +468,20 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
         if not action_success and ctrl.phase in ("DONE", "FAULT") and k > 80:
             # 让上面的状态分支在下一控制周期执行 break，不在此提前 return。
             pass
+
+    if record_callback is not None:
+        record_callback({
+            "k": k, "sim_t": float(now), "phase": ctrl.phase, "ctrl_reason": ctrl.reason,
+            "x": float(data.xpos[base_id][0]), "z": float(data.xpos[base_id][2]),
+            "base_z": float(data.qpos[2]), "est": [float(v) for v in odo.xyz],
+            "speed": float(np.linalg.norm(data.qvel[:3])),
+            "mcu_status": int(mcu.status), "mcu_output": tuple(float(v) for v in mcu.last_cmd),
+            "mcu_ack": int(mcu.ack), "mcu_status_seq": int(mcu.status_seq),
+            "ready": bool(last_ready), "action_success": bool(action_success),
+            "evidence": last_ev or {}, "outcome": outcome,
+            "link_task": int(link.task), "link_running": bool(link.running),
+            "model": model, "data": data, "final": True,
+        })
 
     # ---- 收尾：如果循环自然结束而尚未有结论，给明确原因 ---------------
     if outcome == "RUNNING":

@@ -87,6 +87,21 @@ R9 权重后续再给；机构先用该 zip 的机构。
 ---
 
 
+## 追加轮次（2026-12-28）· 当前仿真的演示视频
+
+- 用户要求先看目前仿真效果；当前会话没有云主机/云凭据（本机为 macOS 工作副本），
+  所以在当前机器实际运行并录制；脚本/视频可直接在云机复现，依赖仅 Python+MuJoCo+ffmpeg。
+- 新脚本 `scripts/render_sim_video.py`；`physim/integrated_loop.py` 增加可选
+  `record_callback`（默认 None，不影响审计/回归），在物理步后按 40 物理步（10 fps）取采样。
+- 产物：`artifacts/demo-sim-closed-loop/sim_ramp_seed7.mp4`
+  （1280×720 H.264 10 fps 25.3 s 约 0.56 MB）；`poster.png`、`sim_ramp_seed7.json`。
+- 实际运行 `run_integrated(seed=7)`：DONE，x=3.96899 m，base_z=0.73498 m，
+  估计误差 0.0123 m；253 帧。画面包含第三人称、D455 RGB、对齐深度和实时
+  time/phase/x/z/speed/MCU status/ack/ready/est.error/evidence/outcome。
+- 视频里明确标注：坡道段 sim_closed_loop；不是完整 3D 导航/语义/OctoMap；D455/MID360/IMU
+  外参为 provisional；无实车。外部视图与 D455 RGB 仅提高 1.25 倍亮度便于观看，数据未改。
+- 复现：见 `artifacts/demo-sim-closed-loop/README.md` 与 video script。
+
 ## 追加轮次（2026-12-27 晚）· 临时传感器安装外参
 
 **用户授权**：“安装外参你先自己随便定义吧”。所有外参保存在

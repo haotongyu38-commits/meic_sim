@@ -399,5 +399,16 @@
       "aligned": true
     },
     "not_measured": true
+  },
+  "demo_video": {
+    "path": "artifacts/demo-sim-closed-loop/sim_ramp_seed7.mp4",
+    "poster": "artifacts/demo-sim-closed-loop/poster.png",
+    "script": "scripts/render_sim_video.py",
+    "duration_s": 25.3,
+    "resolution": "1280x720",
+    "fps": 10,
+    "seed": 7,
+    "outcome": "DONE",
+    "scope": "sim_closed_loop ramp segment only; no full 3D navigation/OctoMap; provisional extrinsics"
   }
 }

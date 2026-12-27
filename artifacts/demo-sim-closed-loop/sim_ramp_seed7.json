@@ -1,0 +1,18 @@
+{
+  "video": "artifacts/demo-sim-closed-loop/sim_ramp_seed7.mp4",
+  "seed": 7,
+  "fps": 10,
+  "frames": 253,
+  "seconds": 27.06,
+  "summary": {
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.9689885918734613,
+    "base_z": 0.7349790255792517,
+    "estimate_error_m": 0.012269891609544408,
+    "max_s": 3.969212022886728,
+    "trace_len": 1016,
+    "pose_source": "odometry"
+  },
+  "note": "sim_closed_loop ramp segment only; D455/MID360/IMU extrinsics provisional"
+}
