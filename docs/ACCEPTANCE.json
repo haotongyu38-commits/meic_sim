@@ -26,7 +26,7 @@
       "counterexamples": 9
     },
     "final": {
-      "run_id": "final-audit-20261227",
+      "run_id": "final-audit-00d443b",
       "exit_code": 0,
       "counterexamples": 0
     },
@@ -43,7 +43,7 @@
     ]
   },
   "verification": {
-    "run_id": "final-verify-20261227",
+    "run_id": "final-verify-4e7e0f4",
     "required": [
       "logic",
       "physics"
@@ -110,7 +110,7 @@
       "evidence": [
         "scripts/verify_all.py",
         "scripts/doctor.py",
-        "artifacts/final-verify-20261227/manifest.json"
+        "artifacts/final-verify-4e7e0f4/manifest.json"
       ],
       "note": "必测退出码/缺依赖/零测试/跨 cwd 已验证；端口冲突与过期 install 副本未注入"
     },
@@ -120,7 +120,7 @@
       "evidence": [
         "physim/tests/test_mcu.py",
         "physim/tests/test_integrated.py",
-        "artifacts/final-audit-20261227/audit.json"
+        "artifacts/final-audit-00d443b/audit.json"
       ],
       "note": "验证范围=协议+四舵轮坡道；真实抓放/爬阶物理归 P12 BLOCKED"
     },
@@ -138,7 +138,7 @@
       "status": "PASS",
       "evidence": [
         "Nuwa-R1/tests/audit_regression.test.mjs",
-        "artifacts/final-audit-20261227/audit.json"
+        "artifacts/final-audit-00d443b/audit.json"
       ],
       "note": "A3-A5；暂停/续跑边界未全测"
     },
@@ -242,7 +242,7 @@
       "status": "BLOCKED",
       "evidence": [
         "physim/integrated_loop.py",
-        "artifacts/final-verify-20261227/meic_livo_sim-*.log"
+        "artifacts/final-verify-4e7e0f4/meic_livo_sim-*.log"
       ],
       "passed": [
         "ramp_mujoco 15/15",
@@ -275,7 +275,7 @@
       "id": "P14",
       "status": "BLOCKED",
       "evidence": [
-        "artifacts/final-verify-20261227/ui_offline-browser_offline_smoke.log",
+        "artifacts/final-verify-4e7e0f4/ui_offline-browser_offline_smoke.log",
         "Nuwa-R1/cli/sim.mjs"
       ],
       "passed": [
@@ -293,7 +293,7 @@
       "evidence": [
         "README.md",
         "docs/STATUS.md",
-        "artifacts/final-verify-20261227/manifest.json"
+        "artifacts/final-verify-4e7e0f4/manifest.json"
       ],
       "passed": [
         "本机 logic/physics/meic_livo_sim/ui smoke"

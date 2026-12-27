@@ -36,7 +36,7 @@ A5 800/800 默认分叉改观测；A6 状态序号 0/0/0 且 Link 拒收；A7 �
 A8 同一场地差 150 mm；A9 阻断全部 MCU 输入仍 DONE。基线 100 题仅 96 个内容唯一、800 个变体
 观测全变（pad 92 个）、正常/断链坡道都 DONE。
 
-最终同一命令（`artifacts/final-audit-20261227/audit.json`，exit=0）：
+最终同一命令（`artifacts/final-audit-00d443b/audit.json`，exit=0）：
 `counterexamples=[] errors={}`；100 题生成、800 个锁观测变体 `changed=0`、`unique=99`；
 serial `status_seq=[0,1,2]`、`accepted=[true,true,true]`、`success_after_one_execute=false`；
 正常坡道 DONE x=3.9713（估计误差 0.00954 m），全丢 MCU 输入 TIMEOUT、x=-0.5
@@ -63,10 +63,10 @@ serial `status_seq=[0,1,2]`、`accepted=[true,true,true]`、`success_after_one_e
   重写 `scripts/sim.sh`：`doctor/build/test/verify/audit/...`，不写死个人路径；build 已实际跑过。
 - 实际运行：从 `/tmp` 调用 `sim.sh doctor --json` 与 `verify_all.sh --groups logic` 成功；验证了
   logic/physics 缺依赖时 BLOCKED、零测试 min_tests=1 判 FAIL、进程退出码传到末行。
-- 最终 `final-verify-20261227` 退出码 0：logic PASS（JS 52 + Python 8）、physics PASS（51）、
+- 最终 `final-verify-4e7e0f4` 退出码 0：logic PASS（JS 52 + Python 8）、physics PASS（51）、
   meic_livo_sim PASS（15/15、27/27、12/12）、ui_offline PASS；meic_livo 34 项 1 项因本机
   `os.openpty()` 权限拒绝标 BLOCKED；vision/localization/full_go2_field/ros 标 BLOCKED。
-  完整日志在 `artifacts/final-verify-20261227/`。
+  完整日志在 `artifacts/final-verify-4e7e0f4/`。
 - 未完成：端口占用、过期 install 副本注入；真实 ROS colcon 构建一致性。
 
 ### P02 实际改动与结果（虚拟 MCU）
@@ -187,15 +187,19 @@ serial `status_seq=[0,1,2]`、`accepted=[true,true,true]`、`success_after_one_e
   integrated_loop。  
 - P14：保留原工具箱/快捷键与离线浏览器 smoke（46 s 通过）；benchmark run 目录写
   `artifacts/<run_id>/`；并行 UI/RViz、标注、训练、同题复跑、最差 3 题一键回放均未做。
-- P15：本机同一入口 `./scripts/verify_all.sh --run-id final-verify-20261227` 退出 0（必测
+- P15：本机同一入口 `./scripts/verify_all.sh --run-id final-verify-4e7e0f4` 退出 0（必测
   logic/physics 全 PASS，可选 5 项 BLOCKED 明示）；没有在干净目录重装依赖、没有实车录包；
   真实串口/通电/试车/爬阶按总要求不自动执行。
 
 ### 机器可读记录
 
+- **post-commit 复验**：`artifacts/final-verify-4e7e0f4/`（commit `4e7e0f4`，exit 0）与
+  `artifacts/final-audit-00d443b/`（exit 0）。早期预提交 run 也保留在 artifacts/ 作为历史，
+  不替代最新一次。
+
 - `docs/ACCEPTANCE.json`：每阶段 status、证据路径、通过/未通过项；与上表一致。
-- `artifacts/final-audit-20261227/audit.json`：9→0 的最终审计（exit=0）。
-- `artifacts/final-verify-20261227/manifest.json`：分组退出码、测试数、环境、配置指纹、
+- `artifacts/final-audit-00d443b/audit.json`：9→0 的最终审计（exit=0）。
+- `artifacts/final-verify-4e7e0f4/manifest.json`：分组退出码、测试数、环境、配置指纹、
   `replay.json`；完整日志按 `logic-*.log` 等保存。
 - 基线：`artifacts/P00-baseline-20261227T1252/audit.json`（exit=1，9 项）。
 - 配置指纹（final-verify manifest）：ramp.example.yaml `939dc930…`、package.json `7df9e46b…`、
