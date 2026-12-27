@@ -1,0 +1,28 @@
+{
+  "run_id": "p05-cli-test",
+  "algoA": "py:acceptance_wait",
+  "algoB": "baseline",
+  "side": "red",
+  "seeds": 1,
+  "remaining": 25,
+  "stats": {
+    "n": 1,
+    "mean_delta": -45,
+    "sd": 0,
+    "ci95": 0,
+    "wins": {
+      "py:acceptance_wait": 0,
+      "baseline": 1,
+      "draw": 0
+    },
+    "same_first_decision": 0,
+    "same_first_rate": 0,
+    "mean_score_delta": {
+      "py:acceptance_wait": -45,
+      "baseline": 0
+    },
+    "violations": 0,
+    "conclusion": "baseline 显著占优"
+  },
+  "implementation": "python_process"
+}

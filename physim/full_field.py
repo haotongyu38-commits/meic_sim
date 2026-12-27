@@ -23,8 +23,15 @@ def _box(name, pos, size, angle=0.0, rgba="0.5 0.5 0.55 1"):
             f'group="0" friction="0.82 0.001 0.0001" rgba="{rgba}"/>')
 
 
-def scene():
+def scene(profile=None):
     """全场地：地面 + 坡道 + L1 平台 + L2 平台 + 三级入口阶梯（x 沿坡道方向）。"""
+    try:
+        from .robot_profile import load_robot_profile
+    except ImportError:  # audit / 直接落到 sys.path 的 exec 场景
+        from robot_profile import load_robot_profile
+    p = profile or load_robot_profile()
+    modules_list = p.modules
+    radius = p.wheel_radius
     terrain = ''
     terrain += '      ' + _box('ground', (0, 0, -0.03), (20, 20, 0.03)) + '\n'
     # 坡道：x 从 0 到 3.5，z 0 -> 0.6，宽 1.0（y ∈ [-0.5, 0.5]）
@@ -36,14 +43,14 @@ def scene():
     terrain += '      ' + _box('l2', (5.5, 0, 0.885), (0.75, 0.75, 0.03), 0, "0.6 0.62 0.66 1") + '\n'
 
     modules = ""
-    for i, (x, y) in enumerate(MODULES):
+    for i, (x, y) in enumerate(modules_list):
         modules += f"""
-        <body pos="{x} {y} {RADIUS - 0.12}">
+        <body pos="{x} {y} {radius - 0.12}">
           <joint name="steer{i}" axis="0 0 1" armature=".012" damping=".2"/>
-          <inertial pos="0 0 0" mass=".5" diaginertia=".002 .002 .002"/>
+          <inertial pos="0 0 0" mass="{p.steer_mass}" diaginertia=".002 .002 .002"/>
           <body>
             <joint name="wheel{i}" axis="0 1 0" armature=".003"/>
-            <geom type="sphere" size="{RADIUS}" mass="1" group="1" contype="2" conaffinity="1"
+            <geom type="sphere" size="{radius}" mass="{p.wheel_mass}" group="1" contype="2" conaffinity="1"
                   friction="0.82 .001 .0001"/>
           </body>
         </body>"""
@@ -60,20 +67,27 @@ def scene():
   <worldbody>{terrain}
     <body name="base">
       <freejoint/>
-      <geom group="1" contype="2" conaffinity="1" type="box" size=".298 .25 .036" pos="0 0 .015" mass="30"/>
+      <site name="imu" pos="0 0 .06" size=".01"/>
+      <geom group="1" contype="2" conaffinity="1" type="box" size="{p.base_half_size[0]} {p.base_half_size[1]} {p.base_half_size[2]}" pos="0 0 {p.base_pos_z}" mass="{p.base_mass}"/>
       {modules}
     </body>
   </worldbody>
   <actuator>{actuators}
   </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+  </sensor>
 </mujoco>"""
 
 
-def drive(data, command):
+def drive(data, command, profile=None):
     """四舵轮速度伺服（复用 meic_livo ramp_mujoco 的 swerve IK）。command=(vx,vy,wz)。"""
     vx, vy, wz = command
     from meic_livo.calibration import wrap
-    for i, (x, y) in enumerate(MODULES):
+    modules_list = profile.modules if profile is not None else MODULES
+    radius = profile.wheel_radius if profile is not None else RADIUS
+    for i, (x, y) in enumerate(modules_list):
         u, v = vx - wz * y, vy + wz * x
         actual = data.qpos[7 + 2 * i]
         if math.hypot(u, v) > .003:
@@ -81,11 +95,11 @@ def drive(data, command):
             if abs(error) > math.pi / 2:
                 error -= math.copysign(math.pi, error)
             data.ctrl[2 * i] = actual + error
-        data.ctrl[2 * i + 1] = (u * math.cos(actual) + v * math.sin(actual)) / RADIUS
+        data.ctrl[2 * i + 1] = (u * math.cos(actual) + v * math.sin(actual)) / radius
 
 
 def spawn_at_ramp_bottom(data):
-    data.qpos[:7] = [-0.5, 0.0, 0.121, 1, 0, 0, 0]  # 坡底，朝 +x
+    data.qpos[:7] = [-0.5, 0.0, 0.121, 1, 0, 0, 0]  # 坡底，朝 +x（参数化起点锚点）
 
 
 def main():

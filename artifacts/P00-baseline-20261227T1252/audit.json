@@ -1,0 +1,263 @@
+{
+  "errors": {},
+  "counterexamples": [
+    "看不到交接区时改变库存，观测或首动作随之改变",
+    "朝正东方向看正东目标的相对方位非零",
+    "8 秒残局没有按要求开始计时",
+    "未实现的 t12 被标记为可达",
+    "默认分叉通过静态检查，但初始观测发生了变化",
+    "连续 STOP 回包被 Link 拒收",
+    "无升降能力时首个执行帧即成功",
+    "两个场地同一点相差超过本次预检阈值 10 mm",
+    "阻断 MCU 全部输入后仍完成上坡"
+  ],
+  "physics_requested": true,
+  "logic": {
+    "pad0": {
+      "bearing_rad": -2.3042,
+      "distance_m": 4.93,
+      "blocks": 0,
+      "caps": 0,
+      "visible": false,
+      "evidence_age_s": 2,
+      "action": "wait"
+    },
+    "pad1": {
+      "bearing_rad": -2.3042,
+      "distance_m": 4.93,
+      "blocks": 1,
+      "caps": 0,
+      "visible": false,
+      "evidence_age_s": 2,
+      "action": "load"
+    },
+    "east": {
+      "id": 1,
+      "level": 1,
+      "bearing_rad": 3.1416,
+      "distance_m": 1,
+      "observed_layers": null,
+      "visible": false,
+      "occluded": false,
+      "evidence_age_s": null
+    },
+    "t05": {
+      "actual": 10,
+      "wanted": 8,
+      "reachable": "slice_of_legal_match",
+      "mutations": [
+        {
+          "op": "place_br",
+          "side": "red",
+          "x": -2.1,
+          "z": 0.5,
+          "upper": true,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "op": "template",
+          "id": "t05"
+        }
+      ],
+      "implemented": true
+    },
+    "t12": {
+      "actual": 25,
+      "wanted": 25,
+      "reachable": "slice_of_legal_match",
+      "mutations": [
+        {
+          "op": "place_br",
+          "side": "red",
+          "x": -2.1,
+          "z": 0.5,
+          "upper": true,
+          "yaw": 1.5707963267948966
+        }
+      ],
+      "implemented": false
+    },
+    "logic_comparison": {
+      "n": 100,
+      "mean_delta": -29.45,
+      "sd": 59.45,
+      "ci95": 11.652,
+      "wins": {
+        "baseline": 8,
+        "greedy": 39,
+        "draw": 53
+      },
+      "same_first_decision": 89,
+      "same_first_rate": 0.89,
+      "mean_score_delta": {
+        "baseline": 6.1,
+        "greedy": 35.55
+      },
+      "violations": 0,
+      "conclusion": "greedy 显著占优",
+      "all_first_inputs_equal": true
+    },
+    "generated": {
+      "generated": 100,
+      "over": 0,
+      "noDecision": 0,
+      "validForks": 800,
+      "changed": 800,
+      "oppChanged": 800,
+      "padChanged": 92,
+      "trials": 800,
+      "locks": 0,
+      "unique": 96,
+      "skipped": 0,
+      "retried": 3,
+      "wrongTime": 0
+    },
+    "field": [
+      [
+        -3.5,
+        -2.55,
+        0.15
+      ],
+      [
+        -3.5,
+        -2.25,
+        0.3
+      ],
+      [
+        -3.5,
+        -1.65,
+        0.6
+      ],
+      [
+        -3.5,
+        1,
+        0.2914285714285714
+      ],
+      [
+        -1.65,
+        0,
+        0.6
+      ],
+      [
+        1.65,
+        0,
+        0.6
+      ],
+      [
+        3.5,
+        -2.55,
+        0.15
+      ],
+      [
+        3.5,
+        1,
+        0.2914285714285714
+      ]
+    ]
+  },
+  "serial": {
+    "status_seq": [
+      0,
+      0,
+      0
+    ],
+    "accepted": [
+      true,
+      false,
+      false
+    ],
+    "lift_capable": false,
+    "success_after_one_execute": true,
+    "output": [
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "collision": [
+    {
+      "x": -3.5,
+      "y": -2.55,
+      "js_m": 0.15,
+      "xml_m": 0.0,
+      "delta_mm": -150.0,
+      "geom": "nuwa_lidar_ground"
+    },
+    {
+      "x": -3.5,
+      "y": -2.25,
+      "js_m": 0.3,
+      "xml_m": 0.15,
+      "delta_mm": -150.0,
+      "geom": "red_ground_step_3_solid_collision_0"
+    },
+    {
+      "x": -3.5,
+      "y": -1.65,
+      "js_m": 0.6,
+      "xml_m": 0.45,
+      "delta_mm": -150.0,
+      "geom": "red_ground_step_1_solid_collision_0"
+    },
+    {
+      "x": -3.5,
+      "y": 1,
+      "js_m": 0.29143,
+      "xml_m": 0.34286,
+      "delta_mm": 51.43,
+      "geom": "red_ramp_solid_collision_0"
+    },
+    {
+      "x": -1.65,
+      "y": 0,
+      "js_m": 0.6,
+      "xml_m": 0.75,
+      "delta_mm": 150.0,
+      "geom": "red_l2_step_solid_collision_0"
+    },
+    {
+      "x": 1.65,
+      "y": 0,
+      "js_m": 0.6,
+      "xml_m": 0.75,
+      "delta_mm": 150.0,
+      "geom": "blue_l2_step_solid_collision_0"
+    },
+    {
+      "x": 3.5,
+      "y": -2.55,
+      "js_m": 0.15,
+      "xml_m": 0.0,
+      "delta_mm": -150.0,
+      "geom": "nuwa_lidar_ground"
+    },
+    {
+      "x": 3.5,
+      "y": 1,
+      "js_m": 0.29143,
+      "xml_m": 0.34286,
+      "delta_mm": 51.43,
+      "geom": "blue_ramp_solid_collision_0"
+    }
+  ],
+  "slope": {
+    "mujoco": "3.14.0",
+    "normal": {
+      "outcome": "DONE",
+      "reason": "",
+      "phase": "DONE",
+      "x": 3.9804690300352075,
+      "z": 0.7349790758665448,
+      "base_z": 0.7349790758665448
+    },
+    "drop_all": {
+      "outcome": "DONE",
+      "reason": "",
+      "phase": "DONE",
+      "x": 3.9804690300352075,
+      "z": 0.7349790758665448,
+      "base_z": 0.7349790758665448
+    },
+    "blocked_frames": 8154
+  }
+}

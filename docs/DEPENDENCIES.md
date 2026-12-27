@@ -1,5 +1,23 @@
 # meic_sim 依赖与复现说明
 
+> **2026-12-27 当前有效入口**：先读 [STATUS.md](STATUS.md) 与 [BASELINE.md](BASELINE.md)。
+> 本文下面后半部分是旧轮次记录，其中 `/data/workspace/...` 是历史机器路径；本轮所有脚本已改为
+> 仓库相对路径/环境变量。推荐实际运行：
+>
+> ```bash
+> ./scripts/sim.sh doctor
+> ./scripts/sim.sh test
+> ./scripts/sim.sh verify --run-id next-verify
+> ./scripts/sim.sh audit --seeds 100
+> ```
+>
+> 本机自动定位 Node（DSH runtime/Electron、nvm、系统 node）。Python 用 `$MEIC_PYTHON` →
+> `.venv/bin/python` → `python3`；验收 venv 含 `mujoco==3.14.0 numpy<2.5 PyYAML Pillow`。
+> 不随仓库分发的资产通过显式变量接入：`MEIC_LIVO_ROOT`、`MEIC_R9_DIR`、`MEIC_NUWA_ROOT`。
+> 视场/Nav2/FAST-LIVO/实车 URDF 的缺失项在本机是 BLOCKED，不是通过。
+
+---
+
 本仓库已把「所有要用的代码」打包进来，可直接看源码。重型第三方资产（网格/模型/编译产物）
 不随仓库分发，按下面路径获取后即可复现。
 

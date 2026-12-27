@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { generateEndgame, forkVariants, makeHiddenVariant, TEMPLATES, advanceTo } from '../src/endgame.js'
 import { serializeMatch, restoreMatch, makeEpisodeId, validateStateFull } from '../src/snapshot.js'
 import { runCase, compareAlgorithms, makeBRController } from '../src/benchmark.js'
+import { compareAlgorithmsAsync, runCasePython } from '../src/benchmark_python.js'
+import { spawnSync } from 'node:child_process'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const casesDir = path.resolve(root, '..', 'cases')
@@ -102,29 +104,45 @@ async function cmdBenchmark(argv) {
   const seeds = parseInt(arg(argv, '--seeds', '0'), 10)
   const dir = arg(argv, '--case', null)
   const remaining = parseInt(arg(argv, '--remaining', '25'), 10)
+  const timeoutMs = parseInt(arg(argv, '--timeout-ms', '500'), 10)
   const cases = []
   if (dir) {
     cases.push(readCase(dir))
   } else if (seeds > 0) {
     for (let s = 0; s < seeds; s++) {
       const g = generateEndgame({ seed: s, remaining, side, difficulty: 'hard', maxRetries: 12 })
+      if (!g.match) continue
       cases.push(serializeMatch(g.match, { episodeId: 'bench-' + s }))
     }
   } else {
     console.error('需要 --case 或 --seeds'); process.exit(1)
   }
-  const res = compareAlgorithms(cases, algoA, algoB, { side })
-  // 保存每局原始结果
+  const asyncNeeded = algoA.startsWith('py:') || algoB.startsWith('py:')
+  const res = asyncNeeded
+    ? await compareAlgorithmsAsync(cases, algoA, algoB, { side, timeoutMs })
+    : compareAlgorithms(cases, algoA, algoB, { side })
+  // 不写已提交的 cases/ 样本；每次运行新目录，以 run_id 区分。
+  const runId = arg(argv, '--run-id', 'bench-' + new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14))
+  const outDir = path.resolve(arg(argv, '--out', path.join(root, '..', 'artifacts', runId)))
+  fs.mkdirSync(outDir, { recursive: true })
   for (const row of res.rows) {
-    const casedir = path.join(casesDir, row.a.episode_id || makeEpisodeId('bench'))
-    fs.mkdirSync(path.join(casedir, 'observation'), { recursive: true })
-    fs.writeFileSync(path.join(casedir, 'result.json'), JSON.stringify({ a: strip(row.a), b: strip(row.b) }, null, 2))
+    const id = row.a.episode_id || path.basename(outDir)
+    const dirr = path.join(outDir, String(id).replace(/[^a-zA-Z0-9_.-]/g, '_'))
+    fs.mkdirSync(dirr, { recursive: true })
+    fs.writeFileSync(path.join(dirr, 'result.json'), JSON.stringify({ a: strip(row.a), b: strip(row.b) }, null, 2))
   }
-  console.log(JSON.stringify({ stats: res.stats, per_case: res.rows.map(r => ({
+  fs.writeFileSync(path.join(outDir, 'run.json'), JSON.stringify({ run_id: runId, algoA, algoB, side, seeds, remaining, stats: res.stats, implementation: asyncNeeded ? 'python_process' : 'js_internal' }, null, 2))
+  console.log(JSON.stringify({ run_id: runId, out_dir: outDir, stats: res.stats, per_case: res.rows.map(r => ({
     episode: r.a.episode_id,
-    [algoA]: { first: r.a.first_action?.intent, delta: r.a.score_delta, tower: r.a.first_action?.towerId ?? null },
-    [algoB]: { first: r.b.first_action?.intent, delta: r.b.score_delta, tower: r.b.first_action?.towerId ?? null }
+    [algoA]: { first: r.a.first_action?.intent, delta: r.a.score_delta, tower: r.a.first_action?.towerId ?? null, failures: r.a.policy_failures?.length ?? 0 },
+    [algoB]: { first: r.b.first_action?.intent, delta: r.b.score_delta, tower: r.b.first_action?.towerId ?? null, failures: r.b.policy_failures?.length ?? 0 }
   })) }, null, 2))
+}
+
+async function cmdPyList() {
+  const out = spawnSync(process.env.MEIC_PYTHON || 'python3', [path.join(root, '..', 'br_policy', 'policy_server.py'), '--list'], { encoding: 'utf8' })
+  if (out.status !== 0) { console.error(out.stderr || out.stdout); process.exit(1) }
+  console.log(out.stdout.trim())
 }
 
 function strip(r) { const { decisions, ...rest } = r; return rest }
@@ -138,7 +156,7 @@ async function cmdDoctor() {
   for (const [k, v, ok] of checks) console.log(`${k.padEnd(24)} ${v.padEnd(12)} ${ok}`)
 }
 
-const cmds = { endgame: cmdEndgame, retry: cmdRetry, fork: cmdFork, benchmark: cmdBenchmark, doctor: cmdDoctor }
+const cmds = { endgame: cmdEndgame, retry: cmdRetry, fork: cmdFork, benchmark: cmdBenchmark, pypolicy: cmdPyList, doctor: cmdDoctor }
 
 const name = process.argv[2] || 'doctor'
 const fn = cmds[name]

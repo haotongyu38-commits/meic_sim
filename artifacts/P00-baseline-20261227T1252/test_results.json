@@ -1,0 +1,67 @@
+{
+  "counterexamples_total": 9,
+  "counterexamples": [
+    "看不到交接区时改变库存，观测或首动作随之改变",
+    "朝正东方向看正东目标的相对方位非零",
+    "8 秒残局没有按要求开始计时",
+    "未实现的 t12 被标记为可达",
+    "默认分叉通过静态检查，但初始观测发生了变化",
+    "连续 STOP 回包被 Link 拒收",
+    "无升降能力时首个执行帧即成功",
+    "两个场地同一点相差超过本次预检阈值 10 mm",
+    "阻断 MCU 全部输入后仍完成上坡"
+  ],
+  "logic_generated": {
+    "generated": 100,
+    "over": 0,
+    "noDecision": 0,
+    "validForks": 800,
+    "changed": 800,
+    "oppChanged": 800,
+    "padChanged": 92,
+    "trials": 800,
+    "locks": 0,
+    "unique": 96,
+    "skipped": 0,
+    "retried": 3,
+    "wrongTime": 0
+  },
+  "slope": {
+    "normal": {
+      "outcome": "DONE",
+      "reason": "",
+      "phase": "DONE",
+      "x": 3.9804690300352075,
+      "z": 0.7349790758665448,
+      "base_z": 0.7349790758665448
+    },
+    "drop_all": {
+      "outcome": "DONE",
+      "reason": "",
+      "phase": "DONE",
+      "x": 3.9804690300352075,
+      "z": 0.7349790758665448,
+      "base_z": 0.7349790758665448
+    },
+    "blocked_frames": 8154
+  },
+  "serial": {
+    "status_seq": [
+      0,
+      0,
+      0
+    ],
+    "accepted": [
+      true,
+      false,
+      false
+    ],
+    "lift_capable": false,
+    "success_after_one_execute": true,
+    "output": [
+      0.1,
+      0.0,
+      0.0
+    ]
+  }
+}

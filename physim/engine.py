@@ -22,7 +22,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-NUWA_ROOT = Path("/data/workspace/nuwa_robotics")
+ROOT = Path(__file__).resolve().parents[1]
+NUWA_ROOT = Path(os.environ.get("MEIC_NUWA_ROOT", str(ROOT / "nuwa_robotics"))).expanduser().resolve()
 
 
 def _load_nuwa_simulator():
@@ -71,7 +72,8 @@ def _inject_towers(xml_text: str, towers: list) -> str:
         base = 0.9 if tower["level"] == 2 else 0.6
         for layer, color in enumerate(tower.get("parts", [])):
             size = CAP if layer == 2 else BLOCK
-            z = base + (0.175 if layer == 0 else (0.525 if layer == 1 else 0.70))
+            # 350mm 大块两层 + 200mm 塔顶：center = base+0.175, base+0.525, base+0.80
+            z = base + (0.175 if layer == 0 else (0.525 if layer == 1 else 0.80))
             rgba = (0.82, 0.20, 0.20, 1) if color == "red" else (0.13, 0.37, 0.92, 1)
             blocks.append(_tower_block_xml("endgame_t%dl%d" % (ti, layer), x, y, z, size, rgba))
     inject = '\n  <!-- endgame towers (injected by meic_sim) -->\n' + ''.join(blocks)
@@ -106,16 +108,24 @@ class PhysicalEngine:
         self.sim = Simulator()
         self.model, self.data = self.sim.model, self.sim.data
 
-    def reset_from_snapshot(self, snapshot: dict):
+    def reset_from_snapshot(self, snapshot: dict, sides=("red",)):
+        """P07：单队场景只载入选中的一队；真实场景只有两台 Go2，不能把四实体塞进两个刚体。
+
+        旧实现按 red/blue 顺序把同一个 br/tr 刚体反复写，蓝方覆盖红方。现在：
+          sides=("red",)  → 红 TR→tr，红 BR→br
+          sides=("blue",) → 蓝 TR→tr，蓝 BR→br
+        双队（四实体）显式拒绝，未提供四台独立实体前不伪造成绩。
+        """
+        sides = tuple(sides or ("red",))
+        if len(sides) != 1:
+            raise NotImplementedError("full Go2 field 只有 2 台实体，双队四实体尚未接入；禁止蓝覆盖红")
         towers = snapshot.get("towers", [])
         xml_text = SCENE.read_text()
         xml_text = _inject_towers(xml_text, towers)
         self._reload(xml_text)
-        # 设置 TR/BR 位姿
-        for side in ("red", "blue"):
-            for role in ("br", "tr"):
-                r = snapshot[side][role]
-                self._set_robot_pose(("br" if role == "br" else "tr"), r["x"], r["z"], r["yaw"])
+        for role in ("br", "tr"):
+            r = snapshot[sides[0]][role]
+            self._set_robot_pose(role, r["x"], r["z"], r["yaw"])
         mujoco.mj_forward(self.model, self.data)
         for _ in range(10):
             mujoco.mj_step(self.model, self.data)
@@ -127,7 +137,13 @@ class PhysicalEngine:
         except KeyError:
             return
         x, y = _nuwa_to_mujoco(x_n, z_n)
-        self.data.qpos[qadr:qadr + 3] = [x, y, 0.32]
+        # 恢复高度 = 当地地面 + 机体 base_z（不是一律 0.32）。web 坐标直接用 x_n,z_n。
+        try:
+            from .field_config import active_profile, height_at
+            ground = height_at(x_n, z_n, active_profile()["geometry"])
+        except Exception:  # noqa: BLE001
+            ground = 0.0
+        self.data.qpos[qadr:qadr + 3] = [x, y, 0.32 + float(ground)]
         self.data.qpos[qadr + 3:qadr + 7] = [np.cos(yaw_n / 2), 0, 0, np.sin(yaw_n / 2)]
         self.sim.free_qpos[prefix] = int(qadr)
 

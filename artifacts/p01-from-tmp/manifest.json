@@ -1,0 +1,78 @@
+{
+  "run_id": "p01-from-tmp",
+  "started_at": "2026-12-27T21:37:28+0800",
+  "duration_s": 11.94,
+  "command": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python scripts/verify_all.py --groups logic --run-id p01-from-tmp",
+  "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "python_executable": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+  "node": "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.b9AVZI/node",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "required": [
+    "logic",
+    "physics"
+  ],
+  "git_commit": "6c65f1dfda0ca88cac831bb74e97c2dbe79a04dd",
+  "git_branch": "master",
+  "git_status_short": "M .gitignore\n M Nuwa-R1/cli/sim.mjs\n M Nuwa-R1/src/benchmark.js\n M Nuwa-R1/src/endgame.js\n M Nuwa-R1/src/match.js\n M Nuwa-R1/src/perception.js\n M Nuwa-R1/src/snapshot.js\n M Nuwa-R1/src/strategy.js\n M br_policy/policy.py\n M br_policy/test_policy.py\n M nuwa_robotics/mujoco/nuwa_go2_field.xml\n M physim/engine.py\n M physim/full_field.py\n M physim/integrated_loop.py\n M physim/mcu.py\n M physim/tests/test_closed_loop.py\n M physim/tests/test_engine.py\n M physim/tests/test_full_field.py\n M physim/tests/test_integrated.py\n M physim/tests/test_mcu.py\n M scripts/sim.sh\n M scripts/verify_all.sh\n M vision/r9_inference.py\n?? Nuwa-R1/src/benchmark_python.js\n?? Nuwa-R1/src/field.generated.js\n?? Nuwa-R1/src/python_policy.js\n?? Nuwa-R1/tests/audit_regression.test.mjs\n?? Nuwa-R1/tests/python_policy.test.mjs\n?? artifacts/\n?? br_policy/policies/acceptance_error.py\n?? br_policy/policies/acceptance_memory.py\n?? br_policy/policies/acceptance_timeout.py\n?? br_policy/policies/acceptance_wait.py\n?? br_policy/policy_server.py\n?? config/field.yaml\n?? config/robot.profile.yaml\n?? docs/BASELINE.md\n?? docs/FIELD_REVIEW.md\n?? localization/metrics.py\n?? localization/test_metrics.py\n?? nuwa_robotics/mujoco/nuwa_go2_field.xml_field_baked.xml\n?? physim/field_config.py\n?? physim/field_consistency.py\n?? physim/odometry.py\n?? physim/paths.py\n?? physim/robot_profile.py\n?? physim/sensor_clock.py\n?? physim/serial_sim.py\n?? physim/tests/test_field_consistency.py\n?? physim/tests/test_robot_profile.py\n?? physim/tests/test_sensor_clock.py\n?? scripts/doctor.py\n?? scripts/field_report.py\n?? scripts/generate_field.py\n?? scripts/lib.sh\n?? scripts/verify_all.py\n?? tools/",
+  "groups": [
+    {
+      "name": "logic",
+      "status": "PASS",
+      "required": true,
+      "reason": "",
+      "commands": [
+        {
+          "label": "js_tests",
+          "cmd": [
+            "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.b9AVZI/node",
+            "--test",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/audit_regression.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/benchmark.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/endgame.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/match.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/perception.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/python_policy.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/snapshot.test.mjs"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 52,
+          "seconds": 11.9
+        },
+        {
+          "label": "python_policy",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy/test_policy.py"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 8,
+          "seconds": 0.04
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0
+  },
+  "exit_required_bad": [],
+  "strict": false,
+  "resolved": {
+    "MEIC_LIVO_ROOT": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo"
+  },
+  "config_fingerprints": {
+    "ramp.example.yaml": "939dc9300264f0c81c574288f14c5d01b0289014da28c39bbda6b751ddfdd3a9",
+    "package.json": "7df9e46b667eb826541f8ed9b993fc12c13866b825dfeb6557fab2a5970df04d",
+    "full_field.py": "1a3978a0d43290d9533bfd0088f11b57d68f037d13d20218f98351bdbc591914",
+    "mcu.py": "6d3ea8328acbaa324ee8a992185d9e3d6d7c0cedbec057cc6acfbc506dee8b86",
+    "integrated_loop.py": "27d8f2bc59ace4beb8f8a5512a17849fb35b5b8f538c440698e4e345758c60c3",
+    "perception.js": "1401322f380c8794dbb948dca13927baee12d8ea4406a3e7030d1e543b2fe5ce"
+  }
+}

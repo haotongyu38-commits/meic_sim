@@ -1,0 +1,41 @@
+[
+  {
+    "name": "logic",
+    "status": "PASS",
+    "required": true,
+    "reason": "",
+    "commands": [
+      {
+        "label": "js_tests",
+        "cmd": [
+          "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.b9AVZI/node",
+          "--test",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/audit_regression.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/benchmark.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/endgame.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/match.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/perception.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/python_policy.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/snapshot.test.mjs"
+        ],
+        "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 52,
+        "seconds": 11.9
+      },
+      {
+        "label": "python_policy",
+        "cmd": [
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy/test_policy.py"
+        ],
+        "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy",
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 8,
+        "seconds": 0.04
+      }
+    ]
+  }
+]

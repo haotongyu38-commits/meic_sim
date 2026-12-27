@@ -1,0 +1,65 @@
+[
+  {
+    "name": "logic",
+    "status": "PASS",
+    "required": true,
+    "reason": "",
+    "commands": [
+      {
+        "label": "js_tests",
+        "cmd": [
+          "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.pjbLc0/node",
+          "--test",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/audit_regression.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/benchmark.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/endgame.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/match.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/perception.test.mjs",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/snapshot.test.mjs"
+        ],
+        "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 44,
+        "seconds": 2.01
+      },
+      {
+        "label": "python_policy",
+        "cmd": [
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy/test_policy.py"
+        ],
+        "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy",
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 5,
+        "seconds": 0.03
+      }
+    ]
+  },
+  {
+    "name": "physics",
+    "status": "PASS",
+    "required": true,
+    "reason": "",
+    "commands": [
+      {
+        "label": "mcu_loop_fourwheel",
+        "cmd": [
+          "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+          "-m",
+          "unittest",
+          "physim.tests.test_mcu",
+          "physim.tests.test_closed_loop",
+          "physim.tests.test_full_field",
+          "physim.tests.test_integrated"
+        ],
+        "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 34,
+        "seconds": 5.84
+      }
+    ]
+  }
+]

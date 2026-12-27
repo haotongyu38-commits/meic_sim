@@ -1,187 +1,144 @@
 # 女娲补天 BR 仿真平台（meic_sim）
 
-在保留 Nuwa-R1 原比赛场地与可视化界面的前提下，为「自己的 BR 自主决策算法」加装了：
-随机残局出题、比赛状态保存/恢复、同一残局多算法对比、批量评测与统计、一个可替换的
-算法接口，以及一套 **MuJoCo 物理仿真闭环**（四舵轮底盘 + 虚拟 MCU 串口 + 相机/雷达/IMU
-+ 视觉/雷达定位/导航/决策算法回灌）。
+在保留 Nuwa-R1 逻辑层与 Three.js 可视化的前提下，提供随机残局、状态保存/恢复、
+同题算法对比，以及 **MuJoCo + MEIC v2 虚拟 MCU + 四舵轮参数化 BR** 的物理/感知闭环。
 
-- 逻辑层：`Nuwa-R1/`（残局/策略/基准）
-- 物理层：`physim/`（四舵轮、MEIC v2 串口、全场地、闭环）
-- BR 上位机：`meic_livo/`（四舵轮控制、坡道/阶梯/路线 2.5D 导航、决策、协议）
-- 视觉：`vision/`（R9 三模型）；定位：`localization/`（KISS-ICP / Point-LIO / FAST-LIVO）
-- 仿真器/桥/FAST-LIVO 配置：`nuwa_robotics/`、`fastlivo/`
+**先看 [docs/STATUS.md](docs/STATUS.md)**：那里按 `MEIC_SIM_FINAL.md` 的 P00–P15 记录实际
+命令、结果、失败原因、未完成项。摘要：[docs/ACCEPTANCE.json](docs/ACCEPTANCE.json)。
 
-**复现依赖见 `docs/DEPENDENCIES.md`**，使用与测试见 `docs/测试与使用指南.md`。
+> 本机验收环境是 macOS，**没有 ROS 2、R9 权重、完整 Go2 资产、实车 URDF 或真实串口**。
+> 本仓库没有实车验证结论；未运行项标 BLOCKED。查看 [docs/BASELINE.md](docs/BASELINE.md)
+> 了解来源版本 `c8f760e` 的 9 个反例和整改结果。
 
----
-
-## 一、最快上手
+## 一分钟上手
 
 ```bash
 cd meic_sim
-./scripts/sim.sh doctor      # 检查环境（需 Node 22+，本机优先用 ~/.nvm/versions/node/v22.23.4）
-./scripts/sim.sh build       # 安装依赖并构建（首次）
-./scripts/sim.sh run         # 打开浏览器可视化（http://127.0.0.1:5173/）
+./scripts/sim.sh doctor              # 按 logic/physics/vision/ros 逐项报告
+./scripts/sim.sh test                # JS + Python 策略单测
+./scripts/sim.sh verify              # 一键验收：真实退出码 + artifacts/<run_id>/
+./scripts/sim.sh audit --seeds 100   # 复现/复测审查脚本（9→0）
+./scripts/sim.sh build               # 安装依赖并构建 Nuwa-R1.html
 ```
 
-打开页面后：
+`scripts/lib.sh` 按 `BASH_SOURCE` 找仓库根，自动定位 Node（DSH/Electron、nvm、系统 node），
+并用仓库内置 `meic_livo`。Python 解释器优先 `$MEIC_PYTHON` → 仓库 `.venv/bin/python` →
+`python3`。脚本从任意工作目录启动都可以。
 
-- 右上角 **「残局」** 按钮（或按 **N**）打开工具箱。
-- 「随机生成」按给定种子出一题 BR 决策残局，剩余 25 秒，直接载入赛场。
-- 在工具箱「换算法重赛」里选择算法 A / B，点「本局 A/B 对比」或「批量评测并统计」。
-- 「手动编辑状态」可以改 BR 位姿、持物、塔层序、球状态和剩余时间（改的是仿真真值）。
+Python 物理依赖（一次）：`mujoco==3.14.0`、`numpy<2.5`、`PyYAML`、`Pillow`。
+视觉还需 `torch`/`ultralytics` 与 `MEIC_R9_DIR` 指向 R9 三个权重。
 
-不想开浏览器，也能命令行跑：
+## 目录
+
+```
+Nuwa-R1/                逻辑层、网页场地、残局工具箱
+  src/perception.js     观测 v2：visible / remembered / unknown 三态，输入白名单
+  src/endgame.js        残局、模板、锁观测分叉
+  src/benchmark*.js     同题对比（JS 同步 / Python 持续进程异步）
+  src/field.generated.js  由 config/field.yaml 生成，勿手改
+  src/python_policy.js  JSONL 持续 Python 策略进程适配器
+br_policy/              Python 策略接口、policies/、policy_server.py
+physim/                 MuJoCo 四舵轮、MEIC v2 MCU、通信队列、闭环、场地/机器人配置 reader
+meic_livo/              内置 BR 上位机（坡道/阶梯/路线 2D 控制、协议）
+config/                 field.yaml、robot.profile.yaml（唯一数据源；不是实测值）
+tools/meic_sim_audit.py 用户提供的审查复现脚本（未改逻辑）
+artifacts/              每次运行 manifest/日志/测试结果（本地证据）
+```
+
+## 四种运行方式（明确区分）
+
+| 方式 | 在哪里 | 说明 |
+|---|---|---|
+| `logic` | `Nuwa-R1/tests`、`cli/sim.mjs` | 合成观测、逻辑帧时钟、定时动作；快速出题/统计。不是物理闭环 |
+| `physics_test` | `physim/tests/test_mcu.py` 等 | 单测协议、四舵轮接触、控制器；部分可用理想证据 |
+| `sim_closed_loop` | `physim/integrated_loop.py` | 同一台参数化四舵轮，LiDAR 射线+轮编码器/IMU，真实坡道；当前只覆盖坡道段 |
+| `bag_replay` | **未实现** | 目前只有数据库/训练工具骨架；没有实车录包回放入口 |
+
+不同方式的结果不能相加当整车成功率。`logic` 的 ±120° 视觉是合成调试模型。
+
+## 常用命令
 
 ```bash
-./scripts/sim.sh test                              # 全部自动测试
 ./scripts/sim.sh endgame --seed 42 --remaining 25 --side red --difficulty hard
+./scripts/sim.sh retry --case <目录或scenario.json> --algo baseline
+./scripts/sim.sh fork --case <目录> --lock br,cargo,time --count 8
 ./scripts/sim.sh benchmark --seeds 10 --algo baseline --algo2 greedy
-./scripts/sim.sh fork --case <cases/某局目录> --lock br,cargo,time --count 8
-./scripts/sim.sh retry --case <cases/某局目录> --algo baseline
+# Python 持续进程策略（同 CLI；写 artifacts/<run-id>/ 不写 cases/）
+./scripts/sim.sh benchmark --seeds 3 --algo py:acceptance_wait --algo2 baseline --run-id my-run
+./scripts/sim.sh pypolicy              # 列出 Python 策略注册表（含版本/自动发现）
+./scripts/sim.sh run                   # dev server http://127.0.0.1:5173/
+./scripts/sim.sh run headless          # 只验证逻辑引擎可启动
 ```
 
----
+- `sim.sh verify [--groups logic,physics,...] [--run-id ...]`：逐命令保留退出码，完整日志在
+  `artifacts/<run-id>/<group>-*.log`；`manifest.json` 有环境/指纹/命令；`replay.json` 是失败重放。
+  默认必测 `logic,physics`；其它组缺依赖或环境不允许时打印 **BLOCKED**，不打印“全部完成”。
+- `sim.sh audit [--seeds 100]`：运行 `tools/meic_sim_audit.py`；exit=0 只表示此组无命中。
+- `sim.sh build` 已在本机实际成功；离线浏览器 smoke 见 `verify_all` 的 `ui_offline`。
 
-## 二、目录结构
+## 观测与动作契约
 
-```
-meic_sim/
-├── Nuwa-R1/                    # 原比赛场地 + 可视化（上游，保留原模式）
-│   ├── src/match.js            # 规则引擎（新增 BR 算法接管钩子，原模式不受影响）
-│   ├── src/snapshot.js         # 状态序列化/恢复 + 守恒校验
-│   ├── src/endgame.js          # 随机残局生成器、分叉变体、模板、手动编辑原语
-│   ├── src/perception.js       # 合成观测适配器 + 输入白名单 + 哈希
-│   ├── src/strategy.js         # BR 决策算法接口 + 内置基线
-│   ├── src/benchmark.js        # 同题多算法对比 + 批量统计
-│   ├── src/endgame-ui.js       # 残局工具箱 GUI
-│   └── cli/sim.mjs             # 逻辑版命令行入口
-├── br_policy/                  # Python 策略镜像（你的模型落点）
-│   ├── policy.py               # reset(context)/decide(observation) 接口 + 基线
-│   ├── run_observation.py      # 观测 → 决策 的适配器
-│   └── test_policy.py          # Python 策略自测
-├── scripts/sim.sh              # 一键脚本
-├── cases/                      # 保存的残局（scenario.json / result.json）
-└── docs/STATUS.md              # 阶段记录、证据、缺陷与下一步
-```
+观测 `schema = meic_sim.observation.v2`，只含白名单字段，**不含** episode_id、场景种子、
+文件名、裁判事件、未来帧、未观测库存。三种状态必须区分：
 
----
+- `visible`：当前真的看见（可以是空）；
+- `remembered`：之前见过且未过期，带 `evidence_age_s`；
+- `unknown`：从未见过或过期，数值字段为 `null`（不是 0）。
 
-## 三、你要改哪里（接入自己的 BR 算法）
-
-### 方案 A：直接在网页里跑（JS，最快）
-
-在 `Nuwa-R1/src/strategy.js` 里加一个工厂函数，实现同样的 `reset(context)` / `decide(observation)`：
-
-```js
-export function createMyPolicy(seed) {
-  let side = 'red'
-  return {
-    name: 'my_policy',
-    reset(ctx = {}) { side = ctx.side || 'red' },
-    decide(obs) {
-      // 只读 obs 里能拿到的字段（见第四节），返回高层动作：
-      return { intent: 'build', towerId: 0, confidence: 0.8, reason: '...' }
-    }
-  }
-}
-```
-
-然后注册到文件底部的 `STRATEGIES`：
-
-```js
-export const STRATEGIES = { ..., my_policy: createMyPolicy }
-```
-
-重新 `./scripts/sim.sh build`，工具箱里就会出现 `my_policy`。
-
-### 方案 B：Python 模型（推荐，方便移植训练模型）
-
-在 `br_policy/policy.py` 里写一个 `BasePolicy` 子类，`decide(observation)` 返回同样的
-动作 dict；在 `POLICIES` 里注册。用 `run_observation.py` 单题验证：
-
-```bash
-cd br_policy
-echo '{"cargo":[],"towers":[...],"transfer_pad":{...},...}' | python3 run_observation.py --policy my_policy --side red
-```
-
-模型权重放在 `br_policy/models/`，在 `reset()` 里加载一次。
-
-### 动作契约（高层意图，不输出轮速）
+动作契约（高层意图，不输出轮速）：
 
 ```text
-{ intent: 'wait' | 'load' | 'build' | 'placeBall' | 'flip' | 'stop',
+{ intent: 'wait'|'load'|'build'|'placeBall'|'flip'|'stop',
   towerId?: number, confidence: 0..1, reason: string }
 ```
 
-低层（路线、对准、能力校验、故障停车）仍由引擎负责；`build` 的 `towerId` 是观测里
-塔的 `id`（静态场地编号），引擎会校验物料/层序/可达性。
+`build`/`flip` 的 `towerId` 会先经 `normalizeAction` 校验；非法意图/目标被拒绝并记录。
+`benchmark.js` 在调用 `decide` 前先算观测哈希，并传入深度冻结副本；算法随机流用
+`policy_seed`，不是母题 seed。
 
----
+更多字段见 `Nuwa-R1/src/perception.js` 顶部与 `br_policy/policy.py` 顶部。
 
-## 四、观测与真值严格分离
+## Python 策略 / 公平 A/B
 
-- **真值**（`match` 对象：塔的 `parts`、球精确位置、对方计划、比分明细、场景种子）
-  只交给场景生成器、裁判和离线评测器，**绝不**直接进 `decide()`。
-- **观测**（`perception.js` 的输出）只含 BR 当时能得到的：本车位姿与置信度、持物与
-  机构反馈、剩余时间、可见塔的几何/颜色/证据年龄、交接区可见库存、球状态、对手可见
-  位置、静态场地资料、观测历史。
+- `br_policy/policy_server.py` 一个进程跑一整局：`ready/version`、JSONL `reset`、`decide`；
+  策略实例跨整局保持（不是每帧重新 reset）。stdout 只输出协议，策略 print 重定向到 stderr。
+- `src/python_policy.js` 支持超时（杀进程/取消）、异常、进程退出、版本不匹配；结果进入
+  失败记录/分母，不沿用旧结果。
+- CLI：`--algo py:<name>`；`compareAlgorithmsAsync` 支持 `py:` 与 JS 策略混合或 A/A。
+- 验收夹具：`acceptance_wait`（始终 wait 仍能接管）、`acceptance_memory`（第 2 次 decide 变
+  动作）、`acceptance_timeout`、`acceptance_error`。
+- 未接：网页下拉/受限本地服务、100 题配对统计与最差 3 题回放。
 
-观测顶层键白名单见 `perception.js` 的 `INPUT_WHITELIST`，测试会核对「不泄漏字段」。
-合成观测已明确标注，**不据此报告真实感知性能**。
+## 场地与机器人（唯一数据源）
 
----
+- `config/field.yaml`：`web_v4` 与 `xml_field_baked` 两个命名剖面，**都**
+  `status: inherited_unsanctioned`，不是 official/surveyed。`active: web_v4` 是显式仿真选择。
+  `scripts/generate_field.py` 从 active profile 生成 `Nuwa-R1/src/field.generated.js` 与
+  `nuwa_robotics/mujoco/nuwa_go2_field.xml` 地形几何（幂等）。
+  原 XML 保存在 `nuwa_go2_field.xml_field_baked.xml` 仅对照。详见 [docs/FIELD_REVIEW.md](docs/FIELD_REVIEW.md)。
+- `config/robot.profile.yaml`：`br_parametric_v1`（四舵轮、3 个参数化轮/质量/尺寸、IMU site）
+  或 `go2_reference`；**当前没有实车 URDF，`urdf: null`**。切换 profile：`full_field.scene(profile=...)`
+  / `drive(data, cmd, profile)`；独立检查器可看 `robot_profile.py`。
+- 环境变量：`MEIC_LIVO_ROOT`、`MEIC_R9_DIR`、`MEIC_NUWA_ROOT`、`MEIC_PYTHON`、`MEIC_NODE`。
+- 场地数据与 Go2 完整资产不在仓库内；Go2 测试在本机 BLOCKED。
 
-## 五、命令行
+## 实现事实（与旧 README 不同、已修复）
 
-```bash
-./scripts/sim.sh <doctor|build|run|test|endgame|retry|fork|benchmark>
-```
+- 虚拟 MCU：上下行序号独立；STOP→READY 上升沿；能力/零速 REQUEST/同号 RUNNING/EXECUTE/
+  实际证据 `confirm()`/STOP→IDLE；100 ms 独立 tick 超时驻停；旧任务不复活。
+- 坡道闭环：控制器 → `Link.issue` → 时间戳传输队列 → `CommandDecoder` → `VirtualMCU` →
+  MCU 输出 → 四舵轮；控制器位姿来自轮编码器+IMU `ProprioceptiveOdometry`（不再 xpos+xmat）。
+  真值仅用于物理完成证据/事后评测。seed 7 坡道 DONE、估计误差 0.0095 m。
+- 场地高度：JS 与 MuJoCo 碰撞体同源；10136 点最大差 1.74 mm（阈值 5/10 mm）。
+- 残局：时间来自逻辑帧（3..120 整数秒）；t07–t12 未实现明确失败；t01–t06 有触发证据；
+  默认分叉 `lock_observation`，800/800 变体初始观测一致；`free` 模式允许可见变化。
+- 指标：`localization/metrics.py` 比较轨迹向量（不是位移模长）；无数据/短轨迹/重叠不足失败。
 
-- `endgame --seed 42 --remaining 25 --side red --difficulty hard [--template t03] [--count 1]`
-- `retry --case <目录|scenario.json> --algo baseline --side red`
-- `fork --case <目录> --lock br,cargo,time --count 8 --side red`
-- `benchmark --seeds 10 --algo baseline --algo2 greedy [--case <目录>] [--remaining 25]`
+## 已知边界与下一步（未通过项不藏在完成栏）
 
-`benchmark` 输出每局首动作、分差、胜平负、均值分差与 95% 置信区间、违规数；每局原始
-结果写入 `cases/<episode>/result.json`。
-
----
-
-## 六、快捷键（与原有不冲突）
-
-| 键 | 动作 |
-| --- | --- |
-| N | 打开残局工具箱 |
-| Shift+N | 基于当前局分叉 8 个变体 |
-| Shift+R | 原局重赛（R 仍是申请重试） |
-| B | 打开残局工具箱（批量入口） |
-
-原有 W/A/S/D/Q/E/F/T/V/C/R/H/M/P/1–4/空格/回车 全部保留。
-
----
-
-## 七、测试与验收证据
-
-```bash
-./scripts/sim.sh test          # 27 个 JS 引擎/逻辑测试 + 5 个 Python 策略测试
-node tests/gui_smoke.mjs       # 需本机 google-chrome：无头加载 GUI、点开工具箱、随机出题
-```
-
-已实测的验收点（见 `docs/STATUS.md`）：
-
-- 100 个种子全部生成合法局面，物料守恒（块 + 塔顶）通过。
-- 模板 t01–t06 覆盖；t07–t12 登记为「未实现 → 降级通用残局」。
-- 「相同可见信息、不同隐藏塔况」对：观测哈希一致，隐藏真值不同。
-- 序列化/恢复往返一致；同一种子确定复现。
-- A/B 对比产出配对分差、胜平负、置信区间。
-
----
-
-## 八、已知边界与下一步
-
-- 逻辑版没有物理接触、真实传感器、串口。BR 的「到达」「夹取」「放置」沿用原引擎的
-  定时任务与计分，**不是**物理闭环。
-- 后续按 `MEIC_SIM_PROMPTS.md` 顺序接入：实车 URDF（P03）、物理引擎与虚拟传感器
-  （P02/P04）、雷达导航（P07）、视觉识别（P06）、机构控制（P08）、虚拟串口（P03）。
-- 真实串口、实车、远端仓库一律不碰。
+- **P07–P15 外部依赖 BLOCKED**：实车 URDF/mesh、D455/MID360/IMU 外参、R9 权重、ROS 2
+  Humble、Nav2、真实机构（升降/夹爪/爬阶）、实车录包。
+- 当前只有坡道段 `sim_closed_loop`，不是一局完整自主比赛。
+- 合成观测的 ±120° 视场不能作为视觉性能；没有动态彩色地图/真实 LIDAR-LIVO。
+- 未做：Nav2 每层 mask/代价地图/全故障矩阵、抓放/球物理闭环、训练/标注/复盘全链路。
+- 先看 `docs/STATUS.md` 每阶段的“未完成/阻塞”和 `docs/ACCEPTANCE.json`。

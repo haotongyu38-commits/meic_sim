@@ -1,0 +1,27 @@
+# P07 robot_profile（无实车 URDF 时的参数化样车，不是实车实测参数）。
+schema: meic_sim.robot_profile.v1
+active: br_parametric_v1
+profiles:
+  br_parametric_v1:
+    robot_id: br_parametric_v1
+    status: parametric_sample_unverified
+    urdf: null
+    drive: four_swerve
+    modules: [[0.21, 0.185], [0.21, -0.185], [-0.21, 0.185], [-0.21, -0.185]]
+    wheel_radius: 0.065
+    base_mass: 30.0
+    wheel_mass: 1.0
+    steer_mass: 0.5
+    base_half_size: [0.298, 0.25, 0.036]
+    base_pos_z: 0.015
+    base_z: 0.121
+    wheel_sphere: true
+    sensors: {imu_site: imu, camera: null, lidar: null}
+    mechanisms: {lift: false, gripper: false, climb: false}
+    notes: "复用 meic_livo ramp_mujoco 的四舵轮几何；真实 URDF/网格/惯量/机构未提供。"
+  go2_reference:
+    robot_id: go2_reference
+    status: reference_only_assets_missing
+    drive: quadruped
+    urdf: null
+    notes: "原有 Go2 参考；完整网格/策略未随仓库打包，不可作为四舵轮 BR 验收对象。"

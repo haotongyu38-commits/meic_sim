@@ -18,3 +18,10 @@ cases/**/results.json
 
 # 本地环境
 .env
+
+# 本地私有清单（不得公开）
+.local/
+.venv
+# 运行证据目录可保留少量文本；大日志/图片本地清理
+artifacts/**/screenshots/
+Nuwa-R1/screenshots/

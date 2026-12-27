@@ -5,24 +5,29 @@ from pathlib import Path
 这是你自己的 BR 上位机算法的落点。只需要实现 reset(context) 和
 decide(observation)，返回高层动作 dict，不需要输出轮速或位姿。
 
-观测结构与前端 src/perception.js 完全一致（合成观测，非真实传感器）：
+观测结构与前端 src/perception.js 完全一致（schema v2，合成观测，非真实传感器）：
     observation = {
-      "schema": "meic_sim.observation.v1",
-      "episode_id": "...", "side": "red", "remaining_s": 25.0,
-      "received_at_s": 155.0,
+      "schema": "meic_sim.observation.v2",
+      "side": "red", "remaining_s": 25.0, "received_at_s": 155.0,
       "ego": {"pose": {"x","z","yaw","level"}, "confidence","vx","vz","omega",
               "docked","upper","penalty_s"},
       "cargo": [{"object_type":"block|cap|ball","slot_id":0,"held":True}],
       "mechanism": {"task":{"kind"}|None,"progress","gripper_open","faults":[]},
       "towers": [{"id":0,"level":1,"bearing_rad","distance_m",
-                  "observed_layers":["red"]|None,"visible":True,
-                  "occluded":False,"evidence_age_s":0.0}],
-      "transfer_pad": {"bearing_rad","distance_m","blocks","caps","visible","evidence_age_s"},
-      "ball": {"status":"unknown|available|held|placed","bearing_rad","distance_m","visible","evidence_age_s"},
-      "opponent": {"bearing_rad","distance_m","visible","evidence_age_s"} | None,
+                  "observed_layers":["red"]|None,"visible":True,"state":"visible|remembered|unknown",
+                  "occluded":False,"evidence_age_s":0.0|None}],
+      "transfer_pad": {"bearing_rad","distance_m","blocks":int|None,"caps":int|None,
+                       "visible":bool,"state":"visible|remembered|unknown","evidence_age_s":0.0|None},
+      "ball": {"status":"unknown|available|held|placed","state":"unknown|visible|remembered|held",
+               "body_position":{x,z}|None,"bearing_rad":float|None,"distance_m":float|None,
+               "visible":bool,"evidence_age_s":float|None},
+      "opponent": {"bearing_rad","distance_m","visible","state","evidence_age_s"} | None,
       "static": {"tower_layout":[{"id","x","z","level"}]},
       "history":[...]
     }
+
+unknown 表示没观测到：blocks/caps/bearing/distance 等一律是 None，不是 0。
+episode_id/场景种子/文件名/裁判事件不在观测里。
 
 动作契约（高层意图，低层负责路线/对准/能力校验/故障停车）：
     {"intent": "wait"|"load"|"build"|"placeBall"|"flip"|"stop",
@@ -46,6 +51,16 @@ class BasePolicy:
 
 def _act(intent, towerId=None, confidence=0.5, reason=""):
     return {"intent": intent, "towerId": towerId, "confidence": confidence, "reason": reason}
+
+
+def _pad_known(pad):
+    return (isinstance(pad, dict) and isinstance(pad.get("blocks"), (int, float))
+            and isinstance(pad.get("caps"), (int, float))
+            and not isinstance(pad.get("blocks"), bool) and not isinstance(pad.get("caps"), bool))
+
+
+def _pad_has_material(pad):
+    return _pad_known(pad) and pad["blocks"] + pad["caps"] > 0
 
 
 def _visible_towers(obs):
@@ -88,10 +103,10 @@ class BaselinePolicy(BasePolicy):
 
         pad = obs.get("transfer_pad", {})
         if len(cargo) == 0:
-            if pad.get("visible") and (pad.get("blocks", 0) + pad.get("caps", 0)) > 0 and obs["ego"].get("docked"):
+            if _pad_has_material(pad) and obs["ego"].get("docked"):
                 return _act("load", confidence=0.9, reason="停靠交接区，加载物料")
-            if pad.get("blocks", 0) + pad.get("caps", 0) > 0:
-                return _act("load", confidence=0.7, reason="交接区有物料，返回加载")
+            if _pad_has_material(pad):
+                return _act("load", confidence=0.7, reason="记忆中交接区有物料，返回复核")
             if flippable and remaining > 12:
                 t = _pick_tower(flippable, self.side, "flip", remaining)
                 return _act("flip", towerId=t["id"], confidence=0.6, reason="翻对方塔顶以争分")
@@ -143,7 +158,7 @@ class GreedyPolicy(BasePolicy):
                 best = max(cands, key=lambda t: t["level"] * 40)
                 return _act("build", towerId=best["id"], confidence=0.7, reason="贪心：完成即时得分最高的塔")
         pad = obs.get("transfer_pad", {})
-        if not cargo and pad.get("blocks", 0) + pad.get("caps", 0) > 0:
+        if not cargo and _pad_has_material(pad):
             return _act("load", confidence=0.7, reason="贪心：去加载物料")
         return _act("wait", confidence=0.4, reason="贪心：待命")
 
@@ -155,7 +170,7 @@ class RandomPolicy(BasePolicy):
 
     def reset(self, context):
         super().reset(context)
-        self.seed = context.get("seed", 1)
+        self.seed = context.get("policy_seed", context.get("seed", 1))
 
     def decide(self, observation):
         self.seed = (self.seed * 1103515245 + 12345) & 0xFFFFFFFF
@@ -166,7 +181,7 @@ class RandomPolicy(BasePolicy):
         if "ball" in cargo:
             return _act("placeBall", reason="随机：安放球")
         pad = obs.get("transfer_pad", {})
-        if not cargo and pad.get("blocks", 0) + pad.get("caps", 0) > 0:
+        if not cargo and _pad_has_material(pad):
             choices.append(_act("load"))
         kind = cargo[0] if cargo else None
         if kind == "block":
@@ -185,7 +200,7 @@ class MlpPlaceholderPolicy(BasePolicy):
 
     def reset(self, context):
         super().reset(context)
-        self.seed = context.get("seed", 3)
+        self.seed = context.get("policy_seed", context.get("seed", 3))
         self.base = BaselinePolicy()
         self.base.reset(context)
 

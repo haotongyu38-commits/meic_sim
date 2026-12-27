@@ -69,8 +69,8 @@ class EndgameReset(unittest.TestCase):
         try:
             eng.reset_from_snapshot(snap)
             pose = eng.observe_br_pose()
-            # 蓝队 BR（nuwa 的 br 机器人）应大致在 (2.1, 0.5)（Nuwa 坐标）
-            self.assertAlmostEqual(pose["x"], 2.1, places=1)
+            # 默认只载入红队：红 BR 在 (-2.1, 0.5)，不再被蓝队覆盖。
+            self.assertAlmostEqual(pose["x"], -2.1, places=1)
             self.assertAlmostEqual(pose["z_nuwa"], 0.5, places=1)
             lidar = eng.observe_lidar("tr")
             self.assertGreater(len(lidar), 100)

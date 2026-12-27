@@ -6,14 +6,12 @@ import unittest
 
 import mujoco as mj
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "physim"))
+sys.path.insert(0, os.path.join(ROOT, "meic_livo/ros/meic_livo"))
 
 from physim.full_field import scene, drive, spawn_at_ramp_bottom  # noqa: E402
-
-MEIC = "/data/workspace/meic_livo/ros/meic_livo"
-if MEIC not in sys.path:
-    sys.path.insert(0, MEIC)
 
 
 @unittest.skipIf(os.environ.get("MEIC_SKIP_PHYSICS") == "1", "physics disabled")

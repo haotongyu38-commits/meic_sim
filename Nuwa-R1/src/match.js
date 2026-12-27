@@ -14,15 +14,8 @@ const count = (items, kind) => items.filter(v => v === kind).length
 const pair = side => side === 'red' ? 'blue' : 'red'
 const inLane = (x, z) => Math.abs(x) >= 3 && Math.abs(x) <= 4 && Math.abs(z) <= 2.7
 
-export function heightAt(x, z) {
-  const ax = Math.abs(x), az = Math.abs(z)
-  if (ax <= 1.5 && az <= 1.5) return .9
-  if (ax <= 3 && az <= 3) return .6
-  if (!inLane(x, z)) return 0
-  if (z < .8) return .6 * ((z + 2.7) / 3.5)
-  if (z <= 1.8) return .6
-  return z <= 2.1 ? .45 : z <= 2.4 ? .30 : .15
-}
+import { heightAt } from './field.generated.js'
+export { heightAt }
 
 function robot(x, z, role) {
   return {

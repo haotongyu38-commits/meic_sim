@@ -1,0 +1,102 @@
+{
+  "run_id": "P01-verify-logic-physics",
+  "started_at": "2026-12-27T21:11:06+0800",
+  "duration_s": 7.89,
+  "command": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python scripts/verify_all.py --groups logic,physics --run-id P01-verify-logic-physics",
+  "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "python_executable": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+  "node": "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.pjbLc0/node",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "required": [
+    "logic",
+    "physics"
+  ],
+  "git_commit": "6c65f1dfda0ca88cac831bb74e97c2dbe79a04dd",
+  "git_branch": "master",
+  "git_status_short": "M Nuwa-R1/src/benchmark.js\n M Nuwa-R1/src/endgame.js\n M Nuwa-R1/src/perception.js\n M Nuwa-R1/src/snapshot.js\n M Nuwa-R1/src/strategy.js\n M physim/engine.py\n M physim/full_field.py\n M physim/integrated_loop.py\n M physim/mcu.py\n M physim/tests/test_closed_loop.py\n M physim/tests/test_full_field.py\n M physim/tests/test_integrated.py\n M physim/tests/test_mcu.py\n M scripts/sim.sh\n M scripts/verify_all.sh\n M vision/r9_inference.py\n?? .venv\n?? Nuwa-R1/tests/audit_regression.test.mjs\n?? artifacts/\n?? physim/odometry.py\n?? physim/paths.py\n?? physim/serial_sim.py\n?? scripts/doctor.py\n?? scripts/lib.sh\n?? scripts/verify_all.py\n?? tools/",
+  "groups": [
+    {
+      "name": "logic",
+      "status": "PASS",
+      "required": true,
+      "reason": "",
+      "commands": [
+        {
+          "label": "js_tests",
+          "cmd": [
+            "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.pjbLc0/node",
+            "--test",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/audit_regression.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/benchmark.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/endgame.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/match.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/perception.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/snapshot.test.mjs"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 44,
+          "seconds": 2.01
+        },
+        {
+          "label": "python_policy",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy/test_policy.py"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 5,
+          "seconds": 0.03
+        }
+      ]
+    },
+    {
+      "name": "physics",
+      "status": "PASS",
+      "required": true,
+      "reason": "",
+      "commands": [
+        {
+          "label": "mcu_loop_fourwheel",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "-m",
+            "unittest",
+            "physim.tests.test_mcu",
+            "physim.tests.test_closed_loop",
+            "physim.tests.test_full_field",
+            "physim.tests.test_integrated"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 34,
+          "seconds": 5.84
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0
+  },
+  "exit_required_bad": [],
+  "strict": false,
+  "resolved": {
+    "MEIC_LIVO_ROOT": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo"
+  },
+  "config_fingerprints": {
+    "ramp.example.yaml": "939dc9300264f0c81c574288f14c5d01b0289014da28c39bbda6b751ddfdd3a9",
+    "package.json": "7df9e46b667eb826541f8ed9b993fc12c13866b825dfeb6557fab2a5970df04d",
+    "full_field.py": "8b3d1f9e81fcbf6380fb3fe13726e0a5fff75fb8bab423da4136098a7b9c1e20",
+    "mcu.py": "6d3ea8328acbaa324ee8a992185d9e3d6d7c0cedbec057cc6acfbc506dee8b86",
+    "integrated_loop.py": "27d8f2bc59ace4beb8f8a5512a17849fb35b5b8f538c440698e4e345758c60c3",
+    "perception.js": "1401322f380c8794dbb948dca13927baee12d8ea4406a3e7030d1e543b2fe5ce"
+  }
+}

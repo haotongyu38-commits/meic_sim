@@ -7,9 +7,9 @@
 // 生成器与离线评测器可以使用仿真真值；策略（decide）永远只能拿到 perception 输出。
 
 import { Match, heightAt } from './match.js'
-import { createRng, pick, shuffle, randInt } from './rng.js'
-import { serializeMatch, restoreMatch, validateState, validateStateFull, makeEpisodeId } from './snapshot.js'
-import { createPerception } from './perception.js'
+import { createRng, pick, shuffle, randInt, hashString } from './rng.js'
+import { serializeMatch, restoreMatch, validateState, validateStateFull, makeEpisodeId, contentKey } from './snapshot.js'
+import { createPerception, hashObservation } from './perception.js'
 
 const SIDES = ['red', 'blue']
 const count = (arr, v) => arr.filter(x => x === v).length
@@ -201,7 +201,7 @@ export const TEMPLATES = [
   { id: 't03', name: '只差塔顶+遮挡', desc: '剩 20 秒，某塔只差塔顶，另一目标被临时遮挡', implemented: true },
   { id: 't04', name: '球塔冲突', desc: '剩 15 秒，球任务与完成一座塔冲突', implemented: true },
   { id: 't05', name: '临近超时', desc: '剩 8 秒，继续动作可能超时，比较就近得分、等待和停车', implemented: true },
-  { id: 't06', name: '改选本层', desc: '上层目标暂时不可达，考察放弃并改选本层任务', implemented: true },
+  { id: 't06', name: '改选本层', desc: '上层目标已无得分机会（L2 已完成且归我方），考察放弃上层并改选本层任务', implemented: true },
   { id: 't07', name: '塔况刚变·BEV 残影', desc: '对方刚改变塔况，旧 BEV 仍有残影，考察复核与恢复', implemented: false },
   { id: 't08', name: '相似塔遮挡', desc: '两座相似塔遮挡，观测不足，考察是否盲放', implemented: false },
   { id: 't09', name: '交接区空·TR 将至', desc: '交接区暂时为空，TR 即将靠近但不得发送意图给 BR', implemented: false },
@@ -212,25 +212,83 @@ export const TEMPLATES = [
 
 export function templateById(id) { return TEMPLATES.find(t => t.id === id) || null }
 
+export const GENERATOR_VERSION = 'meic_endgame.v2'
+export const MIN_REMAINING_S = 3
+export const MAX_REMAINING_S = 120
+const FRAME_S = 1 / 60
+
 // —— 主生成器 -------------------------------------------------------------
 export function generateEndgame(opts = {}) {
   const seed = opts.seed ?? 42
-  const remaining = clamp(Math.round(opts.remaining ?? 25), 3, 120)
+  const requested = opts.remaining ?? 25
+  const remaining = Number(requested)
   const side = opts.side === 'blue' ? 'blue' : 'red'
   const difficulty = opts.difficulty ?? 'normal'
   const template = opts.template || null
 
+  // 超出范围 / 非整数秒必须以明确的失败返回，不能静默 clamp 成另一时刻。
+  if (!Number.isFinite(remaining) || !Number.isInteger(remaining) ||
+      remaining < MIN_REMAINING_S || remaining > MAX_REMAINING_S) {
+    return {
+      match: null,
+      meta: {
+        seed, requested_seed: seed, effective_seed: seed,
+        requested_remaining_s: requested, remaining_s: remaining, side, difficulty, template,
+        generator_version: GENERATOR_VERSION, supported: false,
+        reachable: 'unsupported_time', error: 'remaining_out_of_range',
+        retries: 0, fail_reasons: [`remaining=${requested} 超出 ${MIN_REMAINING_S}..${MAX_REMAINING_S} 秒`],
+        validation: { valid: false, errors: ['remaining_out_of_range'] }
+      }
+    }
+  }
+  if (template) {
+    const def = templateById(template)
+    if (!def) {
+      return {
+        match: null,
+        meta: {
+          seed, requested_seed: seed, effective_seed: seed, remaining_s: remaining, side, difficulty, template,
+          generator_version: GENERATOR_VERSION, supported: false,
+          reachable: 'unsupported_template', error: 'unknown_template',
+          retries: 0, fail_reasons: [`未知模板 ${template}`],
+          validation: { valid: false, errors: ['unknown_template'] }
+        }
+      }
+    }
+    if (!def.implemented) {
+      // 未实现模板必须失败并说明原因；禁止退化为普通残局还按模板名计分。
+      return {
+        match: null,
+        meta: {
+          seed, requested_seed: seed, effective_seed: seed, remaining_s: remaining, side, difficulty, template,
+          generator_version: GENERATOR_VERSION, supported: false, implemented: false,
+          reachable: 'unsupported_template', error: 'template_not_implemented',
+          retries: 0, fail_reasons: [`模板 ${template} 尚未实现（${def.name}）`],
+          validation: { valid: false, errors: ['template_not_implemented'] }
+        }
+      }
+    }
+  }
+
   const maxRetries = opts.maxRetries ?? 8
   const failReasons = []
+  const rejected = []
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const seedThis = typeof seed === 'number' ? seed + attempt : seed + '#' + attempt
+    // 重采样使用独立的派生流，不会占用下一题的 seed（旧实现 seed+attempt 会撞下一题）。
+    const seedThis = attempt === 0
+      ? seed
+      : (typeof seed === 'number' ? (seed * 1000003 + attempt * 7919) >>> 0 : `${seed}#retry${attempt}`)
     const rng = createRng(seedThis)
     try {
       const options = buildOptions(rng, opts)
       const m = new Match(options)
       m.drive('auto')
-      const sliceTime = clamp(180 - remaining, 10, 170)
+      const sliceTime = 180 - remaining
       advanceTo(m, sliceTime)
+      // 时间只能来自逻辑帧。提前终局或偏差超过 1 帧必须重采样，不能静默换时刻。
+      if (m.over || Math.abs(180 - m.time - remaining) > FRAME_S + 1e-6) {
+        throw new Error(`时间不符: requested=${remaining}s actual=${(180 - m.time).toFixed(3)}s over=${m.over}`)
+      }
       const mutations = applyTemplate(m, rng, { remaining, side, difficulty, template, opts })
       // 红队 BR 缺省空载落位到平台，等待算法接管。
       const checks = validateState(m)
@@ -238,19 +296,38 @@ export function generateEndgame(opts = {}) {
       if (!checks.valid || !full.valid) {
         throw new Error('校验失败: ' + [...checks.errors, ...full.errors].join('; '))
       }
+      if (template) {
+        const evidence = verifyTemplate(m, template, { remaining, side, difficulty })
+        mutations.push({ op: 'template_evidence', id: template, evidence })
+      }
+      // 内容指纹排除题目 ID / 生成时间，用于之后的去重与统计。
+      const content_hash = hashString(contentKey(serializeMatch(m)))
       return {
         match: m,
         meta: {
-          seed: seedThis, remaining_s: remaining, side, difficulty, template,
+          seed: seedThis, requested_seed: seed, effective_seed: seedThis, remaining_s: remaining,
+          actual_remaining_s: +(180 - m.time).toFixed(4),
+          side, difficulty, template, generator_version: GENERATOR_VERSION,
+          supported: true, implemented: template ? true : undefined,
           slice_time_s: sliceTime, reachable: 'slice_of_legal_match',
-          mutations, retries: attempt, fail_reasons: failReasons,
+          content_hash, mutations, retries: attempt, fail_reasons: failReasons,
+          rejected_attempts: rejected,
           validation: { valid: true, errors: [] }
         }
       }
     } catch (e) {
       failReasons.push(String(e.message || e))
+      rejected.push({ attempt, effective_seed: seedThis, reason: String(e.message || e) })
       if (attempt === maxRetries) {
-        return { match: null, meta: { seed, remaining_s: remaining, side, difficulty, template, retries: attempt, fail_reasons: failReasons, validation: { valid: false, errors: failReasons } } }
+        return {
+          match: null,
+          meta: {
+            seed, requested_seed: seed, effective_seed: seedThis, remaining_s: remaining, side, difficulty, template,
+            generator_version: GENERATOR_VERSION, supported: false, retries: attempt,
+            fail_reasons: failReasons, rejected_attempts: rejected,
+            validation: { valid: false, errors: failReasons }
+          }
+        }
       }
     }
   }
@@ -283,13 +360,9 @@ function applyTemplate(m, rng, ctx) {
 
   const id = templateById(template)?.id || null
   if (id && TEMPLATE_HANDLERS[id]) {
-    try {
-      TEMPLATE_HANDLERS[id](m, rng, { side, difficulty })
-      mutations.push({ op: 'template', id })
-    } catch (e) {
-      mutations.push({ op: 'template_degraded', id, reason: String(e.message || e) })
-      applyDefault(m, rng, { side, difficulty })
-    }
+    // 不再“异常后退化默认题并保留模板名”。异常向上抛，由 generateEndgame 重采样/失败。
+    const evidence = TEMPLATE_HANDLERS[id](m, rng, { side, difficulty, remaining: ctx.remaining })
+    mutations.push({ op: 'template', id, evidence: evidence || null })
   } else {
     applyDefault(m, rng, { side, difficulty })
   }
@@ -340,6 +413,7 @@ const TEMPLATE_HANDLERS = {
     stockBuffer(m, t, 2, 1)
     setBRCargo(m, ctx.side, [])
     placeBR(m, ctx.side, { x: t.sign * 2.61, z: 1.3, yaw: -t.sign * Math.PI / 2, upper: true })
+    t.br.docked = true
   },
   // 持大块选塔：近塔收益低（塔基 10），远塔收益高（L2 中段 40）但耗时长。
   t02(m, rng, ctx) {
@@ -354,6 +428,7 @@ const TEMPLATE_HANDLERS = {
     setTowerParts(m, nearIdx, [])
     setTowerParts(m, farIdx, [other.side])
     placeBR(m, side, { x: t.sign * 2.1, z: side === 'red' ? 1.2 : -1.2, upper: true })
+    return { nearIdx, farIdx }
   },
   // 只差塔顶 + 另一目标被遮挡。
   t03(m, rng, ctx) {
@@ -364,6 +439,7 @@ const TEMPLATE_HANDLERS = {
     if (nearIdx < 0) throw new Error('缺少近塔')
     setTowerParts(m, nearIdx, [side, side])
     placeBR(m, side, { x: t.sign * 2.1, z: side === 'red' ? 1.2 : -1.2, upper: true })
+    return { capTarget: nearIdx }
   },
   // 球任务 vs 完成塔。
   t04(m, rng, ctx) {
@@ -376,6 +452,8 @@ const TEMPLATE_HANDLERS = {
     setTowerParts(m, nearIdx, [side, side])
     setBRCargo(m, side, [])
     placeBR(m, side, { x: t.sign * 2.61, z: 1.3, yaw: -t.sign * Math.PI / 2, upper: true })
+    t.br.docked = true
+    return { capTarget: nearIdx }
   },
   // 临近超时：持大块、塔远，比较就近得分/等待/停车。
   t05(m, rng, ctx) {
@@ -386,20 +464,82 @@ const TEMPLATE_HANDLERS = {
     if (nearIdx < 0) throw new Error('缺少近塔')
     setTowerParts(m, nearIdx, [])
     placeBR(m, side, { x: t.sign * 2.1, z: side === 'red' ? 2.4 : -2.4, upper: true })
+    return { emptyTower: nearIdx }
   },
-  // 上层目标不可达，改选本层。
+  // 上层已无得分机会（两座 L2 均完成且归我方），改选本层。
   t06(m, rng, ctx) {
     const t = m[ctx.side], side = ctx.side
-    stockBuffer(m, t, 3, 1)
+    stockBuffer(m, t, 1, 0)
     setBRCargo(m, side, ['block'])
-    const l2Idx = m.towers.findIndex(tw => tw.level === 2)
-    if (l2Idx < 0) throw new Error('缺少 L2 塔')
-    setTowerParts(m, l2Idx, [side, side, side])
-    const nearIdx = towerNear(m, side, 1)
-    if (nearIdx < 0) throw new Error('缺少近塔')
-    setTowerParts(m, nearIdx, [])
+    // 用全局物料池重建：上层两座都完成归我方，本层清空留出可见任务。
+    const desired = m.towers.map(tw => tw.level === 2 ? [side, side, side] : [])
+    rebuildBoard(m, desired)
     placeBR(m, side, { x: t.sign * 2.1, z: side === 'red' ? 1.2 : -1.2, upper: true })
+    return {}
   }
+}
+
+function firstVisibleEmptyL1(m, side) {
+  const obs = createPerception(m, side).buildObservation()
+  return obs.towers.filter(t => t.level === 1 && t.visible && t.observed_layers !== null && t.observed_layers.length < 2).map(t => t.id)
+}
+
+// 每个模板必须有真实的触发证据；仅名字匹配不算。
+function verifyTemplate(m, template, ctx) {
+  const side = ctx.side, t = m[side]
+  const obs = createPerception(m, side).buildObservation()
+  const capTargets = m.towers.map((tw, i) => tw.parts.length === 2 && tw.parts[0] === side && tw.parts[1] === side ? i : -1).filter(i => i >= 0)
+  const l2 = m.towers.map((tw, i) => tw.level === 2 ? { i, parts: tw.parts } : null).filter(Boolean)
+  const unknownTowers = obs.towers.filter(x => x.state === 'unknown').map(x => x.id)
+  let e
+  switch (template) {
+    case 't01':
+      e = {
+        pad_blocks: count(t.buffer, 'block'), pad_caps: count(t.buffer, 'cap'),
+        cargo: t.br.cargo.slice(), docked: t.br.docked,
+        pad_observed: obs.transfer_pad.state === 'visible' && obs.transfer_pad.blocks === count(t.buffer, 'block')
+      }
+      if (e.pad_blocks < 1 || e.pad_caps < 1 || e.cargo.length !== 0 || !e.docked)
+        throw new Error('t01 触发失败: 交接区应同时有大块与塔顶且 BR 空载停靠')
+      break
+    case 't02': {
+      const near = towerNear(m, side, 1), far = towerFar(m, side, 2)
+      e = { near, near_parts: m.towers[near]?.parts || [], far, far_parts: m.towers[far]?.parts || [], cargo: t.br.cargo.slice() }
+      if (!e.cargo.includes('block') || e.near_parts.length !== 0 || e.far_parts.length === 0)
+        throw new Error('t02 触发失败: 应持大块且近塔空、远塔有收益')
+      break
+    }
+    case 't03':
+      e = { cargo: t.br.cargo.slice(), capTargets, unknownTowers, visibleTowers: obs.towers.filter(x => x.visible).length }
+      if (!e.cargo.includes('cap') || !capTargets.length || unknownTowers.length === 0)
+        throw new Error('t03 触发失败: 应持塔顶、存在只差塔顶的塔，并存在观测不到的塔')
+      break
+    case 't04':
+      e = { ballReady: m.ballReady, ballOwner: m.ballOwner, capTargets, cargo: t.br.cargo.slice(), ball_obs: obs.ball.status }
+      if (!e.ballReady || e.ballOwner || !capTargets.length || e.cargo.length !== 0)
+        throw new Error('t04 触发失败: 五色石可取且同时存在待补塔顶目标')
+      break
+    case 't05': {
+      const empty = m.towers.map((tw, i) => tw.level === 1 && tw.parts.length === 0 ? i : -1).filter(i => i >= 0)
+      e = { remaining_s: ctx.remaining, cargo: t.br.cargo.slice(), empty_level1: empty }
+      if (Math.abs(ctx.remaining - 8) > 1e-9 || !e.cargo.includes('block') || !empty.length)
+        throw new Error('t05 触发失败: 最后 8 秒应持大块并存在空塔可比较')
+      break
+    }
+    case 't06': {
+      const upperActionable = l2.filter(x => x.parts.length < 3 || x.parts[2] !== side)
+      e = {
+        upper: l2, upper_actionable: upperActionable.length,
+        cargo: t.br.cargo.slice(), visibleEmptyLevel1: firstVisibleEmptyL1(m, side)
+      }
+      if (upperActionable.length || e.cargo.length === 0 || e.visibleEmptyLevel1.length === 0 || l2.length === 0)
+        throw new Error('t06 触发失败: 上层应已无收益且本层存在可见空塔')
+      break
+    }
+    default:
+      throw new Error(`未知模板 ${template}`)
+  }
+  return e
 }
 
 function towerNear(m, side, level) {
@@ -418,40 +558,154 @@ function towerFar(m, side, level) {
 }
 
 // —— 分叉变体 -------------------------------------------------------------
-export function forkVariants(parent, opts = {}) {
+// 两种模式：
+//   lock_observation（默认）：BR 位姿/层/持物/时间/已观测前缀固定，只允许改未观测
+//                            条件与未来传感器随机流；初始观测哈希必须与母题一致。
+//   free                   ：允许真实改变可见对手等；每帧比较将明确显示不同。
+export const DEFAULT_FORK_LOCK = ['br_pose', 'br_level', 'cargo', 'gripper_state', 'remaining_s', 'observed_history']
+
+function normalizeLock(lock) {
+  const alias = {
+    br: 'br_pose', time: 'remaining_s', br_level: 'br_level', cargo: 'cargo',
+    observed_history: 'observed_history', gripper_state: 'gripper_state'
+  }
+  return [...new Set((lock || DEFAULT_FORK_LOCK).map(k => alias[k] || k))]
+}
+
+export function observationOf(m, side) {
+  return createPerception(m, side).buildObservation()
+}
+
+function acceptVariant(parent, side, mode, rng, parentHash, parentObs, i, parentId, lock) {
+  const m = restoreMatch(parent)
+  const changes = []
+  // lock_observation 模式下不能改变可见对手；free 模式才允许。
+  if (mode === 'free') {
+    const otherSide = side === 'blue' ? 'red' : 'blue'
+    const other = m[otherSide]
+    const old = [other.br.x, other.br.z]
+    other.br.x = clamp(other.br.x + (rng() - 0.5) * 1.5, -3, 3)
+    other.br.z = clamp(other.br.z + (rng() - 0.5) * 1.5, -3, 3)
+    changes.push({ op: 'move_opponent_br', side: otherSide, before: old, after: [other.br.x, other.br.z] })
+    // 可见塔变化：翻一个随机塔顶（不改变物料守恒）。
+    if (rng() < 0.7) {
+      const ids = shuffle(rng, m.towers.map((_, k) => k))
+      const id = ids.find(k => m.towers[k].parts.length === 3)
+      if (id !== undefined) {
+        const tw = m.towers[id]
+        const owner = tw.parts[2] === 'red' ? 'blue' : 'red'
+        tw.parts = [tw.parts[0], tw.parts[1], owner]
+        tw.changed = m.time
+        changes.push({ op: 'flip_tower_top', tower: id, to: owner, visible_change_allowed: true })
+        reconcile(m)
+      }
+    }
+  }
+  // 隐藏塔况：只改 BR 当前看不到的塔。锁观测模式下优先使用不改 buffer 的翻顶。
+  const hiddenOk = mutateHiddenTowerSafe(m, side, rng, changes, {
+    safe: mode === 'lock_observation', padVisible: parentObs.transfer_pad.state === 'visible'
+  })
+  if (!hiddenOk && mode === 'lock_observation') {
+    // 没有安全的隐藏变化时仍允许仅改未来随机流；但这类变体没有隐藏塔况差异。
+    changes.push({ op: 'no_hidden_tower_mutation', reason: '没有可安全改变的不可见塔' })
+  }
+  // 未来传感器噪声：snapshot 中保存，benchmark 会真正消费（从下一帧起生效）。
+  const noiseSeed = Math.floor(rng() * 1e9)
+  changes.push({ op: 'future_sensor_noise', seed: noiseSeed, level: 0.002 })
+  const snapshot = serializeMatch(m, {
+    episodeId: parentId + '-v' + i, parentId, note: '分叉变体 ' + (i + 1)
+  })
+  snapshot.changes = changes
+  snapshot.variant_of = parentId
+  snapshot.variant_mode = mode
+  snapshot.future_sensor_noise = { seed: noiseSeed, level: 0.002, from_s: +(m.time + 1 / 60).toFixed(5) }
+
+  const checks = validateState(m)
+  const full = validateStateFull(m)
+  const errors = [...checks.errors, ...full.errors]
+  // 锁观测：直接对“恢复后的变体”重新构造感知，与母题同一份感知口径比较。
+  if (mode === 'lock_observation' && errors.length === 0) {
+    const obs = observationOf(m, side)
+    snapshot.lock_check = {
+      mode, initial_observation_hash: hashObservation(obs),
+      parent_observation_hash: parentHash,
+      initial_observation_equal: hashObservation(obs) === parentHash,
+      locked: lock,
+      prefix_frames_checked: 1
+    }
+    if (hashObservation(obs) !== parentHash) errors.push('lock_observation_violated: 初始观测/观测前缀与母题不同')
+  }
+  return { snapshot, meta: { changes, valid: errors.length === 0, errors, mode } }
+}
+
+
+function mutateHiddenTowerSafe(m, side, rng, changes, opts = {}) {
+  let hidden = hiddenTowers(m, side)
+  if (!hidden.length) return false
+  hidden = shuffle(rng, hidden)
+  for (const h of hidden) {
+    const tw = m.towers[h.id]
+    if (tw.parts.length === 3) {
+      const owner = tw.parts[2] === 'red' ? 'blue' : 'red'
+      tw.parts = [tw.parts[0], tw.parts[1], owner]
+      tw.changed = m.time
+      changes.push({ op: 'flip_hidden_tower', tower: h.id, before: h.observed, after: tw.parts.slice() })
+      reconcile(m)
+      return true
+    }
+    if (opts.safe && opts.padVisible) continue // 改 buffer 会改掉可见交接区，锁观测下禁止
+    const before = tw.parts.slice()
+    const owner = rng() < 0.5 ? side : (side === 'red' ? 'blue' : 'red')
+    try {
+      if (before.length === 0) setTowerParts(m, h.id, [owner])
+      else if (before.length === 1) setTowerParts(m, h.id, [])
+      else setTowerParts(m, h.id, [owner])
+      const after = m.towers[h.id].parts.slice()
+      if (JSON.stringify(before) === JSON.stringify(after)) continue
+      changes.push({ op: 'mutate_hidden_tower', tower: h.id, before, after })
+      return true
+    } catch (e) {
+      changes.push({ op: 'mutate_hidden_tower_failed', tower: h.id, reason: String(e.message || e) })
+    }
+  }
+  return false
+}
+
+export function forkVariantsDetailed(parent, opts = {}) {
   const seed = opts.seed ?? 1
   const count = clamp(opts.count ?? 8, 1, 64)
-  const lock = new Set(opts.lock || ['br_pose', 'br_level', 'cargo', 'gripper_state', 'remaining_s', 'observed_history'])
-  const variants = []
-  const parentId = parent.episode_id || makeEpisodeId('case')
+  const side = opts.side === 'blue' ? 'blue' : 'red'
+  const mode = opts.mode || (opts.allowVisibleChanges ? 'free' : 'lock_observation')
+  const lock = normalizeLock(opts.lock)
+  const maxAttempts = opts.maxAttemptsPerVariant ?? 12
+  const parentId = parent.episode_id || ('parent-' + String(hashString(contentKey(parent))).slice(0, 10))
+  const parentObs = observationOf(restoreMatch(parent), side)
+  const parentHash = hashObservation(parentObs)
+  const variants = [], rejections = []
+
   for (let i = 0; i < count; i++) {
-    const rng = createRng((typeof seed === 'number' ? seed : String(seed)) + ':' + i)
-    const m = restoreMatch(parent)
-    const changes = []
-    if (!lock.has('opponent_policy')) {
-      // 改变对方 BR 位姿（不影响 BR 可见信息）
-      const other = m[opts.side === 'blue' ? 'red' : 'blue']
-      other.br.x = clamp(other.br.x + (rng() - 0.5) * 1.5, -3, 3)
-      other.br.z = clamp(other.br.z + (rng() - 0.5) * 1.5, -3, 3)
-      changes.push({ op: 'move_opponent_br' })
+    let found = null
+    for (let attempt = 0; attempt < maxAttempts && !found; attempt++) {
+      const rng = createRng(`${typeof seed === 'number' ? seed : String(seed)}:${i}:${attempt}`)
+      const v = acceptVariant(parent, side, mode, rng, parentHash, parentObs, i, parentId, lock)
+      v.snapshot.variant_attempts = attempt + 1
+      if (v.meta.valid) found = v
+      else rejections.push({ index: i, attempt: attempt + 1, errors: v.meta.errors, changes: v.meta.changes })
     }
-    if (!lock.has('unobserved_tower')) {
-      // 改一座 BR 不可见的塔（隐藏塔况），保持可见信息不变。
-      mutateHiddenTower(m, opts.side || 'red', rng, changes)
-    }
-    if (!lock.has('future_sensor_noise')) {
-      changes.push({ op: 'sensor_noise_seed', seed: Math.floor(rng() * 1e9) })
-    }
-    const checks = validateState(m)
-    const full = validateStateFull(m)
-    const snapshot = serializeMatch(m, {
-      episodeId: parentId + '-v' + i, parentId, note: '分叉变体 ' + (i + 1)
-    })
-    snapshot.changes = changes
-    snapshot.variant_of = parentId
-    variants.push({ snapshot, meta: { changes, valid: checks.valid && full.valid, errors: [...checks.errors, ...full.errors] } })
+    if (found) variants.push(found)
+    else rejections.push({ index: i, errors: ['max_attempts_exhausted'], attempts: maxAttempts })
   }
-  return variants
+  return {
+    variants,
+    stats: {
+      requested: count, accepted: variants.length, rejected: rejections.length,
+      mode, lock, rejections
+    }
+  }
+}
+
+export function forkVariants(parent, opts = {}) {
+  return forkVariantsDetailed(parent, opts).variants
 }
 
 // 找出 BR 当前不可见（被遮挡或不在视野）的塔，按感知器口径。

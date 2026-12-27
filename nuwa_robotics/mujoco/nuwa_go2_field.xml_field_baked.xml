@@ -1,0 +1,1096 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="go2">
+  <compiler angle="radian" meshdir="/data/workspace/nuwa_robotics/third_party/unitree_rl_mjlab/src/assets/robots/unitree_go2/xmls/assets" autolimits="true" />
+  <default>
+    <default class="go2">
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" density="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom priority="1" condim="6" group="3" />
+      </default>
+      <site rgba="1 0 0 1" group="5" />
+    </default>
+  </default>
+  <asset>
+    <material name="metal" rgba=".9 .95 .95 1" />
+    <material name="black" rgba="0 0 0 1" />
+    <material name="white" rgba="1 1 1 1" />
+    <material name="gray" rgba="0.671705 0.692426 0.774270 1" />
+    <mesh file="base_0.obj" />
+    <mesh file="base_1.obj" />
+    <mesh file="base_2.obj" />
+    <mesh file="base_3.obj" />
+    <mesh file="base_4.obj" />
+    <mesh file="hip_0.obj" />
+    <mesh file="hip_1.obj" />
+    <mesh file="thigh_0.obj" />
+    <mesh file="thigh_1.obj" />
+    <mesh file="thigh_mirror_0.obj" />
+    <mesh file="thigh_mirror_1.obj" />
+    <mesh file="calf_0.obj" />
+    <mesh file="calf_1.obj" />
+    <mesh file="calf_mirror_0.obj" />
+    <mesh file="calf_mirror_1.obj" />
+    <mesh file="foot.obj" />
+    <texture name="apriltag_1" type="2d" file="/data/workspace/nuwa_robotics/mujoco/assets/apriltag_1.png" />
+    <material name="apriltag_material_1" texture="apriltag_1" reflectance="0" emission="0.18" />
+    <texture name="apriltag_2" type="2d" file="/data/workspace/nuwa_robotics/mujoco/assets/apriltag_2.png" />
+    <material name="apriltag_material_2" texture="apriltag_2" reflectance="0" emission="0.18" />
+  </asset>
+  <worldbody>
+    <body name="tr_base_link" pos="0 0 0.445" childclass="go2">
+      <inertial pos="0.021112 0 -0.005366" quat="-0.000543471 0.713435 -0.00173769 0.700719" mass="6.921" diaginertia="0.107027 0.0980771 0.0244531" />
+      <freejoint name="tr_floating_base_joint" />
+      <geom mesh="base_0" material="black" class="visual" />
+      <geom mesh="base_1" material="black" class="visual" />
+      <geom mesh="base_2" material="black" class="visual" />
+      <geom mesh="base_3" material="white" class="visual" />
+      <geom mesh="base_4" material="gray" class="visual" />
+      <geom name="tr_base1_collision" size="0.1881 0.04675 0.057" type="box" class="collision" />
+      <geom name="tr_base2_collision" size="0.05 0.045" pos="0.285 0 0.01" type="cylinder" class="collision" />
+      <geom name="tr_base3_collision" size="0.047" pos="0.293 0 -0.06" type="sphere" class="collision" />
+      <site name="tr_imu" pos="-0.02557 0 0.04232" group="5" />
+      <body name="tr_FL_hip" pos="0.1934 0.0465 0">
+        <inertial pos="-0.0054 0.00194 -0.000105" quat="0.497014 0.499245 0.505462 0.498237" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="tr_FL_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" />
+        <geom mesh="hip_1" material="gray" class="visual" />
+        <geom name="tr_FL_hip_collision" size="0.046 0.02" pos="0 0.08 0" quat="1 1 0 0" type="cylinder" class="collision" />
+        <body name="tr_FL_thigh" pos="0 0.0955 0">
+          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="tr_FL_thigh_joint" axis="0 1 0" range="-1.5708 3.4907" />
+          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_1" material="gray" class="visual" />
+          <geom name="tr_FL_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="tr_FL_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 -0.000622121 -0.141417" quat="0.710672 0.00154099 -0.00450087 0.703508" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="tr_FL_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_0" material="gray" class="visual" />
+            <geom mesh="calf_1" material="black" class="visual" />
+            <geom name="tr_FL_calf1_collision" size="0.012 0.06" pos="0.008 0 -0.06" quat="0.994493 0 -0.104807 0" type="cylinder" class="collision" />
+            <geom name="tr_FL_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="tr_FL_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="tr_FL" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="tr_FR_hip" pos="0.1934 -0.0465 0">
+        <inertial pos="-0.0054 -0.00194 -0.000105" quat="0.498237 0.505462 0.499245 0.497014" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="tr_FR_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 1 0 0" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 1 0 0" />
+        <geom name="tr_FR_hip_collision" size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="tr_FR_thigh" pos="0 -0.0955 0">
+          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="tr_FR_thigh_joint" axis="0 1 0" range="-1.5708 3.4907" />
+          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
+          <geom name="tr_FR_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="tr_FR_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 0.000622121 -0.141417" quat="0.703508 -0.00450087 0.00154099 0.710672" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="tr_FR_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_mirror_0" material="gray" class="visual" />
+            <geom mesh="calf_mirror_1" material="black" class="visual" />
+            <geom name="tr_FR_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="tr_FR_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="tr_FR_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="tr_FR" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="tr_RL_hip" pos="-0.1934 0.0465 0">
+        <inertial pos="0.0054 0.00194 -0.000105" quat="0.505462 0.498237 0.497014 0.499245" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="tr_RL_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 0 1 0" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 0 1 0" />
+        <geom name="tr_RL_hip_collision" size="0.046 0.02" pos="0 0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="tr_RL_thigh" pos="0 0.0955 0">
+          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="tr_RL_thigh_joint" axis="0 1 0" range="-0.5236 4.5379" />
+          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_1" material="gray" class="visual" />
+          <geom name="tr_RL_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="tr_RL_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 -0.000622121 -0.141417" quat="0.710672 0.00154099 -0.00450087 0.703508" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="tr_RL_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_0" material="gray" class="visual" />
+            <geom mesh="calf_1" material="black" class="visual" />
+            <geom name="tr_RL_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="tr_RL_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="tr_RL_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="tr_RL" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="tr_RR_hip" pos="-0.1934 -0.0465 0">
+        <inertial pos="0.0054 -0.00194 -0.000105" quat="0.499245 0.497014 0.498237 0.505462" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="tr_RR_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
+        <geom name="tr_RR_hip_collision" size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="tr_RR_thigh" pos="0 -0.0955 0">
+          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="tr_RR_thigh_joint" axis="0 1 0" range="-0.5236 4.5379" />
+          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
+          <geom name="tr_RR_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="tr_RR_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 0.000622121 -0.141417" quat="0.703508 -0.00450087 0.00154099 0.710672" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="tr_RR_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_mirror_0" material="gray" class="visual" />
+            <geom mesh="calf_mirror_1" material="black" class="visual" />
+            <geom name="tr_RR_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="tr_RR_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="tr_RR_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="tr_RR" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <site name="tr_lidar" pos="0.22 0 0.36" size="0.008" rgba="0 1 0 1" group="5" />
+      <geom name="tr_apriltag_backing" type="box" pos="0.38 0 0.08" size="0.006 0.082 0.082" rgba="1 1 1 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_4" type="box" pos="0.389 -0.053906 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_5" type="box" pos="0.389 -0.049219 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_6" type="box" pos="0.389 -0.044531 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_7" type="box" pos="0.389 -0.039844 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_8" type="box" pos="0.389 -0.035156 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_9" type="box" pos="0.389 -0.030469 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_10" type="box" pos="0.389 -0.025781 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_11" type="box" pos="0.389 -0.021094 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_12" type="box" pos="0.389 -0.016406 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_13" type="box" pos="0.389 -0.011719 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_14" type="box" pos="0.389 -0.007031 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_15" type="box" pos="0.389 -0.002344 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_16" type="box" pos="0.389 0.002344 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_17" type="box" pos="0.389 0.007031 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_18" type="box" pos="0.389 0.011719 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_19" type="box" pos="0.389 0.016406 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_20" type="box" pos="0.389 0.021094 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_21" type="box" pos="0.389 0.025781 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_22" type="box" pos="0.389 0.030469 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_23" type="box" pos="0.389 0.035156 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_24" type="box" pos="0.389 0.039844 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_25" type="box" pos="0.389 0.044531 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_26" type="box" pos="0.389 0.049219 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_4_27" type="box" pos="0.389 0.053906 0.133906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_4" type="box" pos="0.389 -0.053906 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_5" type="box" pos="0.389 -0.049219 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_6" type="box" pos="0.389 -0.044531 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_7" type="box" pos="0.389 -0.039844 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_8" type="box" pos="0.389 -0.035156 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_9" type="box" pos="0.389 -0.030469 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_10" type="box" pos="0.389 -0.025781 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_11" type="box" pos="0.389 -0.021094 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_12" type="box" pos="0.389 -0.016406 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_13" type="box" pos="0.389 -0.011719 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_14" type="box" pos="0.389 -0.007031 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_15" type="box" pos="0.389 -0.002344 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_16" type="box" pos="0.389 0.002344 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_17" type="box" pos="0.389 0.007031 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_18" type="box" pos="0.389 0.011719 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_19" type="box" pos="0.389 0.016406 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_20" type="box" pos="0.389 0.021094 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_21" type="box" pos="0.389 0.025781 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_22" type="box" pos="0.389 0.030469 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_23" type="box" pos="0.389 0.035156 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_24" type="box" pos="0.389 0.039844 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_25" type="box" pos="0.389 0.044531 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_26" type="box" pos="0.389 0.049219 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_5_27" type="box" pos="0.389 0.053906 0.129219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_4" type="box" pos="0.389 -0.053906 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_5" type="box" pos="0.389 -0.049219 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_6" type="box" pos="0.389 -0.044531 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_7" type="box" pos="0.389 -0.039844 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_8" type="box" pos="0.389 -0.035156 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_9" type="box" pos="0.389 -0.030469 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_10" type="box" pos="0.389 -0.025781 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_11" type="box" pos="0.389 -0.021094 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_12" type="box" pos="0.389 -0.016406 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_13" type="box" pos="0.389 -0.011719 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_14" type="box" pos="0.389 -0.007031 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_15" type="box" pos="0.389 -0.002344 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_16" type="box" pos="0.389 0.002344 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_17" type="box" pos="0.389 0.007031 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_18" type="box" pos="0.389 0.011719 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_19" type="box" pos="0.389 0.016406 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_20" type="box" pos="0.389 0.021094 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_21" type="box" pos="0.389 0.025781 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_22" type="box" pos="0.389 0.030469 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_23" type="box" pos="0.389 0.035156 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_24" type="box" pos="0.389 0.039844 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_25" type="box" pos="0.389 0.044531 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_26" type="box" pos="0.389 0.049219 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_6_27" type="box" pos="0.389 0.053906 0.124531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_4" type="box" pos="0.389 -0.053906 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_5" type="box" pos="0.389 -0.049219 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_6" type="box" pos="0.389 -0.044531 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_10" type="box" pos="0.389 -0.025781 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_11" type="box" pos="0.389 -0.021094 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_12" type="box" pos="0.389 -0.016406 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_13" type="box" pos="0.389 -0.011719 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_14" type="box" pos="0.389 -0.007031 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_15" type="box" pos="0.389 -0.002344 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_19" type="box" pos="0.389 0.016406 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_20" type="box" pos="0.389 0.021094 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_21" type="box" pos="0.389 0.025781 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_22" type="box" pos="0.389 0.030469 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_23" type="box" pos="0.389 0.035156 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_24" type="box" pos="0.389 0.039844 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_25" type="box" pos="0.389 0.044531 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_26" type="box" pos="0.389 0.049219 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_7_27" type="box" pos="0.389 0.053906 0.119844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_4" type="box" pos="0.389 -0.053906 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_5" type="box" pos="0.389 -0.049219 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_6" type="box" pos="0.389 -0.044531 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_10" type="box" pos="0.389 -0.025781 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_11" type="box" pos="0.389 -0.021094 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_12" type="box" pos="0.389 -0.016406 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_13" type="box" pos="0.389 -0.011719 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_14" type="box" pos="0.389 -0.007031 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_15" type="box" pos="0.389 -0.002344 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_19" type="box" pos="0.389 0.016406 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_20" type="box" pos="0.389 0.021094 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_21" type="box" pos="0.389 0.025781 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_22" type="box" pos="0.389 0.030469 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_23" type="box" pos="0.389 0.035156 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_24" type="box" pos="0.389 0.039844 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_25" type="box" pos="0.389 0.044531 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_26" type="box" pos="0.389 0.049219 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_8_27" type="box" pos="0.389 0.053906 0.115156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_4" type="box" pos="0.389 -0.053906 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_5" type="box" pos="0.389 -0.049219 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_6" type="box" pos="0.389 -0.044531 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_10" type="box" pos="0.389 -0.025781 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_11" type="box" pos="0.389 -0.021094 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_12" type="box" pos="0.389 -0.016406 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_13" type="box" pos="0.389 -0.011719 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_14" type="box" pos="0.389 -0.007031 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_15" type="box" pos="0.389 -0.002344 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_19" type="box" pos="0.389 0.016406 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_20" type="box" pos="0.389 0.021094 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_21" type="box" pos="0.389 0.025781 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_22" type="box" pos="0.389 0.030469 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_23" type="box" pos="0.389 0.035156 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_24" type="box" pos="0.389 0.039844 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_25" type="box" pos="0.389 0.044531 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_26" type="box" pos="0.389 0.049219 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_9_27" type="box" pos="0.389 0.053906 0.110469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_4" type="box" pos="0.389 -0.053906 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_5" type="box" pos="0.389 -0.049219 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_6" type="box" pos="0.389 -0.044531 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_10" type="box" pos="0.389 -0.025781 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_11" type="box" pos="0.389 -0.021094 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_12" type="box" pos="0.389 -0.016406 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_19" type="box" pos="0.389 0.016406 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_20" type="box" pos="0.389 0.021094 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_21" type="box" pos="0.389 0.025781 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_25" type="box" pos="0.389 0.044531 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_26" type="box" pos="0.389 0.049219 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_10_27" type="box" pos="0.389 0.053906 0.105781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_4" type="box" pos="0.389 -0.053906 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_5" type="box" pos="0.389 -0.049219 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_6" type="box" pos="0.389 -0.044531 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_10" type="box" pos="0.389 -0.025781 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_11" type="box" pos="0.389 -0.021094 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_12" type="box" pos="0.389 -0.016406 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_19" type="box" pos="0.389 0.016406 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_20" type="box" pos="0.389 0.021094 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_21" type="box" pos="0.389 0.025781 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_25" type="box" pos="0.389 0.044531 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_26" type="box" pos="0.389 0.049219 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_11_27" type="box" pos="0.389 0.053906 0.101094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_4" type="box" pos="0.389 -0.053906 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_5" type="box" pos="0.389 -0.049219 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_6" type="box" pos="0.389 -0.044531 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_10" type="box" pos="0.389 -0.025781 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_11" type="box" pos="0.389 -0.021094 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_12" type="box" pos="0.389 -0.016406 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_19" type="box" pos="0.389 0.016406 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_20" type="box" pos="0.389 0.021094 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_21" type="box" pos="0.389 0.025781 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_25" type="box" pos="0.389 0.044531 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_26" type="box" pos="0.389 0.049219 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_12_27" type="box" pos="0.389 0.053906 0.096406" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_4" type="box" pos="0.389 -0.053906 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_5" type="box" pos="0.389 -0.049219 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_6" type="box" pos="0.389 -0.044531 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_7" type="box" pos="0.389 -0.039844 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_8" type="box" pos="0.389 -0.035156 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_9" type="box" pos="0.389 -0.030469 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_10" type="box" pos="0.389 -0.025781 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_11" type="box" pos="0.389 -0.021094 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_12" type="box" pos="0.389 -0.016406 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_13" type="box" pos="0.389 -0.011719 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_14" type="box" pos="0.389 -0.007031 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_15" type="box" pos="0.389 -0.002344 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_22" type="box" pos="0.389 0.030469 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_23" type="box" pos="0.389 0.035156 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_24" type="box" pos="0.389 0.039844 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_25" type="box" pos="0.389 0.044531 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_26" type="box" pos="0.389 0.049219 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_13_27" type="box" pos="0.389 0.053906 0.091719" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_4" type="box" pos="0.389 -0.053906 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_5" type="box" pos="0.389 -0.049219 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_6" type="box" pos="0.389 -0.044531 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_7" type="box" pos="0.389 -0.039844 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_8" type="box" pos="0.389 -0.035156 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_9" type="box" pos="0.389 -0.030469 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_10" type="box" pos="0.389 -0.025781 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_11" type="box" pos="0.389 -0.021094 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_12" type="box" pos="0.389 -0.016406 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_13" type="box" pos="0.389 -0.011719 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_14" type="box" pos="0.389 -0.007031 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_15" type="box" pos="0.389 -0.002344 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_22" type="box" pos="0.389 0.030469 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_23" type="box" pos="0.389 0.035156 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_24" type="box" pos="0.389 0.039844 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_25" type="box" pos="0.389 0.044531 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_26" type="box" pos="0.389 0.049219 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_14_27" type="box" pos="0.389 0.053906 0.087031" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_4" type="box" pos="0.389 -0.053906 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_5" type="box" pos="0.389 -0.049219 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_6" type="box" pos="0.389 -0.044531 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_7" type="box" pos="0.389 -0.039844 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_8" type="box" pos="0.389 -0.035156 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_9" type="box" pos="0.389 -0.030469 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_10" type="box" pos="0.389 -0.025781 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_11" type="box" pos="0.389 -0.021094 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_12" type="box" pos="0.389 -0.016406 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_13" type="box" pos="0.389 -0.011719 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_14" type="box" pos="0.389 -0.007031 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_15" type="box" pos="0.389 -0.002344 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_22" type="box" pos="0.389 0.030469 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_23" type="box" pos="0.389 0.035156 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_24" type="box" pos="0.389 0.039844 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_25" type="box" pos="0.389 0.044531 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_26" type="box" pos="0.389 0.049219 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_15_27" type="box" pos="0.389 0.053906 0.082344" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_4" type="box" pos="0.389 -0.053906 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_5" type="box" pos="0.389 -0.049219 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_6" type="box" pos="0.389 -0.044531 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_7" type="box" pos="0.389 -0.039844 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_8" type="box" pos="0.389 -0.035156 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_9" type="box" pos="0.389 -0.030469 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_10" type="box" pos="0.389 -0.025781 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_11" type="box" pos="0.389 -0.021094 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_12" type="box" pos="0.389 -0.016406 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_25" type="box" pos="0.389 0.044531 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_26" type="box" pos="0.389 0.049219 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_16_27" type="box" pos="0.389 0.053906 0.077656" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_4" type="box" pos="0.389 -0.053906 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_5" type="box" pos="0.389 -0.049219 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_6" type="box" pos="0.389 -0.044531 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_7" type="box" pos="0.389 -0.039844 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_8" type="box" pos="0.389 -0.035156 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_9" type="box" pos="0.389 -0.030469 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_10" type="box" pos="0.389 -0.025781 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_11" type="box" pos="0.389 -0.021094 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_12" type="box" pos="0.389 -0.016406 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_25" type="box" pos="0.389 0.044531 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_26" type="box" pos="0.389 0.049219 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_17_27" type="box" pos="0.389 0.053906 0.072969" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_4" type="box" pos="0.389 -0.053906 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_5" type="box" pos="0.389 -0.049219 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_6" type="box" pos="0.389 -0.044531 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_7" type="box" pos="0.389 -0.039844 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_8" type="box" pos="0.389 -0.035156 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_9" type="box" pos="0.389 -0.030469 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_10" type="box" pos="0.389 -0.025781 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_11" type="box" pos="0.389 -0.021094 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_12" type="box" pos="0.389 -0.016406 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_25" type="box" pos="0.389 0.044531 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_26" type="box" pos="0.389 0.049219 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_18_27" type="box" pos="0.389 0.053906 0.068281" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_4" type="box" pos="0.389 -0.053906 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_5" type="box" pos="0.389 -0.049219 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_6" type="box" pos="0.389 -0.044531 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_16" type="box" pos="0.389 0.002344 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_17" type="box" pos="0.389 0.007031 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_18" type="box" pos="0.389 0.011719 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_22" type="box" pos="0.389 0.030469 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_23" type="box" pos="0.389 0.035156 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_24" type="box" pos="0.389 0.039844 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_25" type="box" pos="0.389 0.044531 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_26" type="box" pos="0.389 0.049219 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_19_27" type="box" pos="0.389 0.053906 0.063594" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_4" type="box" pos="0.389 -0.053906 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_5" type="box" pos="0.389 -0.049219 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_6" type="box" pos="0.389 -0.044531 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_16" type="box" pos="0.389 0.002344 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_17" type="box" pos="0.389 0.007031 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_18" type="box" pos="0.389 0.011719 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_22" type="box" pos="0.389 0.030469 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_23" type="box" pos="0.389 0.035156 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_24" type="box" pos="0.389 0.039844 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_25" type="box" pos="0.389 0.044531 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_26" type="box" pos="0.389 0.049219 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_20_27" type="box" pos="0.389 0.053906 0.058906" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_4" type="box" pos="0.389 -0.053906 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_5" type="box" pos="0.389 -0.049219 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_6" type="box" pos="0.389 -0.044531 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_16" type="box" pos="0.389 0.002344 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_17" type="box" pos="0.389 0.007031 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_18" type="box" pos="0.389 0.011719 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_22" type="box" pos="0.389 0.030469 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_23" type="box" pos="0.389 0.035156 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_24" type="box" pos="0.389 0.039844 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_25" type="box" pos="0.389 0.044531 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_26" type="box" pos="0.389 0.049219 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_21_27" type="box" pos="0.389 0.053906 0.054219" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_4" type="box" pos="0.389 -0.053906 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_5" type="box" pos="0.389 -0.049219 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_6" type="box" pos="0.389 -0.044531 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_7" type="box" pos="0.389 -0.039844 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_8" type="box" pos="0.389 -0.035156 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_9" type="box" pos="0.389 -0.030469 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_16" type="box" pos="0.389 0.002344 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_17" type="box" pos="0.389 0.007031 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_18" type="box" pos="0.389 0.011719 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_25" type="box" pos="0.389 0.044531 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_26" type="box" pos="0.389 0.049219 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_22_27" type="box" pos="0.389 0.053906 0.049531" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_4" type="box" pos="0.389 -0.053906 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_5" type="box" pos="0.389 -0.049219 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_6" type="box" pos="0.389 -0.044531 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_7" type="box" pos="0.389 -0.039844 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_8" type="box" pos="0.389 -0.035156 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_9" type="box" pos="0.389 -0.030469 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_16" type="box" pos="0.389 0.002344 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_17" type="box" pos="0.389 0.007031 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_18" type="box" pos="0.389 0.011719 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_25" type="box" pos="0.389 0.044531 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_26" type="box" pos="0.389 0.049219 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_23_27" type="box" pos="0.389 0.053906 0.044844" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_4" type="box" pos="0.389 -0.053906 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_5" type="box" pos="0.389 -0.049219 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_6" type="box" pos="0.389 -0.044531 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_7" type="box" pos="0.389 -0.039844 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_8" type="box" pos="0.389 -0.035156 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_9" type="box" pos="0.389 -0.030469 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_16" type="box" pos="0.389 0.002344 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_17" type="box" pos="0.389 0.007031 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_18" type="box" pos="0.389 0.011719 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_25" type="box" pos="0.389 0.044531 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_26" type="box" pos="0.389 0.049219 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_24_27" type="box" pos="0.389 0.053906 0.040156" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_4" type="box" pos="0.389 -0.053906 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_5" type="box" pos="0.389 -0.049219 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_6" type="box" pos="0.389 -0.044531 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_7" type="box" pos="0.389 -0.039844 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_8" type="box" pos="0.389 -0.035156 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_9" type="box" pos="0.389 -0.030469 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_10" type="box" pos="0.389 -0.025781 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_11" type="box" pos="0.389 -0.021094 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_12" type="box" pos="0.389 -0.016406 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_13" type="box" pos="0.389 -0.011719 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_14" type="box" pos="0.389 -0.007031 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_15" type="box" pos="0.389 -0.002344 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_16" type="box" pos="0.389 0.002344 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_17" type="box" pos="0.389 0.007031 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_18" type="box" pos="0.389 0.011719 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_19" type="box" pos="0.389 0.016406 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_20" type="box" pos="0.389 0.021094 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_21" type="box" pos="0.389 0.025781 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_22" type="box" pos="0.389 0.030469 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_23" type="box" pos="0.389 0.035156 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_24" type="box" pos="0.389 0.039844 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_25" type="box" pos="0.389 0.044531 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_26" type="box" pos="0.389 0.049219 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_25_27" type="box" pos="0.389 0.053906 0.035469" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_4" type="box" pos="0.389 -0.053906 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_5" type="box" pos="0.389 -0.049219 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_6" type="box" pos="0.389 -0.044531 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_7" type="box" pos="0.389 -0.039844 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_8" type="box" pos="0.389 -0.035156 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_9" type="box" pos="0.389 -0.030469 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_10" type="box" pos="0.389 -0.025781 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_11" type="box" pos="0.389 -0.021094 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_12" type="box" pos="0.389 -0.016406 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_13" type="box" pos="0.389 -0.011719 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_14" type="box" pos="0.389 -0.007031 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_15" type="box" pos="0.389 -0.002344 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_16" type="box" pos="0.389 0.002344 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_17" type="box" pos="0.389 0.007031 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_18" type="box" pos="0.389 0.011719 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_19" type="box" pos="0.389 0.016406 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_20" type="box" pos="0.389 0.021094 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_21" type="box" pos="0.389 0.025781 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_22" type="box" pos="0.389 0.030469 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_23" type="box" pos="0.389 0.035156 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_24" type="box" pos="0.389 0.039844 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_25" type="box" pos="0.389 0.044531 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_26" type="box" pos="0.389 0.049219 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_26_27" type="box" pos="0.389 0.053906 0.030781" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_4" type="box" pos="0.389 -0.053906 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_5" type="box" pos="0.389 -0.049219 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_6" type="box" pos="0.389 -0.044531 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_7" type="box" pos="0.389 -0.039844 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_8" type="box" pos="0.389 -0.035156 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_9" type="box" pos="0.389 -0.030469 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_10" type="box" pos="0.389 -0.025781 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_11" type="box" pos="0.389 -0.021094 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_12" type="box" pos="0.389 -0.016406 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_13" type="box" pos="0.389 -0.011719 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_14" type="box" pos="0.389 -0.007031 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_15" type="box" pos="0.389 -0.002344 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_16" type="box" pos="0.389 0.002344 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_17" type="box" pos="0.389 0.007031 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_18" type="box" pos="0.389 0.011719 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_19" type="box" pos="0.389 0.016406 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_20" type="box" pos="0.389 0.021094 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_21" type="box" pos="0.389 0.025781 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_22" type="box" pos="0.389 0.030469 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_23" type="box" pos="0.389 0.035156 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_24" type="box" pos="0.389 0.039844 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_25" type="box" pos="0.389 0.044531 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_26" type="box" pos="0.389 0.049219 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+      <geom name="tr_apriltag_cell_27_27" type="box" pos="0.389 0.053906 0.026094" size="0.0008 0.002344 0.002344" rgba="0 0 0 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="br_base_link" pos="0 0 0.445" childclass="go2">
+      <inertial pos="0.021112 0 -0.005366" quat="-0.000543471 0.713435 -0.00173769 0.700719" mass="6.921" diaginertia="0.107027 0.0980771 0.0244531" />
+      <freejoint name="br_floating_base_joint" />
+      <geom mesh="base_0" material="black" class="visual" />
+      <geom mesh="base_1" material="black" class="visual" />
+      <geom mesh="base_2" material="black" class="visual" />
+      <geom mesh="base_3" material="white" class="visual" />
+      <geom mesh="base_4" material="gray" class="visual" />
+      <geom name="br_base1_collision" size="0.1881 0.04675 0.057" type="box" class="collision" />
+      <geom name="br_base2_collision" size="0.05 0.045" pos="0.285 0 0.01" type="cylinder" class="collision" />
+      <geom name="br_base3_collision" size="0.047" pos="0.293 0 -0.06" type="sphere" class="collision" />
+      <site name="br_imu" pos="-0.02557 0 0.04232" group="5" />
+      <site name="br_lidar" pos="0.22 0 0.36" size="0.008" rgba="0 1 0 1" group="5" />
+      <body name="br_FL_hip" pos="0.1934 0.0465 0">
+        <inertial pos="-0.0054 0.00194 -0.000105" quat="0.497014 0.499245 0.505462 0.498237" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="br_FL_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" />
+        <geom mesh="hip_1" material="gray" class="visual" />
+        <geom name="br_FL_hip_collision" size="0.046 0.02" pos="0 0.08 0" quat="1 1 0 0" type="cylinder" class="collision" />
+        <body name="br_FL_thigh" pos="0 0.0955 0">
+          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="br_FL_thigh_joint" axis="0 1 0" range="-1.5708 3.4907" />
+          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_1" material="gray" class="visual" />
+          <geom name="br_FL_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="br_FL_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 -0.000622121 -0.141417" quat="0.710672 0.00154099 -0.00450087 0.703508" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="br_FL_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_0" material="gray" class="visual" />
+            <geom mesh="calf_1" material="black" class="visual" />
+            <geom name="br_FL_calf1_collision" size="0.012 0.06" pos="0.008 0 -0.06" quat="0.994493 0 -0.104807 0" type="cylinder" class="collision" />
+            <geom name="br_FL_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="br_FL_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="br_FL" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="br_FR_hip" pos="0.1934 -0.0465 0">
+        <inertial pos="-0.0054 -0.00194 -0.000105" quat="0.498237 0.505462 0.499245 0.497014" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="br_FR_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 1 0 0" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 1 0 0" />
+        <geom name="br_FR_hip_collision" size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="br_FR_thigh" pos="0 -0.0955 0">
+          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="br_FR_thigh_joint" axis="0 1 0" range="-1.5708 3.4907" />
+          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
+          <geom name="br_FR_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="br_FR_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 0.000622121 -0.141417" quat="0.703508 -0.00450087 0.00154099 0.710672" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="br_FR_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_mirror_0" material="gray" class="visual" />
+            <geom mesh="calf_mirror_1" material="black" class="visual" />
+            <geom name="br_FR_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="br_FR_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="br_FR_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="br_FR" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="br_RL_hip" pos="-0.1934 0.0465 0">
+        <inertial pos="0.0054 0.00194 -0.000105" quat="0.505462 0.498237 0.497014 0.499245" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="br_RL_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 0 1 0" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 0 1 0" />
+        <geom name="br_RL_hip_collision" size="0.046 0.02" pos="0 0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="br_RL_thigh" pos="0 0.0955 0">
+          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="br_RL_thigh_joint" axis="0 1 0" range="-0.5236 4.5379" />
+          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_1" material="gray" class="visual" />
+          <geom name="br_RL_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="br_RL_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 -0.000622121 -0.141417" quat="0.710672 0.00154099 -0.00450087 0.703508" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="br_RL_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_0" material="gray" class="visual" />
+            <geom mesh="calf_1" material="black" class="visual" />
+            <geom name="br_RL_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="br_RL_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="br_RL_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="br_RL" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <body name="br_RR_hip" pos="-0.1934 -0.0465 0">
+        <inertial pos="0.0054 -0.00194 -0.000105" quat="0.499245 0.497014 0.498237 0.505462" mass="0.678" diaginertia="0.00088403 0.000596003 0.000479967" />
+        <joint name="br_RR_hip_joint" axis="1 0 0" range="-1.0472 1.0472" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
+        <geom name="br_RR_hip_collision" size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder" class="collision" />
+        <body name="br_RR_thigh" pos="0 -0.0955 0">
+          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533" mass="1.152" diaginertia="0.00594973 0.00584149 0.000878787" />
+          <joint name="br_RR_thigh_joint" axis="0 1 0" range="-0.5236 4.5379" />
+          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
+          <geom name="br_RR_thigh_collision" size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0" type="box" class="collision" />
+          <body name="br_RR_calf" pos="0 0 -0.213">
+            <inertial pos="0.00629595 0.000622121 -0.141417" quat="0.703508 -0.00450087 0.00154099 0.710672" mass="0.241352" diaginertia="0.0014901 0.00146356 5.31397e-05" />
+            <joint name="br_RR_calf_joint" axis="0 1 0" range="-2.7227 -0.83776" />
+            <geom mesh="calf_mirror_0" material="gray" class="visual" />
+            <geom mesh="calf_mirror_1" material="black" class="visual" />
+            <geom name="br_RR_calf1_collision" size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0" type="cylinder" class="collision" />
+            <geom name="br_RR_calf2_collision" size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0" type="cylinder" class="collision" />
+            <geom pos="0 0 -0.213" mesh="foot" class="visual" material="black" />
+            <geom name="br_RR_foot_collision" pos="0 0 -0.213" type="sphere" size="0.022" class="collision" />
+            <site name="br_RR" pos="0 0 -0.213" type="sphere" size="0.022" />
+          </body>
+        </body>
+      </body>
+      <camera name="br_camera" pos="-0.52 0 0.16" xyaxes="0 1 0 0 0 1" fovy="52" />
+    </body>
+    <light name="nuwa_key_light" pos="-4 -5 6" dir="0 0 -1" directional="true" diffuse="0.38 0.38 0.38" specular="0.08 0.08 0.08" />
+    <light name="nuwa_fill_light" pos="2 -2 5" dir="-0.3 0.2 -1" directional="true" diffuse="0.22 0.26 0.32" specular="0.04 0.04 0.04" />
+    <body name="nuwa_rule_field">
+      <geom name="nuwa_lidar_ground" type="plane" pos="0 0 0" size="12 12 0.1" rgba="0.72 0.72 0.72 1" contype="1" conaffinity="1" />
+      <body name="field_floor_collision" pos="0.0 0.0 -0.05" euler="0.0 0.0 0.0">
+        <geom name="floor_collision_visual_0" type="box" size="5.5 5.5 0.05" rgba="0.941176 0.823529 0.823529 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="floor_collision_collision_0" type="box" size="5.5 5.5 0.05" rgba="0.941176 0.823529 0.823529 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_floor_red_visual" pos="-2.75 0.0 0.003" euler="0.0 0.0 0.0">
+        <geom name="floor_red_visual_visual_0" type="box" size="2.75 5.5 0.003" rgba="0.941176 0.823529 0.823529 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_floor_blue_visual" pos="2.75 0.0 0.003" euler="0.0 0.0 0.0">
+        <geom name="floor_blue_visual_visual_0" type="box" size="2.75 5.5 0.003" rgba="0.666667 0.823529 0.901961 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_red_solid" pos="-1.5 0.0 0.3" euler="0.0 0.0 0.0">
+        <geom name="l1_red_solid_visual_0" type="box" size="1.5 3.0 0.3" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_red_solid_collision_0" type="box" size="1.5 3.0 0.3" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_blue_solid" pos="1.5 0.0 0.3" euler="0.0 0.0 0.0">
+        <geom name="l1_blue_solid_visual_0" type="box" size="1.5 3.0 0.3" rgba="0.588235 0.843137 0.862745 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_blue_solid_collision_0" type="box" size="1.5 3.0 0.3" rgba="0.588235 0.843137 0.862745 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l2_solid" pos="0.0 0.0 0.75" euler="0.0 0.0 0.0">
+        <geom name="l2_solid_visual_0" type="box" size="1.5 1.5 0.15" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l2_solid_collision_0" type="box" size="1.5 1.5 0.15" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_ramp_solid" pos="-3.5 1.25 0.239125" euler="-0.169778 0.0 0.0">
+        <geom name="red_ramp_solid_visual_0" type="box" size="0.5 1.775528 0.06" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_ramp_solid_collision_0" type="box" size="0.5 1.775528 0.06" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_ramp_solid_wedge" pos="-3.5 1.302379 -0.06645" euler="-0.169778 0.0 0.0">
+        <geom name="red_ramp_solid_wedge_visual_0" type="box" size="0.5 1.775528 0.25" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_ramp_solid_wedge_collision_0" type="box" size="0.5 1.775528 0.25" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_transfer_solid" pos="-3.5 -1.0 0.3" euler="0.0 0.0 0.0">
+        <geom name="red_transfer_solid_visual_0" type="box" size="0.5 0.5 0.3" rgba="0.960784 0.666667 0.235294 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_transfer_solid_collision_0" type="box" size="0.5 0.5 0.3" rgba="0.960784 0.666667 0.235294 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_ground_step_1_solid" pos="-3.5 -1.65 0.225" euler="0.0 0.0 0.0">
+        <geom name="red_ground_step_1_solid_visual_0" type="box" size="0.5 0.15 0.225" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_ground_step_1_solid_collision_0" type="box" size="0.5 0.15 0.225" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_ground_step_2_solid" pos="-3.5 -1.95 0.15" euler="0.0 0.0 0.0">
+        <geom name="red_ground_step_2_solid_visual_0" type="box" size="0.5 0.15 0.15" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_ground_step_2_solid_collision_0" type="box" size="0.5 0.15 0.15" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_ground_step_3_solid" pos="-3.5 -2.25 0.075" euler="0.0 0.0 0.0">
+        <geom name="red_ground_step_3_solid_visual_0" type="box" size="0.5 0.15 0.075" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_ground_step_3_solid_collision_0" type="box" size="0.5 0.15 0.075" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_ramp_solid" pos="3.5 1.25 0.239125" euler="-0.169778 0.0 0.0">
+        <geom name="blue_ramp_solid_visual_0" type="box" size="0.5 1.775528 0.06" rgba="0.509804 0.705882 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_ramp_solid_collision_0" type="box" size="0.5 1.775528 0.06" rgba="0.509804 0.705882 0.784314 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_ramp_solid_wedge" pos="3.5 1.302379 -0.06645" euler="-0.169778 0.0 0.0">
+        <geom name="blue_ramp_solid_wedge_visual_0" type="box" size="0.5 1.775528 0.25" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_ramp_solid_wedge_collision_0" type="box" size="0.5 1.775528 0.25" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_transfer_solid" pos="3.5 -1.0 0.3" euler="0.0 0.0 0.0">
+        <geom name="blue_transfer_solid_visual_0" type="box" size="0.5 0.5 0.3" rgba="0.235294 0.666667 0.960784 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_transfer_solid_collision_0" type="box" size="0.5 0.5 0.3" rgba="0.235294 0.666667 0.960784 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_ground_step_1_solid" pos="3.5 -1.65 0.225" euler="0.0 0.0 0.0">
+        <geom name="blue_ground_step_1_solid_visual_0" type="box" size="0.5 0.15 0.225" rgba="0.588235 0.843137 0.862745 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_ground_step_1_solid_collision_0" type="box" size="0.5 0.15 0.225" rgba="0.588235 0.843137 0.862745 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_ground_step_2_solid" pos="3.5 -1.95 0.15" euler="0.0 0.0 0.0">
+        <geom name="blue_ground_step_2_solid_visual_0" type="box" size="0.5 0.15 0.15" rgba="0.588235 0.843137 0.862745 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_ground_step_2_solid_collision_0" type="box" size="0.5 0.15 0.15" rgba="0.588235 0.843137 0.862745 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_ground_step_3_solid" pos="3.5 -2.25 0.075" euler="0.0 0.0 0.0">
+        <geom name="blue_ground_step_3_solid_visual_0" type="box" size="0.5 0.15 0.075" rgba="0.588235 0.843137 0.862745 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_ground_step_3_solid_collision_0" type="box" size="0.5 0.15 0.075" rgba="0.588235 0.843137 0.862745 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_l2_step_solid" pos="-1.65 0.0 0.675" euler="0.0 0.0 0.0">
+        <geom name="red_l2_step_solid_visual_0" type="box" size="0.15 0.5 0.075" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="red_l2_step_solid_collision_0" type="box" size="0.15 0.5 0.075" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_blue_l2_step_solid" pos="1.65 0.0 0.675" euler="0.0 0.0 0.0">
+        <geom name="blue_l2_step_solid_visual_0" type="box" size="0.15 0.5 0.075" rgba="0.588235 0.843137 0.862745 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="blue_l2_step_solid_collision_0" type="box" size="0.15 0.5 0.075" rgba="0.588235 0.843137 0.862745 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_outer_fence_north" pos="0.0 5.525 0.04" euler="0.0 0.0 0.0">
+        <geom name="outer_fence_north_visual_0" type="box" size="5.55 0.025 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="outer_fence_north_collision_0" type="box" size="5.55 0.025 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_outer_fence_south" pos="0.0 -5.525 0.04" euler="0.0 0.0 0.0">
+        <geom name="outer_fence_south_visual_0" type="box" size="5.55 0.025 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="outer_fence_south_collision_0" type="box" size="5.55 0.025 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_outer_fence_east" pos="5.525 0.0 0.04" euler="0.0 0.0 0.0">
+        <geom name="outer_fence_east_visual_0" type="box" size="0.025 5.5 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="outer_fence_east_collision_0" type="box" size="0.025 5.5 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_outer_fence_west" pos="-5.525 0.0 0.04" euler="0.0 0.0 0.0">
+        <geom name="outer_fence_west_visual_0" type="box" size="0.025 5.5 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="outer_fence_west_collision_0" type="box" size="0.025 5.5 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_ground_divider_north" pos="0.0 4.75 0.04" euler="0.0 0.0 0.0">
+        <geom name="ground_divider_north_visual_0" type="box" size="0.025 0.75 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="ground_divider_north_collision_0" type="box" size="0.025 0.75 0.04" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_divider_north" pos="0.0 2.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_divider_north_visual_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_divider_north_collision_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_divider_south" pos="0.0 -2.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_divider_south_visual_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_divider_south_collision_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_north" pos="0.0 3.025 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_north_visual_0" type="box" size="3.025 0.025 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_north_collision_0" type="box" size="3.025 0.025 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_south" pos="0.0 -3.025 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_south_visual_0" type="box" size="3.025 0.025 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_south_collision_0" type="box" size="3.025 0.025 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_west_north" pos="-3.025 1.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_west_north_visual_0" type="box" size="0.025 1.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_west_north_collision_0" type="box" size="0.025 1.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_west_south" pos="-3.025 -2.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_west_south_visual_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_west_south_collision_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_east_north" pos="3.025 1.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_east_north_visual_0" type="box" size="0.025 1.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_east_north_collision_0" type="box" size="0.025 1.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_l1_fence_east_south" pos="3.025 -2.25 0.625" euler="0.0 0.0 0.0">
+        <geom name="l1_fence_east_south_visual_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="l1_fence_east_south_collision_0" type="box" size="0.025 0.75 0.025" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_red_storage_zone" pos="-4.5 4.5 0.008" euler="0.0 0.0 0.0">
+        <geom name="red_storage_zone_visual_0" type="box" size="1.0 0.5 0.008" rgba="0.941176 0.823529 0.823529 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_blue_storage_zone" pos="4.5 4.5 0.008" euler="0.0 0.0 0.0">
+        <geom name="blue_storage_zone_visual_0" type="box" size="1.0 0.5 0.008" rgba="0.666667 0.823529 0.901961 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_ground_common_north" pos="0.0 4.0 0.009" euler="0.0 0.0 0.0">
+        <geom name="ground_common_north_visual_0" type="box" size="0.5 0.5 0.009" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_ground_common_south" pos="0.0 -4.25 0.009" euler="0.0 0.0 0.0">
+        <geom name="ground_common_south_visual_0" type="box" size="0.6 0.6 0.009" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_blue_start_1" pos="4.35 -5.15 0.01" euler="0.0 0.0 0.0">
+        <geom name="blue_start_1_visual_0" type="box" size="0.35 0.35 0.01" rgba="0.196078 0.0 1.0 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_blue_start_2" pos="5.15 -5.15 0.01" euler="0.0 0.0 0.0">
+        <geom name="blue_start_2_visual_0" type="box" size="0.35 0.35 0.01" rgba="0.196078 0.0 1.0 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_1_1" pos="-0.48 -3.77 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_1_1_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_1_2" pos="-0.24 -3.77 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_1_2_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_1_3" pos="0.0 -3.77 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_1_3_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_1_4" pos="0.24 -3.77 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_1_4_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_1_5" pos="0.48 -3.77 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_1_5_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_2_1" pos="-0.48 -4.01 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_2_1_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_2_2" pos="-0.24 -4.01 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_2_2_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_2_3" pos="0.0 -4.01 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_2_3_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_2_4" pos="0.24 -4.01 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_2_4_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_2_5" pos="0.48 -4.01 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_2_5_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_3_1" pos="-0.48 -4.25 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_3_1_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_3_2" pos="-0.24 -4.25 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_3_2_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_3_4" pos="0.24 -4.25 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_3_4_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_3_5" pos="0.48 -4.25 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_3_5_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_4_1" pos="-0.48 -4.49 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_4_1_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_4_2" pos="-0.24 -4.49 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_4_2_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_4_3" pos="0.0 -4.49 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_4_3_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_4_4" pos="0.24 -4.49 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_4_4_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_4_5" pos="0.48 -4.49 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_4_5_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_5_1" pos="-0.48 -4.73 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_5_1_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_5_2" pos="-0.24 -4.73 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_5_2_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_5_3" pos="0.0 -4.73 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_5_3_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_5_4" pos="0.24 -4.73 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_5_4_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_grid_5_5" pos="0.48 -4.73 0.015" euler="0.0 0.0 0.0">
+        <geom name="grid_5_5_visual_0" type="box" size="0.1125 0.1125 0.01" rgba="0.854902 0.901961 0.764706 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_common_north" pos="0.0 2.625 0.608" euler="0.0 0.0 0.0">
+        <geom name="l1_common_north_visual_0" type="box" size="0.5 0.375 0.008" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_common_south" pos="0.0 -2.625 0.608" euler="0.0 0.0 0.0">
+        <geom name="l1_common_south_visual_0" type="box" size="0.5 0.375 0.008" rgba="0.960784 0.941176 0.784314 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_red_l1_retry" pos="-0.87 2.625 0.61" euler="0.0 0.0 0.0">
+        <geom name="red_l1_retry_visual_0" type="box" size="0.35 0.35 0.01" rgba="0.87451 0.133333 0.133333 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_blue_l1_retry" pos="0.87 2.625 0.61" euler="0.0 0.0 0.0">
+        <geom name="blue_l1_retry_visual_0" type="box" size="0.35 0.35 0.01" rgba="0.196078 0.0 1.0 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_nw" pos="-2.7 2.7 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_nw_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_ne" pos="2.7 2.7 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_ne_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_sw" pos="-2.7 -2.7 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_sw_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_se" pos="2.7 -2.7 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_se_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_common_n" pos="0.0 2.625 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_common_n_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l1_tower_common_s" pos="0.0 -2.625 0.614" euler="0.0 0.0 0.0">
+        <geom name="l1_tower_common_s_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l2_tower_nw" pos="-1.25 1.25 0.914" euler="0.0 0.0 0.0">
+        <geom name="l2_tower_nw_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l2_tower_ne" pos="1.25 1.25 0.914" euler="0.0 0.0 0.0">
+        <geom name="l2_tower_ne_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l2_tower_sw" pos="-1.25 -1.25 0.914" euler="0.0 0.0 0.0">
+        <geom name="l2_tower_sw_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_l2_tower_se" pos="1.25 -1.25 0.914" euler="0.0 0.0 0.0">
+        <geom name="l2_tower_se_visual_0" type="box" size="0.25 0.25 0.014" rgba="0.156863 0.392157 0.196078 1.0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="field_stone_pedestal_body" pos="0.0 4.0 0.2" euler="0.0 0.0 0.0">
+        <geom name="stone_pedestal_body_visual_0" type="cylinder" size="0.135 0.2" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_body_collision_0" type="cylinder" size="0.135 0.2" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_01" pos="0.1125 4.0 0.45" euler="0.0 0.0 0.0">
+        <geom name="stone_pedestal_ring_01_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_01_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_02" pos="0.097428 4.05625 0.45" euler="0.0 0.0 0.523599">
+        <geom name="stone_pedestal_ring_02_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_02_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_03" pos="0.05625 4.097428 0.45" euler="0.0 0.0 1.047198">
+        <geom name="stone_pedestal_ring_03_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_03_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_04" pos="0.0 4.1125 0.45" euler="0.0 0.0 1.570796">
+        <geom name="stone_pedestal_ring_04_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_04_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_05" pos="-0.05625 4.097428 0.45" euler="0.0 0.0 2.094395">
+        <geom name="stone_pedestal_ring_05_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_05_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_06" pos="-0.097428 4.05625 0.45" euler="0.0 0.0 2.617994">
+        <geom name="stone_pedestal_ring_06_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_06_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_07" pos="-0.1125 4.0 0.45" euler="0.0 0.0 3.141593">
+        <geom name="stone_pedestal_ring_07_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_07_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_08" pos="-0.097428 3.94375 0.45" euler="0.0 0.0 3.665191">
+        <geom name="stone_pedestal_ring_08_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_08_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_09" pos="-0.05625 3.902572 0.45" euler="0.0 0.0 4.18879">
+        <geom name="stone_pedestal_ring_09_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_09_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_10" pos="-0.0 3.8875 0.45" euler="0.0 0.0 4.712389">
+        <geom name="stone_pedestal_ring_10_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_10_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_11" pos="0.05625 3.902572 0.45" euler="0.0 0.0 5.235988">
+        <geom name="stone_pedestal_ring_11_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_11_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_stone_pedestal_ring_12" pos="0.097428 3.94375 0.45" euler="0.0 0.0 5.759587">
+        <geom name="stone_pedestal_ring_12_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="stone_pedestal_ring_12_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_body" pos="0.0 0.0 1.25" euler="0.0 0.0 0.0">
+        <geom name="central_pedestal_body_visual_0" type="cylinder" size="0.135 0.35" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_body_collision_0" type="cylinder" size="0.135 0.35" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_01" pos="0.1125 0.0 1.65" euler="0.0 0.0 0.0">
+        <geom name="central_pedestal_ring_01_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_01_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_02" pos="0.097428 0.05625 1.65" euler="0.0 0.0 0.523599">
+        <geom name="central_pedestal_ring_02_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_02_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_03" pos="0.05625 0.097428 1.65" euler="0.0 0.0 1.047198">
+        <geom name="central_pedestal_ring_03_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_03_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_04" pos="0.0 0.1125 1.65" euler="0.0 0.0 1.570796">
+        <geom name="central_pedestal_ring_04_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_04_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_05" pos="-0.05625 0.097428 1.65" euler="0.0 0.0 2.094395">
+        <geom name="central_pedestal_ring_05_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_05_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_06" pos="-0.097428 0.05625 1.65" euler="0.0 0.0 2.617994">
+        <geom name="central_pedestal_ring_06_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_06_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_07" pos="-0.1125 0.0 1.65" euler="0.0 0.0 3.141593">
+        <geom name="central_pedestal_ring_07_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_07_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_08" pos="-0.097428 -0.05625 1.65" euler="0.0 0.0 3.665191">
+        <geom name="central_pedestal_ring_08_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_08_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_09" pos="-0.05625 -0.097428 1.65" euler="0.0 0.0 4.18879">
+        <geom name="central_pedestal_ring_09_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_09_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_10" pos="-0.0 -0.1125 1.65" euler="0.0 0.0 4.712389">
+        <geom name="central_pedestal_ring_10_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_10_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_11" pos="0.05625 -0.097428 1.65" euler="0.0 0.0 5.235988">
+        <geom name="central_pedestal_ring_11_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_11_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_central_pedestal_ring_12" pos="0.097428 -0.05625 1.65" euler="0.0 0.0 5.759587">
+        <geom name="central_pedestal_ring_12_visual_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="central_pedestal_ring_12_collision_0" type="box" size="0.0225 0.0318085 0.05" rgba="0.392157 0.243137 0.0 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_perimeter_wall_west" pos="-5.55 0.0 1.0" euler="0.0 0.0 0.0">
+        <geom name="perimeter_wall_west_visual_0" type="box" size="0.05 5.6 1.0" rgba="0.25 0.25 0.27 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="perimeter_wall_west_collision_0" type="box" size="0.05 5.6 1.0" rgba="0.25 0.25 0.27 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_perimeter_wall_east" pos="5.55 0.0 1.0" euler="0.0 0.0 0.0">
+        <geom name="perimeter_wall_east_visual_0" type="box" size="0.05 5.6 1.0" rgba="0.25 0.25 0.27 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="perimeter_wall_east_collision_0" type="box" size="0.05 5.6 1.0" rgba="0.25 0.25 0.27 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_perimeter_wall_south" pos="0.0 -5.55 1.0" euler="0.0 0.0 0.0">
+        <geom name="perimeter_wall_south_visual_0" type="box" size="5.6 0.05 1.0" rgba="0.25 0.25 0.27 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="perimeter_wall_south_collision_0" type="box" size="5.6 0.05 1.0" rgba="0.25 0.25 0.27 1.0" contype="1" conaffinity="1" />
+      </body>
+      <body name="field_perimeter_wall_north" pos="0.0 5.55 1.0" euler="0.0 0.0 0.0">
+        <geom name="perimeter_wall_north_visual_0" type="box" size="5.6 0.05 1.0" rgba="0.25 0.25 0.27 1.0" contype="0" conaffinity="0" group="2" />
+        <geom name="perimeter_wall_north_collision_0" type="box" size="5.6 0.05 1.0" rgba="0.25 0.25 0.27 1.0" contype="1" conaffinity="1" />
+      </body>
+    </body>
+  </worldbody>
+  <option timestep="0.002" gravity="0 0 -9.81" />
+  <sensor>
+    <gyro name="tr_imu_ang_vel" site="tr_imu" />
+    <velocimeter name="tr_imu_lin_vel" site="tr_imu" />
+    <accelerometer name="tr_imu_lin_acc" site="tr_imu" />
+    <subtreeangmom name="tr_root_angmom" body="tr_base_link" />
+    <gyro name="br_imu_ang_vel" site="br_imu" />
+    <velocimeter name="br_imu_lin_vel" site="br_imu" />
+    <accelerometer name="br_imu_lin_acc" site="br_imu" />
+    <subtreeangmom name="br_root_angmom" body="br_base_link" />
+  </sensor>
+  <actuator>
+    <position name="motor_tr_FL_hip_joint" joint="tr_FL_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_FL_thigh_joint" joint="tr_FL_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_FL_calf_joint" joint="tr_FL_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_tr_FR_hip_joint" joint="tr_FR_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_FR_thigh_joint" joint="tr_FR_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_FR_calf_joint" joint="tr_FR_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_tr_RL_hip_joint" joint="tr_RL_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_RL_thigh_joint" joint="tr_RL_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_RL_calf_joint" joint="tr_RL_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_tr_RR_hip_joint" joint="tr_RR_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_RR_thigh_joint" joint="tr_RR_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_tr_RR_calf_joint" joint="tr_RR_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_br_FL_hip_joint" joint="br_FL_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_FL_thigh_joint" joint="br_FL_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_FL_calf_joint" joint="br_FL_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_br_FR_hip_joint" joint="br_FR_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_FR_thigh_joint" joint="br_FR_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_FR_calf_joint" joint="br_FR_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_br_RL_hip_joint" joint="br_RL_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_RL_thigh_joint" joint="br_RL_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_RL_calf_joint" joint="br_RL_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+    <position name="motor_br_RR_hip_joint" joint="br_RR_hip_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_RR_thigh_joint" joint="br_RR_thigh_joint" kp="20" kv="1" ctrlrange="-3 3" />
+    <position name="motor_br_RR_calf_joint" joint="br_RR_calf_joint" kp="40" kv="2" ctrlrange="-3 3" />
+  </actuator>
+  <keyframe>
+    <key name="go2_stand_at_start" qpos="-4.75 -5.15 0.32 1 0 0 0 -0.1 0.9 -1.8 0.1 0.9 -1.8 -0.1 0.9 -1.8 0.1 0.9 -1.8 4.75 -5.15 0.32 1 0 0 0 -0.1 0.9 -1.8 0.1 0.9 -1.8 -0.1 0.9 -1.8 0.1 0.9 -1.8" />
+  </keyframe>
+</mujoco>

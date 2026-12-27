@@ -1,0 +1,114 @@
+[
+  {
+    "x": 3.5,
+    "z": 0.8,
+    "before_m": 0.5997,
+    "after_m": 0.6,
+    "geom_before": "blue_ramp_solid_collision_0",
+    "geom_after": "blue_transfer_solid_collision_0"
+  },
+  {
+    "x": 3.5,
+    "z": 1.8,
+    "before_m": 0.6,
+    "after_m": 0.45,
+    "geom_before": "blue_transfer_solid_collision_0",
+    "geom_after": "blue_ground_step_1_solid_collision_0"
+  },
+  {
+    "x": 3.5,
+    "z": 2.1,
+    "before_m": 0.45,
+    "after_m": 0.3,
+    "geom_before": "blue_ground_step_1_solid_collision_0",
+    "geom_after": "blue_ground_step_2_solid_collision_0"
+  },
+  {
+    "x": 3.5,
+    "z": 2.4,
+    "before_m": 0.3,
+    "after_m": 0.15,
+    "geom_before": "blue_ground_step_2_solid_collision_0",
+    "geom_after": "blue_ground_step_3_solid_collision_0"
+  },
+  {
+    "x": 3.5,
+    "z": 2.7,
+    "before_m": 0.15,
+    "after_m": 0.0,
+    "geom_before": "blue_ground_step_3_solid_collision_0",
+    "geom_after": "nuwa_lidar_ground"
+  },
+  {
+    "x": -3.5,
+    "z": 0.8,
+    "before_m": 0.5997,
+    "after_m": 0.6,
+    "geom_before": "red_ramp_solid_collision_0",
+    "geom_after": "red_transfer_solid_collision_0"
+  },
+  {
+    "x": -3.5,
+    "z": 1.8,
+    "before_m": 0.6,
+    "after_m": 0.45,
+    "geom_before": "red_transfer_solid_collision_0",
+    "geom_after": "red_ground_step_1_solid_collision_0"
+  },
+  {
+    "x": -3.5,
+    "z": 2.1,
+    "before_m": 0.45,
+    "after_m": 0.3,
+    "geom_before": "red_ground_step_1_solid_collision_0",
+    "geom_after": "red_ground_step_2_solid_collision_0"
+  },
+  {
+    "x": -3.5,
+    "z": 2.4,
+    "before_m": 0.3,
+    "after_m": 0.15,
+    "geom_before": "red_ground_step_2_solid_collision_0",
+    "geom_after": "red_ground_step_3_solid_collision_0"
+  },
+  {
+    "x": -3.5,
+    "z": 2.7,
+    "before_m": 0.15,
+    "after_m": 0.0,
+    "geom_before": "red_ground_step_3_solid_collision_0",
+    "geom_after": "nuwa_lidar_ground"
+  },
+  {
+    "x": -1.5,
+    "z": 0.0,
+    "before_m": 0.6,
+    "after_m": 0.9,
+    "geom_before": "l1_red_solid_collision_0",
+    "geom_after": "l2_solid_collision_0"
+  },
+  {
+    "x": 1.5,
+    "z": 0.0,
+    "before_m": 0.9,
+    "after_m": 0.6,
+    "geom_before": "l2_solid_collision_0",
+    "geom_after": "l1_blue_solid_collision_0"
+  },
+  {
+    "x": -3.0,
+    "z": 0.0,
+    "before_m": 0.65,
+    "after_m": 0.6,
+    "geom_before": "l1_fence_west_north_collision_0",
+    "geom_after": "l1_red_solid_collision_0"
+  },
+  {
+    "x": 3.0,
+    "z": 0.0,
+    "before_m": 0.6,
+    "after_m": 0.65,
+    "geom_before": "l1_blue_solid_collision_0",
+    "geom_after": "l1_fence_east_north_collision_0"
+  }
+]

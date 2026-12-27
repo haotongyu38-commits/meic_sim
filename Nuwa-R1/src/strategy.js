@@ -10,6 +10,8 @@
 // 低层（路线、对准、能力校验、故障停车）仍由引擎负责。
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+const padKnown = p => p && p.blocks !== null && p.blocks !== undefined && p.caps !== null && p.caps !== undefined
+const padHasMaterial = p => padKnown(p) && p.blocks + p.caps > 0
 
 function act(intent, opts = {}) {
   return { intent, confidence: opts.confidence ?? 0.5, reason: opts.reason || intent, towerId: opts.towerId }
@@ -34,12 +36,12 @@ export function createBaseline() {
 
       const pad = obs.transfer_pad
       if (cargo.length === 0) {
-        if (pad.visible && (pad.blocks + pad.caps) > 0 && ego.docked) {
+        if (padHasMaterial(pad) && ego.docked) {
           return act('load', { confidence: 0.9, reason: '停靠交接区，加载物料' })
         }
         // 空载时若交接区有料，先回 dock 加载。
-        if (pad.blocks + pad.caps > 0) {
-          return act('load', { confidence: 0.7, reason: '交接区有物料，返回加载' })
+        if (padHasMaterial(pad)) {
+          return act('load', { confidence: 0.7, reason: pad.visible ? '交接区有物料，返回加载' : '记忆中的交接区有物料（' + pad.evidence_age_s + 's前），返回复核' })
         }
         // 没有可搬运物料时，考虑翻塔。
         if (flippable.length && obs.remaining_s > 12) {
@@ -105,7 +107,7 @@ export function createGreedy() {
           return act('build', { towerId: best.id, confidence: 0.7, reason: '贪心：完成即时得分最高的塔' })
         }
       }
-      if (cargo.length === 0 && obs.transfer_pad.blocks + obs.transfer_pad.caps > 0) {
+      if (cargo.length === 0 && padHasMaterial(obs.transfer_pad)) {
         return act('load', { confidence: 0.7, reason: '贪心：去加载物料' })
       }
       return act('wait', { confidence: 0.4, reason: '贪心：待命' })
@@ -118,14 +120,14 @@ export function createRandom(seed = 1) {
   let side = 'red', s = seed
   return {
     name: 'random',
-    reset(ctx = {}) { side = ctx.side || 'red'; s = ctx.seed || seed },
+    reset(ctx = {}) { side = ctx.side || 'red'; s = ctx.policy_seed ?? ctx.seed ?? seed },
     decide(obs) {
       s = (s * 1103515245 + 12345) >>> 0
       const cargo = obs.cargo.map(c => c.object_type)
       const visible = obs.towers.filter(t => t.visible && t.observed_layers !== null)
       if (cargo.includes('ball')) return act('placeBall', { reason: '随机：安放球' })
       const choices = []
-      if (cargo.length === 0 && obs.transfer_pad.blocks + obs.transfer_pad.caps > 0) choices.push(act('load'))
+      if (cargo.length === 0 && padHasMaterial(obs.transfer_pad)) choices.push(act('load'))
       const kind = cargo[0]
       if (kind === 'block') for (const t of visible.filter(t => t.observed_layers.length < 2)) choices.push(act('build', { towerId: t.id }))
       if (kind === 'cap') for (const t of visible.filter(t => t.observed_layers.length === 2)) choices.push(act('build', { towerId: t.id }))
@@ -142,7 +144,7 @@ export function createMlpPlaceholder(seed = 3) {
   let s = seed
   return {
     name: 'mlp_placeholder',
-    reset(ctx = {}) { base.reset(ctx); s = ctx.seed || seed },
+    reset(ctx = {}) { base.reset(ctx); s = ctx.policy_seed ?? ctx.seed ?? seed },
     decide(obs) {
       const a = base.decide(obs)
       s = (s * 1664525 + 1013904223) >>> 0

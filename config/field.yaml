@@ -1,0 +1,43 @@
+# meic_sim 场地参数（P06）。
+# 重要：两份剖面都来自 c8f760e 已有代码/XML，均未取得组委会有效规则 PDF、附录或答疑正文；
+# 因此 status 都是 inherited_unsanctioned，禁止当作实测/施工尺寸。
+# 当前 active 明确选 web_v4（逻辑层 Match.heightAt 的那套），不代表它被官方核准；
+# 切换到 xml_field_baked 时必须在 manifest/日志里写 field_id，且不同 field_id 的成绩不得汇总。
+schema: meic_sim.field.v1
+rules_version: "ROBOCON2026-V4-unverified"
+coordinate:
+  web: "x 东, z 南, y 向上；yaw=0 朝北(-z), yaw=-pi/2 朝东(+x)"
+  mujoco: "X=web.x, Y=-web.z, Z=height；xmat 第一列是车头前向"
+  units: {length: m, angle: rad, time: s}
+active: web_v4
+
+profiles:
+  web_v4:
+    field_id: web_v4
+    status: inherited_unsanctioned
+    source: "Nuwa-R1/src/match.js heightAt @ c8f760e"
+    notes: "与 Nuwa-R1 逻辑层一致；入口首沿、坡道、L1→L2 直坎按本剖面生成 XML；不是官方实测值。"
+    geometry:
+      l2: {half_extent: 1.5, top: 0.9}
+      l1: {half_extent: 3.0, top: 0.6}
+      lanes: {x_min: 3.0, x_max: 4.0, half_length: 2.7}
+      ramp: {z0: -2.7, z1: 0.8, top: 0.6}
+      stairs:
+        - {z_from: 1.8, z_to: 2.1, top: 0.45}
+        - {z_from: 2.1, z_to: 2.4, top: 0.30}
+        - {z_from: 2.4, z_to: 2.7, top: 0.15}
+      l2_intermediate_step: {present: false}
+
+  xml_field_baked:
+    field_id: xml_field_baked
+    status: inherited_unsanctioned
+    source: "nuwa_robotics/mujoco/nuwa_go2_field.xml_field_baked.xml @ c8f760e"
+    notes: "原 XML 烘焙几何：入口第一沿比 web_v4 低约 0.30 m，坡道纵向偏移，L1→L2 有 0.75 m 中间踏面；仅保留为独立对照，不能与 web_v4 汇总成绩。"
+    geometry:
+      ramp_center_y: 1.25
+      ramp_center_z: 0.239125
+      ramp_wedge_center_y: 1.302379
+      ramp_wedge_center_z: -0.06645
+      stairs_y_centres: [-1.65, -1.95, -2.25]
+      stairs_tops: [0.45, 0.30, 0.15]
+      l2_intermediate_step: {present: true, x_centres: [-1.65, 1.65], top: 0.75}

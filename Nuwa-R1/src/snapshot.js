@@ -7,6 +7,14 @@ import { Match } from './match.js'
 import { createRng } from './rng.js'
 
 export const SNAPSHOT_FORMAT = 'meic_sim.match.v1'
+
+// 题目内容指纹：去重时排除题目身份、生成时间与分叉标注（同一局面换 ID 仍是同一题）。
+export function contentKey(snapshot) {
+  const copy = JSON.parse(JSON.stringify(snapshot))
+  for (const k of ['episode_id', 'parent_id', 'created_at', 'note', 'changes', 'variant_of', 'variant_mode',
+    'variant_attempts', 'lock_check', 'future_sensor_noise']) delete copy[k]
+  return JSON.stringify(copy)
+}
 export const BALL = { x: 0, z: -4.25 }
 export const CENTRE = { x: 0, z: 0 }
 

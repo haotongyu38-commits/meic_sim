@@ -1,0 +1,308 @@
+{
+  "schema": "meic_sim.acceptance.v1",
+  "reference": "MEIC_SIM_FINAL.md (2026-12-27)",
+  "source_commit": "c8f760ecd73e87afabb420645ff7242edd390da2",
+  "local_baseline_commit": "6c65f1dfda0ca88cac831bb74e97c2dbe79a04dd",
+  "recorded_at": "2026-12-27",
+  "environment": {
+    "platform": "macOS 15.3.1 arm64",
+    "node": "24.22.3",
+    "python": "3.13.5",
+    "mujoco": "3.14.0",
+    "ros2": null,
+    "r9_weights": null,
+    "real_urdf": null,
+    "go2_full_assets": null
+  },
+  "field_profile": {
+    "active": "web_v4",
+    "status": "inherited_unsanctioned"
+  },
+  "audit": {
+    "command": "python tools/meic_sim_audit.py . --seeds 100",
+    "baseline": {
+      "run_id": "P00-baseline-20261227T1252",
+      "exit_code": 1,
+      "counterexamples": 9
+    },
+    "final": {
+      "run_id": "final-audit-20261227",
+      "exit_code": 0,
+      "counterexamples": 0
+    },
+    "fixed_counterexample_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9"
+    ]
+  },
+  "verification": {
+    "run_id": "final-verify-20261227",
+    "required": [
+      "logic",
+      "physics"
+    ],
+    "exit_code": 0,
+    "groups": {
+      "logic": {
+        "status": "PASS",
+        "tests": {
+          "js": 52,
+          "python_policy": 8
+        }
+      },
+      "physics": {
+        "status": "PASS",
+        "tests": 51
+      },
+      "meic_livo": {
+        "status": "BLOCKED",
+        "reason": "PTY 创建被本机权限拒绝 (1/34)"
+      },
+      "meic_livo_sim": {
+        "status": "PASS",
+        "details": [
+          "mission_sim 12/12",
+          "ramp_mujoco 15/15",
+          "stairs_sim 27/27"
+        ]
+      },
+      "ui_offline": {
+        "status": "PASS"
+      },
+      "vision": {
+        "status": "BLOCKED",
+        "reason": "缺 torch/ultralytics/R9 权重"
+      },
+      "localization": {
+        "status": "BLOCKED",
+        "reason": "缺 kiss_icp/Go2 场景资产"
+      },
+      "full_go2_field": {
+        "status": "BLOCKED",
+        "reason": "nuwa_robotics 完整资产缺失"
+      },
+      "ros": {
+        "status": "BLOCKED",
+        "reason": "未安装 ROS 2 Humble"
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "P00",
+      "status": "PASS",
+      "evidence": [
+        "docs/BASELINE.md",
+        "artifacts/P00-baseline-20261227T1252/audit.json"
+      ],
+      "note": "基线 tree 一致；9/9 反例复现；私有清单只在 .local（未提交）"
+    },
+    {
+      "id": "P01",
+      "status": "PASS",
+      "evidence": [
+        "scripts/verify_all.py",
+        "scripts/doctor.py",
+        "artifacts/final-verify-20261227/manifest.json"
+      ],
+      "note": "必测退出码/缺依赖/零测试/跨 cwd 已验证；端口冲突与过期 install 副本未注入"
+    },
+    {
+      "id": "P02",
+      "status": "PASS",
+      "evidence": [
+        "physim/tests/test_mcu.py",
+        "physim/tests/test_integrated.py",
+        "artifacts/final-audit-20261227/audit.json"
+      ],
+      "note": "验证范围=协议+四舵轮坡道；真实抓放/爬阶物理归 P12 BLOCKED"
+    },
+    {
+      "id": "P03",
+      "status": "PASS",
+      "evidence": [
+        "Nuwa-R1/tests/audit_regression.test.mjs",
+        "Nuwa-R1/src/perception.js"
+      ],
+      "note": "A1/A2 + hidden tests；真实 D455 视场仍 BLOCKED"
+    },
+    {
+      "id": "P04",
+      "status": "PASS",
+      "evidence": [
+        "Nuwa-R1/tests/audit_regression.test.mjs",
+        "artifacts/final-audit-20261227/audit.json"
+      ],
+      "note": "A3-A5；暂停/续跑边界未全测"
+    },
+    {
+      "id": "P05",
+      "status": "BLOCKED",
+      "evidence": [
+        "br_policy/policy_server.py",
+        "Nuwa-R1/tests/python_policy.test.mjs",
+        "artifacts/p05-cli-test/run.json"
+      ],
+      "passed": [
+        "持续进程",
+        "记忆",
+        "超时",
+        "异常",
+        "版本",
+        "非法目标",
+        "A/A",
+        "wait-only 接管"
+      ],
+      "blocked": [
+        "网页受限服务注册表",
+        "100 题配对统计"
+      ]
+    },
+    {
+      "id": "P06",
+      "status": "PASS",
+      "evidence": [
+        "config/field.yaml",
+        "scripts/generate_field.py",
+        "artifacts/P06-field/field_consistency.json"
+      ],
+      "note": "软件一致性 10136 点 max 1.74mm；规则来源未核准；Nav2 mask 未全生成"
+    },
+    {
+      "id": "P07",
+      "status": "BLOCKED",
+      "evidence": [
+        "config/robot.profile.yaml",
+        "physim/robot_profile.py"
+      ],
+      "passed": [
+        "参数化四舵轮 profile",
+        "4 项 profile 测试",
+        "engine 蓝覆盖红/塔顶高度修复代码"
+      ],
+      "blocked": [
+        "实车 URDF",
+        "Go2 资产",
+        "实测摩擦/横向运动"
+      ]
+    },
+    {
+      "id": "P08",
+      "status": "BLOCKED",
+      "evidence": [
+        "physim/sensor_clock.py",
+        "physim/tests/test_sensor_clock.py"
+      ],
+      "passed": [
+        "40 Hz 时钟→30/20/200 Hz 时间累加器",
+        "暂停不补发",
+        "reset 清缓存",
+        "IMU sensor"
+      ],
+      "blocked": [
+        "ROS/D455/MID360 实测"
+      ]
+    },
+    {
+      "id": "P09",
+      "status": "BLOCKED",
+      "evidence": [
+        "physim/odometry.py",
+        "localization/metrics.py",
+        "localization/test_metrics.py"
+      ],
+      "passed": [
+        "proprioceptive 位姿接入",
+        "误差指标反例",
+        "4 项 metrics 测试"
+      ],
+      "blocked": [
+        "KISS-ICP/FAST-LIVO",
+        "动态彩色地图",
+        "Nav2"
+      ]
+    },
+    {
+      "id": "P10",
+      "status": "BLOCKED",
+      "evidence": [
+        "vision/r9_inference.py"
+      ],
+      "see": "无权重/torch，无 RGB-D PnP/TCP 对准"
+    },
+    {
+      "id": "P11",
+      "status": "BLOCKED",
+      "evidence": [
+        "physim/integrated_loop.py",
+        "artifacts/final-verify-20261227/meic_livo_sim-*.log"
+      ],
+      "passed": [
+        "ramp_mujoco 15/15",
+        "stairs_sim 27/27",
+        "mission_sim 12/12",
+        "integrated seed7 DONE"
+      ],
+      "blocked": [
+        "真实 Nav2",
+        "2.5D mask/全故障矩阵"
+      ]
+    },
+    {
+      "id": "P12",
+      "status": "BLOCKED",
+      "evidence": [
+        "physim/mcu.py"
+      ],
+      "see": "只有能力/证据接口，无升降/夹爪/球物理闭环"
+    },
+    {
+      "id": "P13",
+      "status": "BLOCKED",
+      "evidence": [
+        "physim/integrated_loop.py"
+      ],
+      "see": "只有坡道段闭环，无一局完整自主比赛"
+    },
+    {
+      "id": "P14",
+      "status": "BLOCKED",
+      "evidence": [
+        "artifacts/final-verify-20261227/ui_offline-browser_offline_smoke.log",
+        "Nuwa-R1/cli/sim.mjs"
+      ],
+      "passed": [
+        "离线浏览器 smoke",
+        "benchmark 写 artifacts/<run_id>"
+      ],
+      "blocked": [
+        "并行 UI/RViz",
+        "标注/训练/复盘"
+      ]
+    },
+    {
+      "id": "P15",
+      "status": "BLOCKED",
+      "evidence": [
+        "README.md",
+        "docs/STATUS.md",
+        "artifacts/final-verify-20261227/manifest.json"
+      ],
+      "passed": [
+        "本机 logic/physics/meic_livo_sim/ui smoke"
+      ],
+      "blocked": [
+        "清洁重装全依赖",
+        "实车迁移/录包/现场联调"
+      ]
+    }
+  ],
+  "next_command": "./scripts/sim.sh verify --run-id next-verify"
+}

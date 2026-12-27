@@ -1,0 +1,61 @@
+{
+  "a": {
+    "episode_id": "bench-0",
+    "parent_id": null,
+    "algo": "py:acceptance_wait",
+    "side": "red",
+    "implementation": "python_process",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 515,
+    "final_score": 470,
+    "score_delta": -45,
+    "ball_points": 0,
+    "full_towers": 3,
+    "full_towers_delta": -1,
+    "first_decision_time_s": 155,
+    "first_decision_latency_s": 0,
+    "first_action": {
+      "intent": "wait",
+      "towerId": null,
+      "confidence": 0.2,
+      "reason": "验收：始终等待"
+    },
+    "decisions_count": 47,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180,
+    "policy_version": "acceptance_wait@15f56658bb1a",
+    "policy_failures": [],
+    "timeouts": 0,
+    "invalid_actions": 0
+  },
+  "b": {
+    "episode_id": "bench-0",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 515,
+    "final_score": 515,
+    "score_delta": 0,
+    "ball_points": 0,
+    "full_towers": 3,
+    "full_towers_delta": -1,
+    "first_decision_time_s": 155.02,
+    "first_decision_latency_s": 0.02,
+    "first_action": {
+      "intent": "flip",
+      "confidence": 0.5,
+      "reason": "无塔可建，改翻塔",
+      "towerId": 8
+    },
+    "decisions_count": 33,
+    "target_changes": 1,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

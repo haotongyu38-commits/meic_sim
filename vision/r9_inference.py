@@ -10,13 +10,14 @@
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import List, Optional, Tuple
 
 import cv2
 import numpy as np
 
-R9_DIR = Path("/data/workspace/R9_Three_Models_B131")
+R9_DIR = Path(os.environ.get("MEIC_R9_DIR", str(Path(__file__).resolve().parents[1] / "weights/R9_Three_Models_B131"))).expanduser()
 DETECT_MODEL = R9_DIR / "R9_Detect_640.pt"
 SEG_MODEL = R9_DIR / "R9_Seg_640.pt"
 POSE_MODEL = R9_DIR / "R9_Pose_Kpt8_384.pt"

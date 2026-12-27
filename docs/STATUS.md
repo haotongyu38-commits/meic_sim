@@ -1,5 +1,226 @@
 # STATUS · 阶段记录与验收证据
 
+## 最新：MEIC_SIM_FINAL 整改 P00–P15（2026-12-27）
+
+> 总要求：`/Users/yuhaotong/Downloads/MEIC_SIM_FINAL.md`（审查日期 2026-12-27，基线 c8f760e）。
+> 本机：macOS 15.3.1 arm64、Node 24.22.3、Python 3.13.5 venv、MuJoCo 3.14.0；
+> **没有** ROS 2 Humble、完整 Go2 资产、R9 权重、实车 URDF、实车串口。
+> 结论只对应实际跑过的命令；未跑项明确 BLOCKED，不放完成栏。
+
+### 阶段状态总表
+
+| 阶段 | 状态 | 已实际通过 | 未完成 / 阻塞 |
+|---|---|---|---|
+| P00 冻结基线 | **PASS** | 导入 tree 与 c8f760e 一致；审计 9/9 反例复现；三分类、私有边界、依赖路径 | 无（私有清单在本地 `.local/`，未提交） |
+| P01 一键验收与环境 | **PASS**（核心）；部分边界未测 | verify_all 真实退出码、doctor 四类、仓库相对路径、从 /tmp 运行；缺依赖/0 测试判失败 | 未模拟“占用端口/过期 install 副本”注入；没有真实 ROS 构建 |
+| P02 虚拟 MCU / 命令回执 | **PASS**（协议 + 坡道闭环）；机构物理反馈留 P12 | A6/A7/A9 回归；独立状态序号、READY 对时、能力检查、超时驻停、STOP 重同步、重放旧任务拒绝；传输队列故障注入 | 抓放/上下阶只有能力+证据接口与合成证据测试；无真实机构受力/行程 |
+| P03 决策可见信息/坐标 | **PASS**（A1/A2 + 观测 v2）；真实视场待 P08/P10 | 隐藏库存/球/对手/塔不改变观测与首动作；bearing 与 match.look 同约定；未知/记忆/可见三态；输入哈希在 decide 前；JS/Python 各测 | ±120° 仍是合成调试视场，未用 D455 内参；完整历史前缀持久化仍缺 |
+| P04 随机残局题库 | **PASS**（A3–A5 核心）；边界未全测 | 3/5/8/10/15/25/60/120 秒来自逻辑帧；未实现模板明确失败；t01–t06 有触发证据；默认锁观测 800/800；红蓝各 100×8；自由变化模式可改可见信息 | 暂停/夹取中连续复位 20 次、旧快照近似续跑、唯一母题去重报告未全跑；t06 的“上层不可达”是“上层无得分机会”的模型化表达 |
+| P05 Python 策略与 A/B | **PASS**（进程 A/A/超时/异常/记忆/接管）；网页与 100 题统计 BLOCKED | policy_server 持续进程；wait-only 接管；重试状态记忆；超时取消；异常/非法目标拒绝；版本不匹配；CLI py: 对照 | 网页下拉/本地受限服务未接；100 母题配对统计、最差 3 题一键回放未跑 |
+| P06 场地/地图/四舵轮世界 | **PASS**（软件一致性）；规则来源未核准 | config/field.yaml 单一源生成 JS+MJCF；10136 点最大差 1.74 mm；A8 归零；legacy 剖面独立保留 | 没有官方 PDF/CAD，web_v4 仍 inherited_unsanctioned；Nav2 mask/中心线/参考点未按 field_id 生成全 |
+| P07 实车 URDF / 同一台 BR | **BLOCKED**（缺实车文件与 Go2 资产）；有参数化样车与局部修复 | robot_profile（四舵轮、四模块、轮/质量/尺寸可切换）；reset 蓝覆盖红 bug 修改；塔顶中心 0.70→0.80；按地面高度落场 | 无实车 URDF/Xacro/mesh/惯量/限位；Go2 完整资产缺，engine 测试 BLOCKED；无实测横移/侧滑/制动数据 |
+| P08 D455/MID360/IMU 与时间同步 | **BLOCKED**（ROS 环境缺）；调度器可单测 | SensorClock：30/20/200 Hz 来自 400 Hz 同一时钟、不按整数步取整、暂停不补发、reset 清状态；IMU gyro 接入四舵轮场景 | 未跑 ROS 桥/真实 D455/MID360；没有图像时间戳/深度对齐/丢包实测；30 Hz 与 20 Hz 目前是仿真调度，不是相机帧率 |
+| P09 定位/校准/彩色地图 | **BLOCKED**（无 ROS/LiDAR LIVO）；proprioceptive 路径已实际接入 | integrated_loop 用轮编码器+IMU 积分位姿（不再用 xpos+xmat）；估计误差 9.5 mm（seed 7）；metrics 向量误差、起始对齐、失败条件；反例东 1m vs 北 1m 报错 | 无 KISS-ICP/FAST-LIVO 在 BR 上重跑；无 D455/KISS 可用（缺 kiss_icp）；无动态地图/Nav2 | 
+| P10 识别与末端对准 | **BLOCKED**（无 R9 权重/torch） | R9 路径改为 MEIC_R9_DIR；原有适配器保留 | 未跑真实模型；无 RGB-D PnP/关键点/TCP 对准实现与统计；Grasp 反馈缺 |
+| P11 真实 Nav2/2.5D 中线 | **BLOCKED**（无 ROS/Nav2） | meic_livo ramp/stairs/routes 模拟器 15/15、27/27、mission 12/12（本机跑通）；integrated_loop 50 Hz 中线控制实际坡道 DONE | 未接真实 /navigate_to_pose；没有二层独立代价地图/TV 安全边距/各种偏载故障全矩阵 |
+| P12 楼梯/抓大块/小球闭环 | **BLOCKED**（无机构模型）；协议能力/证据接口已有 | ACQUIRE/PLACE 能力+holding/released 证据；STAIRS/LEDGE 上下方向能力位；STOP 后拒绝复用任务号 | 没有实际升降/夹爪/抓取刚体/球/台阶物理；未验证成功由接触和裁判计分 |
+| P13 一局自主比赛 | **BLOCKED** | 坡道段单进程闭环（视觉/定位/决策/导航全套未接） | 没有平地单目标→取物→放塔→裁判计分闭环；没有三种演示和故障对照 |
+| P14 并行调试/标注/训练/复盘 | **BLOCKED** | 保留原网页工具箱/快捷键，离线浏览器 smoke 通过（阅读/操作）；benchmark 输出目录改 artifacts | 未实现一键并行布局/RViz；未做标注、训练、同题复跑、最差 3 题复盘 |
+| P15 清洁验收/实车迁移 | **部分 PASS**；外部项 BLOCKED | 同一机 logic 52 JS + 8 Py、physics 51 自动测试全过；meic_livo 模拟器全过；浏览器离线 smoke 过；README/中文交接 | 没有 ROS/权重/实车录包；没有在干净目录重装全部依赖；真实串口/通电/试车/爬阶未做 |
+
+### 实际复现（P00）与修复后的同一输入复测
+
+基线运行 `tools/meic_sim_audit.py . --seeds 100`（`artifacts/P00-baseline-20261227T1252/audit.json`，
+exit=1）命中 9 项：A1 不可见库存→首动作；A2 东向 bearing=π；A3 8s→10s；A4 t12 未实现仍可达；
+A5 800/800 默认分叉改观测；A6 状态序号 0/0/0 且 Link 拒收；A7 无升降能力读首个 EXECUTE 成功；
+A8 同一场地差 150 mm；A9 阻断全部 MCU 输入仍 DONE。基线 100 题仅 96 个内容唯一、800 个变体
+观测全变（pad 92 个）、正常/断链坡道都 DONE。
+
+最终同一命令（`artifacts/final-audit-20261227/audit.json`，exit=0）：
+`counterexamples=[] errors={}`；100 题生成、800 个锁观测变体 `changed=0`、`unique=99`；
+serial `status_seq=[0,1,2]`、`accepted=[true,true,true]`、`success_after_one_execute=false`；
+正常坡道 DONE x=3.9713（估计误差 0.00954 m），全丢 MCU 输入 TIMEOUT、x=-0.5
+（无有效驱动）；8 个场地抽查点差最大 1.74 mm。
+**9 → 0 是同一脚本、同一 seeds=100 的复测，不是放宽阈值。**
+
+### P00 实际做了什么（冻结 / 公开边界）
+
+- 新建独立工作副本，未在原工作区重置任何修改。用 codeload master tarball 导入，本地基线
+  `6c65f1d` 的 tree 与上游 c8f760e tree 均为 `9a21693f…`，确认内容一致。
+- `docs/BASELINE.md`：版本、工具链、9 个基线反例数值、三分类、私有清单分离方案、每条链的
+  “车/世界/观测/真值用途”。
+- `.local/PRIVATE_DEPENDENCIES.md` 仅本地（`.local/` 已 ignore）：meic_livo 私有副本、权重/
+  URDF/CAD/实车路径清单；未复制到 issue/CI。
+- 新增 `MEIC_LIVO_ROOT`、`MEIC_R9_DIR`、`MEIC_NUWA_ROOT`、`MEIC_PYTHON`、`MEIC_NODE` 显式配置。
+
+### P01 实际改动与结果（一键验收）
+
+- 根因：`set -o pipefail` 只设置不读、测试命令被 `tail/grep` 吞掉、后续 echo 把退出码改成 0；
+  `verify_all.sh` 把 `/data/workspace/meic_livo` 硬编码；脚本依赖 ~/.nvm；没有缺依赖/零测试判断。
+- 新增 `scripts/lib.sh`（按 BASH_SOURCE 解析 root；DSH 自带 node/Electron、nvm、系统 node 依次
+  定位并打印）、`scripts/verify_all.py`（逐命令 capture 真实 rc、完整日志、min_tests、manifest、
+  config fingerprint、replay.json）、`scripts/doctor.py`（logic/physics/vision/ros 逐项）。
+  重写 `scripts/sim.sh`：`doctor/build/test/verify/audit/...`，不写死个人路径；build 已实际跑过。
+- 实际运行：从 `/tmp` 调用 `sim.sh doctor --json` 与 `verify_all.sh --groups logic` 成功；验证了
+  logic/physics 缺依赖时 BLOCKED、零测试 min_tests=1 判 FAIL、进程退出码传到末行。
+- 最终 `final-verify-20261227` 退出码 0：logic PASS（JS 52 + Python 8）、physics PASS（51）、
+  meic_livo_sim PASS（15/15、27/27、12/12）、ui_offline PASS；meic_livo 34 项 1 项因本机
+  `os.openpty()` 权限拒绝标 BLOCKED；vision/localization/full_go2_field/ros 标 BLOCKED。
+  完整日志在 `artifacts/final-verify-20261227/`。
+- 未完成：端口占用、过期 install 副本注入；真实 ROS colcon 构建一致性。
+
+### P02 实际改动与结果（虚拟 MCU）
+
+- 根因：`status_seq` 与命令 `seq` 混用；READY 初始即有；任何 ACTIONS 第一帧直接 RUNNING →
+  第一 EXECUTE 直接 SUCCEEDED；没有 tick 超时；`integrated_loop` 用 controller 的 command
+  直接 `drive()`，姿态取 `data.xpos/xmat`，MCU 回包被 `mcu.feed` 丢弃且能力位 9 无升降。
+- `physim/mcu.py` 重写：独立 `status_seq`（含 65535 回绕）、STOP 前 READY=0 且禁止输出、
+  STOP 对时后 READY=1、REQUEST 零速→能力检查→同号 RUNNING→EXECUTE→`confirm()` 证据 →
+  SUCCEEDED→STOP→IDLE；提前 EXECUTE/能力不足/重复任务号/过期任务/故障/急停撤销许可；
+  `tick(now)` 独立 100 ms 超时并保持；成功后重放 EXECUTE 不重启；坡道为连续运动命令（协议
+  task=0）但仍受 READY/超时/STOP 输出门控；ACQUIRE/PLACE/STAIRS_DOWN 独立能力。
+- 新增 `physim/serial_sim.py`（按仿真时间的下行/上行队列、延迟、丢/改 CRC/重复注入）、
+  `physim/integrated_loop.py`（唯一出口：Link.issue→字节→CommandDecoder→VirtualMCU→输出→
+  四舵轮；50 Hz 控制，20 Hz 扫描；状态回执被 Link.accept；控制器 ready 由状态推导；STOP
+  心跳；断链后故障继续仿真到停稳并记录 fault_at/post_fault_travel；真实 STOP→IDLE 才 DONE）。
+- 新增 `physim/odometry.py`：轮速编码器 + IMU gyro 积分位姿（不再读 data.xpos/xmat），
+  `integrated_loop` 默认为 odometry；真值只用于 MCU 物理证据（landed/past_edge/settled）和
+  事后误差统计。seed 7 估计误差 0.0095 m，坡道 DONE x=3.9713、base_z=0.735。
+- 回归：`physim.tests.test_mcu` 19 项、`test_integrated` 12 项、`test_closed_loop` 2 项、
+  `test_full_field` 1 项全过。覆盖上下行全丢、起点无许可、进坡后断链、坏 CRC 单帧容忍、
+  重复帧、MCU 输出固定零、禁用轮组驱动、MCU feed 全阻断（A9）、延迟、能力/重放/超时/
+  状态回绕/同号握手。`--seeds 100` 中 drop_all 现为 TIMEOUT（x=-0.5）。
+- 未完成：抓放/爬阶的真实物理接触证据与机构故障（P12），以及过期成功/夹爪失败的真实场景。
+
+### P03 实际改动与结果（可见信息与坐标）
+
+- 根因：`bearingTo` 用 `atan2(x-dx,-(z-dz))`，与 match.look 的 `atan2(r.x-p.x,r.z-p.z)` 符号/
+  朝向不一致；不可见交接区直接读 `buffer` 长度；`evidence_age_s=Infinity`；观测含
+  `episode_id`；策略输入未冻结。
+- `Nuwa-R1/src/perception.js` v2：`bearingTo = wrap(atan2(br.x-x,br.z-z)-yaw)` 与 match.look
+  同源；交接区/球/对手未知→null，支持 visible/remembered/unknown，10 s 失效；塔记忆过期
+  也降级；无 Infinity；移除 episode_id；history 深拷贝快照。`strategy.js` baseline/greedy/
+  random 不再把 null 当 0；Python `policy.py` 同步。
+- `benchmark.js` 在 decide 前算 obs_hash，并传给策略一个 `deepFreeze(structuredClone(obs))`；
+  算法随机流使用 `policy_seed`，不用母题 seed；`first_decision_latency_s` 单独于绝对时间。
+- 新回归 `tests/audit_regression.test.mjs`：A1（隐藏库存/球/对手/塔与首动作）、A1 再看可更新、
+  10 个 yaw 四斜向/红蓝镜像/±π、templates/time、fork、去重指纹、episode_id 不进入输入、
+  Python/JS 策略 unknown 语义。最终 JS 52 项全过（新增 25 项）。
+- 未完成：±120° 合成视场仍是调试模型，未用真实相机内参/安装位姿；历史前缀未写入 snapshot
+  跨恢复续跑（P04 的已知欠项）。
+
+### P04 实际改动与结果（残局/分叉）
+
+- 根因：`sliceTime=clamp(180-remaining,10,170)` 把 8 s 变 10 s；未实现模板走默认局仍标
+  reachable；模板异常降级默认还叫原模板；分叉默认移动对手 BR 且改隐藏塔；重试用 seed+attempt
+  占用下一题种子；时间/去重统计带入 ID。
+- `endgame.js`：移除时间 clamp，剩余 3..120 以外/非整数明确拒绝；提前终局或偏差>1帧就重采样；
+  `requested_seed/effective_seed/generator_version/content_hash` 写入 meta；重试派生流
+  `seed*1000003+attempt*7919`；未实现/未知模板返回 match:null（error=...）并标
+  `unsupported_template`；t01–t06 verifier 逐模板检查真实触发证据；t06 改为“上层已完成
+  归我方、本层可见空塔”的可验证状态（不再假装有物理不可达模型）；t07–t12 保持
+  implemented:false 且会失败。
+- `forkVariants` 默认 `lock_observation`：只改隐藏塔与未来噪声，恢复后重新 buildObservation
+  哈希必须逐字等于母题；给 initial observation hash/lock_check；可见对手/可见塔变化只允许
+  在 `mode:'free'`；`forkVariantsDetailed` 报告 accepted/rejected 与拒绝原因，每个变体最多
+  12 次尝试；`future_sensor_noise` 真实进入 perception（noiseFromS）。
+- `snapshot.contentKey` 排除 episode_id/时间/备注/分叉标注；`temperature` 等不参与去重。
+- 实测：红 100 母题×8=800、蓝 100×8=800 全部有效、锁观测差分 0；审计 `unique=99/100`
+  （去重后第 100 个与之前内容相同，已如实报告）；模板 t01–t06 seed 0..4 全生成。
+- 未完成：暂停/夹取中连续复位 20 次、历史/随机流持久化续跑、t06 之外“上层不可达”的物理
+  建模、旧快照近似标记。
+
+### P05 实际改动与结果（Python 策略）
+
+- 根因：`run_observation.py` 每次启动 reset 且只跑单帧；没有持续进程、超时、版本；CLI 把
+  benchmark 结果复写到已提交 `cases/bench-*`。
+- 新增 `br_policy/policy_server.py`（ready/version、reset、decide JSONL；策略实例跨整局
+  保持；stdout 只走协议，策略 print 转 stderr；`--list`），`Nuwa-R1/src/python_policy.js`
+  持续子进程（超时杀进程、异常/版本不匹配/退出处理、close），`benchmark_python.js`
+  （异步整局驱动、决策点前算 hash、超时/异常/非法目标→明确失败并记入分母、A/A 对照），
+  `cli/sim.mjs` 支持 `--algo py:<name>` 并把结果写 `artifacts/<run-id>/` 而不是 cases。
+- 验收策略：`acceptance_wait`（只 wait 仍接管）、`acceptance_memory`（第二次 decide 才改
+  动作，验证进程/记忆不重置）、`acceptance_timeout`、`acceptance_error`。
+- 实测：7 项 Node 新测试 + 8 项 Python policy 测试全过；CLI `sim.sh benchmark --seeds 1
+  --algo py:acceptance_wait --algo2 baseline --run-id p05-cli-test` 实际输出
+  `py:acceptance_wait` 首动作 wait、失败 0；`benchmark_python.compareAlgorithmsAsync` A/A
+  产出配对行。
+- 未完成：网页下拉/受限本地服务注册表没接（仍只有 CLI）；100 个去重母题的 Python vs baseline
+  配对统计、首次分歧与最差 3 题回放未跑；网页与 CLI 同局的逐条对照未做。
+
+### P06 实际改动与结果（场地统一）
+
+- 根因：`match.heightAt` 与 `nuwa_go2_field.xml` 是两套独立数值；审查脚本同点差 150 mm。
+- 新增 `config/field.yaml`（web_v4 / xml_field_baked，都 inherited_unsanctioned；不标
+  surveyed）；`scripts/generate_field.py` 一次生成 `Nuwa-R1/src/field.generated.js` 与
+  MJCF 的踏面/坡道/交接区/可视+碰撞盒；`match.js` re-export 生成 heightAt。
+  `xml_field_baked` 原 XML 保存为 `nuwa_go2_field.xml_field_baked.xml`（单独测试其差）。
+  `physim/field_consistency.py` 用同一 YAML 在 MuJoCo 碰撞体做射线，10136 个地形采样点
+  （跳过 fence/divider/pedestal 非行驶面）最大差 1.74 mm、mismatch 0；8 个审查点全部过。
+  报告：`artifacts/P06-field/field_consistency.json`、`edge_table.json`、heatmap PNG。
+- 未完成：官方规则 PDF/CAD/实测仍缺；Nav2 掩膜/坡道中心线/评分参考点未全由 YAML 生成；
+  `xml_field_baked` 仅保留，未接入切换运行（生成器只支持 web_v4）。
+
+### P07–P15（实际做到哪、哪些 BLOCKED）
+
+- P07：新增 `config/robot.profile.yaml` + `physim/robot_profile.py`（parametric 四舵轮，
+  status=parametric_sample_unverified、urdf=null）；`scene(profile)`/`drive(profile)` 可切换
+  模块与轮半径；`physim/tests/test_robot_profile.py` 3 项通过。`engine.py` 修了蓝覆盖红：
+  `reset_from_snapshot(sides=("red",))` 单队显式载入，双队四实体显式 NotImplementedError；
+  塔顶中心 base+0.80；恢复高度用当地地面+base_z。Go2 完整资产缺失，test_engine BLOCKED，
+  所以这些 engine 修复未在本机重跑；真实 URDF 仍 `urdf=null`。
+- P08：`physim/sensor_clock.py`（30/20/200 Hz 时间累加器、frame_id、capture/publish、暂停
+  不补发、reset 清缓存），`test_sensor_clock.py` 5 项过；四舵轮场景加 IMU site+gyro/accel。
+  ROS 桥、D455/MID360 的 30/20 Hz 实测、时间差 P95/最大、图像深度配对都未跑。
+- P09：`physim/odometry.py`（轮编码器+IMU，无真值）已替换 integrated_loop 的 truth+noise；
+  `localization/metrics.py` + `test_metrics.py`（位移模长矛盾、无数据/短轨迹/重叠不足、
+  ATE/height/yaw、起点对齐）；4 项过。KISS-ICP/FAST-LIVO/Nav2 真跑未做（缺依赖/资产/ROS）。
+- P10：R9 路径改 `MEIC_R9_DIR`；没有权重/torch，`vision.test_vision` BLOCKED；真实 RGB-D
+  PnP、关键点、TCP 对齐、抓放反馈未实现。
+- P11：meic_livo 的 mission 12/12、ramp 15/15、stairs 27/27 本机复跑通过；integrated_loop
+  seed 7 的 50 Hz 坡道控制实际 DONE；真实 Nav2 `/navigate_to_pose`、每层 mask/代价地图、
+  边距/偏载全矩阵未接（ROS 缺）。
+- P12：仅在 VirtualMCU 做 ACQUIRE/PLACE/STAIRS/LEDGE 能力位与 holding/released/landed/
+  past_edge/settled 证据接口及测试；没有机构刚体、夹爪/升降、球的物理、抓偏/掉落场景；
+  没有把接口测试冒称物理成功。
+- P13：没有完成“视觉/定位→策略→导航→抓→放→计分”的一局自主比赛；当前只有坡道段
+  integrated_loop。  
+- P14：保留原工具箱/快捷键与离线浏览器 smoke（46 s 通过）；benchmark run 目录写
+  `artifacts/<run_id>/`；并行 UI/RViz、标注、训练、同题复跑、最差 3 题一键回放均未做。
+- P15：本机同一入口 `./scripts/verify_all.sh --run-id final-verify-20261227` 退出 0（必测
+  logic/physics 全 PASS，可选 5 项 BLOCKED 明示）；没有在干净目录重装依赖、没有实车录包；
+  真实串口/通电/试车/爬阶按总要求不自动执行。
+
+### 机器可读记录
+
+- `docs/ACCEPTANCE.json`：每阶段 status、证据路径、通过/未通过项；与上表一致。
+- `artifacts/final-audit-20261227/audit.json`：9→0 的最终审计（exit=0）。
+- `artifacts/final-verify-20261227/manifest.json`：分组退出码、测试数、环境、配置指纹、
+  `replay.json`；完整日志按 `logic-*.log` 等保存。
+- 基线：`artifacts/P00-baseline-20261227T1252/audit.json`（exit=1，9 项）。
+- 配置指纹（final-verify manifest）：ramp.example.yaml `939dc930…`、package.json `7df9e46b…`、
+  full_field.py `00b7b1d8…`、mcu.py `6d3ea832…`、integrated_loop.py `27d8f2bc…`、
+  perception.js `1401322f…`。
+- 复现失败的 case_id：修复后无；基线 A1–A9。若需重放：
+  `python tools/meic_sim_audit.py . --seeds 100`（固定 seeds=100）或
+  `./scripts/verify_all.sh --run-id <new>`。
+- 下一条具体命令（验收入口）：
+  `./scripts/sim.sh verify --run-id next-verify`；无 ROS 时只能得到必测 PASS + 可选 BLOCKED，
+  绝不是“全部完成”。
+
+### 本轮真实限制与不能声称的事
+
+- 没有实车 URDF/mesh/权重/官方规则/ROS 2；没有真实相机、MID360、IMU、串口、制动、机构、
+  实车爬坡或爬阶实测；没有“实车迁移通过”。
+- 逻辑层观测仍是合成几何（±120° 调试视场）；不能据此报告真实视觉/定位性能。
+- 未使用真值替代感知/驱动；`data.xpos` 只用于传感器模拟/物理证据/评测，`controller` 只用
+  proprioceptive 位姿与 status 推导的 ready。
+- 未推送/修改远程设置/改历史；本地工作树与未提交修改未被重置。
+
+---
+
+# STATUS · 阶段记录与验收证据
+
 > 本文记录每一阶段的代码版本、输入数据、实际运行命令、是否运行、证据、缺陷与下一步。
 > 本次交付聚焦 P05/P09/P10 中「不依赖 URDF / 物理引擎」的部分。
 

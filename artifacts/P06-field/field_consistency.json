@@ -1,0 +1,16 @@
+{
+  "schema": "meic_sim.field_consistency.v1",
+  "field_id": "web_v4",
+  "status": "inherited_unsanctioned",
+  "source": "Nuwa-R1/src/match.js heightAt @ c8f760e",
+  "config": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/config/field.yaml",
+  "xml": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/nuwa_robotics/mujoco/nuwa_go2_field.xml",
+  "tolerance_mm": {
+    "interior": 5.0,
+    "edge": 10.0
+  },
+  "samples": 10136,
+  "mismatch_count": 0,
+  "max_abs_delta_mm": 1.739,
+  "mismatch_samples": []
+}

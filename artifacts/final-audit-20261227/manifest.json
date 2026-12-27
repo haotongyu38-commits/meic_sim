@@ -1,0 +1,35 @@
+{
+  "run_id": "final-audit-20261227",
+  "kind": "audit-final",
+  "note": "最终同一输入复测 exit=0",
+  "command": "python tools/meic_sim_audit.py . --seeds 100",
+  "exit_code": 0,
+  "counterexamples": [],
+  "errors": {},
+  "inputs": {
+    "audit_script_sha256": "f2d05dc19cb435b153985f0ac6db73e4c48b94d670aa50f4a1678b6f0a516bd5",
+    "seeds": 100
+  },
+  "artifacts": {
+    "audit_json": "artifacts/final-audit-20261227/audit.json",
+    "audit_json_sha256": "7d3164c843218c64e544e0b239f2984a5c971025ba730ae51b7e353c815947e8",
+    "audit_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "environment": {
+    "platform": "macOS 15.3.1 arm64",
+    "python": "3.13.5",
+    "mujoco": "3.14.0",
+    "node": "24.22.3"
+  },
+  "version": {
+    "working_tree_based_on": "c8f760ecd73e87afabb420645ff7242edd390da2",
+    "local_baseline_commit": "6c65f1dfda0ca88cac831bb74e97c2dbe79a04dd",
+    "note": "运行当时未提交的工作树；最终 commit 见 git log"
+  },
+  "recorded_after_run": true,
+  "config_fingerprints": {
+    "field.yaml": "4ef7e16c75c99bc30110b529524cf9549b0f7d15d7d93f3955a0a62979b31553",
+    "robot.profile.yaml": "2809076e06220c36f836dd80a0b7d8f1ff54ee749e052010a78e7ab9f9ea426e",
+    "perception.js": "1401322f380c8794dbb948dca13927baee12d8ea4406a3e7030d1e543b2fe5ce"
+  }
+}

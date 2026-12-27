@@ -1,54 +1,77 @@
 # -*- coding: utf-8 -*-
-"""虚拟 MCU（MEIC v2）→ 物理仿真 闭环：DRIVE 帧驱动机器人前进。"""
+"""虚拟 MCU（MEIC v2）→ 四舵轮物理闭环：DRIVE 驱动、STOP 驻停、禁用驱动不动。
+
+P02 后的闭环只允许 VirtualMCU 的输出队列进入 drive()，不再重新解释上位机 command。
+"""
 import os
 import sys
-import time
 import unittest
 
-import numpy as np
+import mujoco as mj
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "physim"))
+sys.path.insert(0, os.path.join(ROOT, "meic_livo/ros/meic_livo"))
 
-from physim.engine import PhysicalEngine  # noqa: E402
+from physim.full_field import scene, drive, spawn_at_ramp_bottom, DT  # noqa: E402
 from physim.mcu import VirtualMCU, Flag  # noqa: E402
+from meic_livo.protocol import Drive, Link, Decoder  # noqa: E402
 
-MEIC = "/data/workspace/meic_livo/ros/meic_livo"
-if MEIC not in sys.path:
-    sys.path.insert(0, MEIC)
-from meic_livo.protocol import Drive  # noqa: E402
+
+def _host_stop_sync(mcu, link, t0):
+    """Run STOP handshakes until the MCU accepts and READY goes high."""
+    link.issue(Drive(), t0)
+    # In this test the host frame is fed directly; only READY state matters.
+    return mcu.bits
 
 
 @unittest.skipIf(os.environ.get("MEIC_SKIP_PHYSICS") == "1", "physics disabled")
-class McuDrivesSim(unittest.TestCase):
-    def test_drive_moves_br(self):
-        eng = PhysicalEngine(headless=True)
-        try:
-            eng.sim.policy.pop("br", None)
-            eng.sim.policy.pop("tr", None)
+class McuDrivesFourWheel(unittest.TestCase):
+    def test_drive_stop_and_disabled_drive(self):
+        m = mj.MjModel.from_xml_string(scene())
+        d = mj.MjData(m)
+        spawn_at_ramp_bottom(d)
+        mj.mj_step(m, d, nstep=200)
+        mcu = VirtualMCU()
+        # 未经 STOP 对时，DRIVE 不产生输出（READY 低）
+        mcu.feed(Drive(0.3, 0.0, Flag.DRIVE).wire(1), now=0.0)
+        drive(d, mcu.last_cmd)
+        x0 = float(d.qpos[0])
+        for _ in range(400):
+            drive(d, mcu.last_cmd)
+            mj.mj_step(m, d)
+        self.assertLess(abs(float(d.qpos[0]) - x0), 0.005, "READY 低时不得移动")
+        # STOP 对时 → READY；随后 DRIVE 才允许通过唯一 MCU 出口
+        mcu.feed(Drive().wire(2), now=0.0)
+        mcu.feed(Drive(0.30, 0.0, Flag.DRIVE).wire(3), now=0.0)
+        self.assertEqual(mcu.last_cmd[0], 0.30)
+        x0 = float(d.qpos[0])
+        for _ in range(400):
+            drive(d, mcu.last_cmd)
+            mj.mj_step(m, d)
+        self.assertGreater(float(d.qpos[0]) - x0, 0.05, "DRIVE 应通过 MCU 输出驱动车体前进")
+        # STOP → 输出归零
+        mcu.feed(Drive().wire(4), now=1.01)
+        self.assertEqual(mcu.last_cmd, (0.0, 0.0, 0.0))
+        drive(d, mcu.last_cmd)
+        for _ in range(200):
+            drive(d, mcu.last_cmd)
+            mj.mj_step(m, d)
+        # 原地转向命令通过 MCU 输出角速度
+        mcu.feed(Drive(flag=Flag.TURN_LEFT).wire(5), now=2.01)
+        self.assertGreater(mcu.last_cmd[2], 0.0)
+        mcu.feed(Drive().wire(6), now=2.02)
 
-            def sink(flag, cmd):
-                # cmd = (vx_m_s, vy_m_s, wz_rad_s)，映射到 nuwa 仿真的 cmd（非完整：只取前进+转向）
-                eng.sim.cmd["br"] = np.asarray([cmd[0], 0.0, cmd[2]], dtype=float)
-                eng.sim.last_cmd_time["br"] = time.monotonic()
-
-            mcu = VirtualMCU(sim_cmd_sink=sink)
-            q0 = eng.observe_br_pose()
-
-            mcu.feed(mcu.wire(Drive(0.5, 0.0, Flag.DRIVE)))
-            for _ in range(50):
-                eng.sim._update_robot("br", 0.01)
-            q1 = eng.observe_br_pose()
-            self.assertGreater(q1["x"] - q0["x"], 0.1, "BR 应前进")
-
-            # STOP 归零
-            mcu.feed(mcu.wire(Drive()))
-            self.assertEqual(eng.sim.cmd["br"][0], 0.0)
-        finally:
-            try:
-                eng.sim.sock.close()
-            except Exception:
-                pass
+    def test_sink_only_gets_mcu_output(self):
+        seen = []
+        mcu = VirtualMCU(sim_cmd_sink=lambda flag, cmd: seen.append((int(flag), tuple(cmd))))
+        mcu.feed(Drive().wire(1))
+        mcu.feed(Drive(0.2, -0.05, Flag.DRIVE).wire(2))
+        self.assertEqual(seen[-1], (int(Flag.DRIVE), (0.2, -0.05, 0.0)))
+        mcu.tick(0.12)
+        self.assertEqual(seen[-1], (int(Flag.STOP), (0.0, 0.0, 0.0)))
 
 
 if __name__ == "__main__":
