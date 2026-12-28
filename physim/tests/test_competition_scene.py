@@ -24,18 +24,18 @@ class CompetitionSceneTest(unittest.TestCase):
     def test_full_field_geometry_and_real_mesh_robot_are_in_one_model(self):
         m = self.m
         # original web arena (101 material groups / 27k tris) + 4 original vehicles (4x15 qpos)
-        self.assertEqual(m.nbody, 189)   # 4 vehicles + 29 legal midgame props + arena/collision
+        self.assertEqual(m.nbody, 193)   # 4 vehicles(+4 wrist) + 29 legal midgame props + arena/collision
         self.assertEqual(m.ngeom, 570)
-        self.assertEqual(m.nq, 279)      # 4 x 19 + 29 x 7 props
-        self.assertEqual(m.nu, 48)
-        self.assertEqual(m.njnt, 81)     # 4 free + 32 steer/wheel + 16 mechanism + 29 prop freejoints
+        self.assertEqual(m.nq, 283)      # 4 x 20 + 29 x 7 props
+        self.assertEqual(m.nu, 52)
+        self.assertEqual(m.njnt, 85)     # 4 free + 32 steer/wheel + 20 mechanism + 29 prop freejoints
         for name in ("base", "module_0", "module_3", "wheel_0", "wheel_3",
                      "red_TR_base", "blue_TR_base", "blue_BR_base"):
             self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, name), 0, name)
         # all four web vehicle variants present at their match-start poses (qpos0)
-        self.assertAlmostEqual(float(m.qpos0[19]), -5.15, places=4)   # red TR
-        self.assertAlmostEqual(float(m.qpos0[38]), 5.15, places=4)    # blue TR
-        self.assertAlmostEqual(float(m.qpos0[57]), 4.35, places=4)    # blue BR
+        self.assertAlmostEqual(float(m.qpos0[20]), -5.15, places=4)   # red TR
+        self.assertAlmostEqual(float(m.qpos0[40]), 5.15, places=4)    # blue TR
+        self.assertAlmostEqual(float(m.qpos0[60]), 4.35, places=4)    # blue BR
         # field geometry actually present (red stairs + ramp + transfer + L1/L2)
         for gname in ("red_ground_step_1_solid_collision_0",
                       "red_ground_step_2_solid_collision_0",

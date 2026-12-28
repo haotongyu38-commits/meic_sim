@@ -1,5 +1,39 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-29）· 腕部旋转自由度 + 物理翻塔 + L1 自主轮驱选塔
+
+- **夹爪加旋转自由度**：`wrist_joint`（hinge，轴 = 夹爪中心 x 轴，range ±π），位于
+  `reach_link` 与左右 jaw 之间；`wrist_link` 位于夹爪中心 (.17,0,.295)，jaws 下挂
+  `pos=(-.17,0,-.295)` 保持 q=0 外观 1:1 不变。四车共 **20 个机构关节 / 20 个位置伺服**
+  （每车 lift/reach/wrist/jaw_left/jaw_right）；模型更新为
+  **nbody=193, ngeom=570, nmesh=411, ntex=7, nq=283, nu=52, njnt=85, neq=28**。
+  qpos 顺序：每车 free 7 + steer/wheel 8 + 机构 5 = 20，车辆起始 qpos 偏移 20/40/60。
+- **weld 抓取改挂到 `wrist_link`**，所以腕部旋转时被抓帽/块同步旋转。为避开夹爪半径
+  .238 m 的扫掠碰到下层塔块，翻帽前 lift 先抬 +.40 m，翻完再放回.
+- **物理翻塔 `run_flip_cap`**：红 BR 在 L1 靠 tower2（2.7,-2.7）→夹住蓝帽
+  `prop_tower_2_2_blue`（z=1.4）→ lift 抬到 1.657 → wrist 0→π（450 步）→ 放回 →
+  释放 weld/张开/抬开：
+  * cap Rzz **+1 → -1**（真实 180° 旋转；红面从下翻到上），wrist q=3.14159
+  * 最终帽中心 **(2.705, -2.700, 1.397)**，塔 lower/top block 保持 z=.774/.1.123 未被碰倒
+  * **按朝向判定帽归属**（cap_o4 红面 +z / cap_o5 红面 -z），`tower_points` 现在
+    读 `R[2,2]`：红塔分 **350→390 (+40)**，蓝 **260→220 (-40)**，满塔数红+1/蓝-1
+- **自主轮驱选塔闭环 `run_autonomous_flip`**：
+  * 主车已在 L1（1.55,-2.70）；`select_flip_target` 用可达高度/收益-距离价值树自动选
+    蓝方满塔帽（tower2, value 35.4）；
+  * 真实四舵轮 `full_field.drive` 自主行驶到 base (2.16,-2.70)，**sim 5.52 s / 2207 步**，
+    到位误差 0.020 m、yaw≈0（无 base teleport）；
+  * 然后同一套夹爪/腕部翻转；结果仍红 +40 / 蓝 -40，cap z=1.397。
+  * 范围：只在 L1 平层做轮驱；**没有做从地面 stock 上坡的全自主搬运**，也未接 D455 感知。
+- 新测试：`test_competition_grasp.py` 3 项（抓块堆塔 / 物理翻帽 / 自主 L1 行驶+翻帽）；
+  `test_competition_mechanisms` 增加 wrist 关节与范围断言；physics 82→**84**。
+- **计分范围**：目前是 V4 的**塔体放置分 + 帽朝向归属**；transport 5 分、五色石 250、
+  保护法则加分尚未纳入。真实刚体升降机构上台阶、maxprofit→MuJoCo/D455 闭环仍待；
+  R9 权重/FastLIVO 硬件仍无（外部阻塞）。
+- 全量复核 `verify_all --run-id wrist-flip-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 84），audit100=0；ramp/stairs 各 10/10。
+
+---
+
 ## 追加（2026-12-29 凌晨）· 抓取/释放/堆塔/V4 计分（脚本化机构任务）
 
 - 为 24 块积木 + 4 帽各建了一个 inactive weld equality（`grasp_<prop>`，body1 = 主车

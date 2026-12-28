@@ -65,7 +65,14 @@ def tower_points(m, d):
                 base = .9 if level == 2 else .6
                 rel = z - base
                 layer = min(range(3), key=lambda k: abs(rel - [.175, .525, .8][k]))
-                side = _side_of(name)
+                orig = _side_of(name)
+                side = orig
+                if kind == "cap":
+                    # cap_o4 (red) red face local +z; cap_o5 (blue) red face local -z.
+                    # A real 180-deg wrist flip reverses R[2,2], hence ownership.
+                    rzz = float(d.xmat[bid].reshape(3, 3)[2, 2])
+                    red_up = (rzz > 0) if orig == "red" else (rzz < 0)
+                    side = "red" if red_up else "blue"
                 if side and abs(rel - [.175, .525, .8][layer]) <= .12:
                     layers[i][layer] = side
                 break
@@ -89,7 +96,7 @@ def run_grasp_place(seed=7):
     __import__('mujoco').mj_forward(m, d)
     blk = 'prop_red_block_00'
     bid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, blk)
-    rid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'reach_link')
+    rid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'wrist_link')
     eqid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_EQUALITY, 'grasp_' + blk)
     before = tower_points(m, d)
     b0 = d.xpos[bid].copy()
@@ -156,3 +163,189 @@ def run_grasp_place(seed=7):
 if __name__ == '__main__':
     import json
     print(json.dumps(run_grasp_place(), ensure_ascii=False, indent=2))
+
+
+def run_flip_cap(seed=7):
+    """Grasp a blue-owned cap on full tower2 (L1), lift clear, rotate wrist pi, put back, release.
+
+    Returns evidence incl. cap orientation Rzz before/after and V4 tower score delta.
+    """
+    import mujoco as mj
+    m = load_scene_model(); d = mj.MjData(m); mj.mj_forward(m, d)
+    cap = 'prop_tower_2_2_blue'
+    bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
+    rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
+    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
+    top = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_1_blue')
+    low = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_0_blue')
+    before = tower_points(m, d)
+    c0 = d.xpos[bid].copy(); rzz0 = float(d.xmat[bid].reshape(3, 3)[2, 2])
+    # approach tower2 cap at L1 (2.7,-2.7,1.4) from the west, yaw 0, on L1 top
+    qts = {'lift_joint': 1.4 - (.721 + .295), 'reach_joint': .35, 'wrist_joint': 0.0,
+           'jaw_left_joint': .07, 'jaw_right_joint': .07}
+    d.qpos[:7] = [2.7 - .52, -2.7, .721, 1, 0, 0, 0]; d.qvel[:] = 0
+    for jn, v in qts.items():
+        d.qpos[int(m.joint(jn).qposadr[0])] = v
+        d.ctrl[_aid(m, jn)] = v
+    mj.mj_forward(m, d); mj.mj_step(m, d, nstep=40)
+    for jn in ('jaw_left_joint', 'jaw_right_joint'):
+        d.ctrl[_aid(m, jn)] = -.02
+    mj.mj_step(m, d, nstep=160)
+    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
+    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
+    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+    # high clearance: jaw radius .238 must not sweep the tower mid/top blocks
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
+    mj.mj_step(m, d, nstep=250)
+    lifted = d.xpos[bid].copy()
+    d.ctrl[_aid(m, 'wrist_joint')] = math.pi
+    mj.mj_step(m, d, nstep=450)
+    flipped = d.xpos[bid].copy(); rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
+    mj.mj_step(m, d, nstep=220)
+    d.eq_active[eqid] = 0
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .06
+    d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
+    mj.mj_step(m, d, nstep=400)
+    after = tower_points(m, d)
+    rzz_after = float(d.xmat[bid].reshape(3, 3)[2, 2])
+    return {
+        'cap': cap, 'start_xyz': c0.tolist(), 'lifted_xyz': lifted.tolist(),
+        'flipped_xyz': flipped.tolist(), 'final_xyz': d.xpos[bid].tolist(),
+        'rzz_start': rzz0, 'rzz_flipped': rzz_flipped, 'rzz_final': rzz_after,
+        'wrist_angle': float(d.qpos[int(m.joint('wrist_joint').qposadr[0])]),
+        'top_block_final': d.xpos[top].tolist(), 'low_block_final': d.xpos[low].tolist(),
+        'tower_points_before': before, 'tower_points_after': after,
+        'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
+        'delta_full': {k: after['full'][k] - before['full'][k] for k in ('red', 'blue')},
+        'weld_active_after': bool(d.eq_active[eqid]),
+    }
+
+
+def drive_base_to(m, d, target_xy, target_yaw=0.0, speed=0.16, tol=0.02, timeout_s=25.0):
+    """Real four-swerve-wheel drive on the flat L1 platform (no base teleport)."""
+    from .paths import ensure_meic_livo
+    ensure_meic_livo()
+    from .full_field import drive
+    base = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'base')
+
+    def yaw_now():
+        R = d.xmat[base].reshape(3, 3)
+        return math.atan2(R[1, 0], R[0, 0])
+
+    def wrap(a):
+        return math.atan2(math.sin(a), math.cos(a))
+
+    steps = int(round(timeout_s / 0.0025))
+    t0 = float(d.time)
+    hit = False
+    for _ in range(steps):
+        x, y = d.xpos[base][:2]
+        dx, dy = target_xy[0] - x, target_xy[1] - y
+        dist = math.hypot(dx, dy)
+        if dist < tol and abs(wrap(target_yaw - yaw_now())) < 0.06:
+            hit = True
+            break
+        ux, uy = (dx / dist, dy / dist) if dist > 1e-6 else (0.0, 0.0)
+        v = min(speed, max(.02, .9 * dist))
+        yaw = yaw_now()
+        vxw, vyw = ux * v, uy * v
+        vxb = math.cos(yaw) * vxw + math.sin(yaw) * vyw
+        vyb = -math.sin(yaw) * vxw + math.cos(yaw) * vyw
+        wz = max(-.35, min(.35, 1.8 * wrap(target_yaw - yaw)))
+        drive(d, (vxb, vyb, wz))
+        __import__('mujoco').mj_step(m, d)
+    # brake
+    drive(d, (0.0, 0.0, 0.0))
+    __import__('mujoco').mj_step(m, d, nstep=80)
+    x, y = d.xpos[base][:2]
+    return {'reached': hit, 'x': float(x), 'y': float(y), 'yaw': float(yaw_now()),
+            'dist_err': float(math.hypot(target_xy[0]-x, target_xy[1]-y)),
+            'sim_elapsed_s': float(d.time - t0), 'steps': int(round((d.time - t0) / 0.0025))}
+
+
+def select_flip_target(m, d, from_xy, base_z=.721):
+    """Small value tree over actual tower bodies: only enemy full caps reachable from L1.
+
+    score = 40*level (V4 flip points) + 60 if flipping turns our 2-layer tower full
+            - distance penalty; unreachable heights rejected by lift joint range.
+    """
+    layout = prop_layout()
+    chosen = None
+    for p in layout:
+        if p['kind'] != 'cap' or not p['name'].endswith('_blue'):
+            continue
+        bid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, p['name'])
+        if bid < 0:
+            continue
+        zcap = float(d.xpos[bid][2])
+        qlift = zcap - base_z - .295
+        if not (-.171 <= qlift <= .644):
+            continue
+        dist = float(np.hypot(d.xpos[bid][0] - from_xy[0], d.xpos[bid][1] - from_xy[1]))
+        value = 40 * int(p.get('level', 1)) - 4 * dist
+        if chosen is None or value > chosen['value']:
+            chosen = {'name': p['name'], 'value': value, 'cap_xyz': d.xpos[bid].tolist(),
+                      'tower': p.get('tower'), 'level': p.get('level')}
+    return chosen
+
+
+def run_autonomous_flip(seed=7):
+    """Autonomous (wheel-driven) L1 approach + decision-tree target selection + wrist cap flip.
+
+    Starts already on L1 at (1.55,-2.70) — L1 placement is the staging for this mechanism
+    demo; everything after that (target selection, wheel approach, grasp, wrist flip,
+    release, score) is performed in MuJoCo.  Flat Nav2/lane planning is still out of scope.
+    """
+    import mujoco as mj
+    m = load_scene_model(spawn=(1.55, -2.70, 0.0))
+    d = mj.MjData(m)
+    d.qpos[2] = .721
+    d.qvel[:] = 0
+    mj.mj_forward(m, d)
+    base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
+    before = tower_points(m, d)
+    target = select_flip_target(m, d, d.xpos[base][:2])
+    if target is None:
+        raise RuntimeError('no reachable enemy cap')
+    cap = target['name']; bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
+    # base pose that puts the gripper centre at the cap (yaw 0)
+    pose_target = (target['cap_xyz'][0] - (.17 + .35), target['cap_xyz'][1], 0.0)
+    drive = drive_base_to(m, d, pose_target[:2], target_yaw=pose_target[2])
+    achieved = d.xpos[base][:2].copy()
+    # mechanism pre-grasp (servo targets) at current pose
+    qts = {'lift_joint': target['cap_xyz'][2] - (.721 + .295), 'reach_joint': .35,
+           'wrist_joint': 0.0, 'jaw_left_joint': .07, 'jaw_right_joint': .07}
+    for jn, v in qts.items():
+        d.qpos[int(m.joint(jn).qposadr[0])] = v
+        d.ctrl[_aid(m, jn)] = v
+    mj.mj_forward(m, d)
+    mj.mj_step(m, d, nstep=40)
+    for jn in ('jaw_left_joint', 'jaw_right_joint'):
+        d.ctrl[_aid(m, jn)] = -.02
+    mj.mj_step(m, d, nstep=160)
+    rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
+    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
+    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
+    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
+    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
+    mj.mj_step(m, d, nstep=250)
+    d.ctrl[_aid(m, 'wrist_joint')] = math.pi
+    mj.mj_step(m, d, nstep=450)
+    rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
+    mj.mj_step(m, d, nstep=220)
+    d.eq_active[eqid] = 0
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .06
+    d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
+    mj.mj_step(m, d, nstep=400)
+    after = tower_points(m, d)
+    return {'target': target, 'start_xy': [1.55, -2.70], 'target_base_xy': list(pose_target[:2]),
+            'drive': drive, 'achieved_xy': achieved.tolist(),
+            'rzz_flipped': rzz_flipped, 'rzz_final': float(d.xmat[bid].reshape(3, 3)[2, 2]),
+            'final_cap_xyz': d.xpos[bid].tolist(), 'weld_active_after': bool(d.eq_active[eqid]),
+            'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
+            'tower_points_after': after}

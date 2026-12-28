@@ -20,14 +20,16 @@ class CompetitionMechanismTest(unittest.TestCase):
     def test_all_four_vehicles_have_lift_reach_jaws(self):
         m = self.m
         for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
-            for jn in ("lift_joint", "reach_joint", "jaw_left_joint", "jaw_right_joint"):
+            for jn in ("lift_joint", "reach_joint", "wrist_joint", "jaw_left_joint", "jaw_right_joint"):
                 jid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_JOINT, prefix + jn)
                 self.assertGreaterEqual(jid, 0, prefix + jn)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("lift_joint").id][0]), -0.171, places=3)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("lift_joint").id][1]), 0.644, places=3)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("reach_joint").id][1]), 0.418, places=3)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("jaw_left_joint").id][1]), 0.075, places=3)
-        self.assertEqual(int(m.nu), 48)
+        self.assertAlmostEqual(float(m.jnt_range[m.joint("wrist_joint").id][0]), -3.14159, places=2)
+        self.assertAlmostEqual(float(m.jnt_range[m.joint("wrist_joint").id][1]), 3.14159, places=2)
+        self.assertEqual(int(m.nu), 52)
         # collision boxes for lift/reach/jaws exist per vehicle
         for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
             for gn in ("lift_collision_l", "lift_collision_r", "reach_collision_l", "reach_collision_r",
@@ -61,7 +63,7 @@ class CompetitionMechanismTest(unittest.TestCase):
         d.qpos[:] = m.qpos0
         d.qvel[:] = 0
         mj.mj_step(m, d, nstep=50)
-        for jn in ("lift_joint", "reach_joint", "jaw_left_joint", "jaw_right_joint"):
+        for jn in ("lift_joint", "reach_joint", "wrist_joint", "jaw_left_joint", "jaw_right_joint"):
             self.assertLess(abs(float(d.qpos[int(m.joint(jn).qposadr[0])])), 0.02, jn)
         opt = scene_option()
         self.assertEqual(int(opt.geomgroup[3]), 0)

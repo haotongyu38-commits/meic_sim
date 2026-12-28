@@ -18,7 +18,7 @@
   上坡（真实四舵轮物理 DONE）与上台阶（meic_livo.stairs，DONE，lift 为运动学 assist）。
   对照图：`artifacts/demo-full-field-ramp-stairs/compare_web_vs_mujoco.jpg`。
 - **四车机构关节演示**：[artifacts/demo-mechanism/mechanism_demo.mp4](artifacts/demo-mechanism/mechanism_demo.mp4)
-  —— 四台原版车各有 lift/reach/jaw_left/jaw_right 4 个 prismatic 关节（共 16 DOF / 16 位置伺服），
+  —— 四台原版车各有 lift/reach/ wrist(roll)/jaw_left/jaw_right 5 个机构关节（共 20 DOF / 20 位置伺服；wrist 绕夹爪中心 x 轴 ±π，可物理翻帽），
   q=0 为网页原版姿态；演示 red BR 抬升/伸缩/开合。
 - **网页原版比赛场景**：[artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4](artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4)
   —— 压缩包原版 11×11 完整场地（L1/L2、阶梯、10 塔位、红蓝 TR/BR），通过网页「导入模型」

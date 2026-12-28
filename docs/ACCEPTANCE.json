@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "grasp-journey-final-20261228",
+    "run_id": "wrist-flip-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 82
+        "tests": 84
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,12 +511,12 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "grasp-journey-final-20261228",
+    "latest_full_run": "wrist-flip-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
       "ok": true,
-      "detail": "artifacts/grasp-journey-final-20261228/seed_sweep.json"
+      "detail": "artifacts/wrist-flip-final-20261228/seed_sweep.json"
     },
     "stair_scan_robustness": "density 188x76 (140x56 was occluded by nearby legal towers; one seed failed before)"
   },
@@ -541,11 +541,11 @@
     "full_run_id": "mechanics-full-20261228"
   },
   "vehicle_mechanism": {
-    "description": "four original vehicles each get prismatic lift/reach/jaw_left/jaw_right joints from zip-derived ranges; original split vehicle.js visuals",
+    "description": "four original vehicles: lift/reach/wrist(roll)/jaw_left/jaw_right; original split vehicle.js visuals",
     "links_per_vehicle": 13,
-    "joints_per_vehicle": 4,
-    "total_mechanism_joints": 16,
-    "position_servos": 16,
+    "joints_per_vehicle": 5,
+    "total_mechanism_joints": 20,
+    "position_servos": 20,
     "ranges_m": {
       "lift_BR": [
         -0.171,
@@ -562,24 +562,39 @@
       "jaw": [
         -0.083,
         0.075
+      ],
+      "wrist": [
+        -3.14159,
+        3.14159
       ]
     },
     "q0_matches": "web initial handY/handZ/span (.416/.168/.183 BR; .326/.168/.183 TR)",
     "gravcmp": true,
-    "collision_boxes": false,
-    "grasp_dynamics": false,
+    "collision_boxes": true,
+    "grasp_dynamics": true,
     "model": {
-      "nbody": 160,
+      "nbody": 193,
       "ngeom": 570,
-      "nmesh": 403,
+      "nmesh": 411,
       "ntex": 7,
-      "nq": 76,
-      "nu": 48,
-      "njnt": 52
+      "nq": 283,
+      "nu": 52,
+      "njnt": 85
     },
     "collision_boxes_per_vehicle": 6,
     "collision_boxes_total": 24,
-    "collision_box": true
+    "collision_box": true,
+    "wrist_roll_rad": [
+      -3.14159,
+      3.14159
+    ],
+    "wrist_pivot_local_m": [
+      0.17,
+      0.0,
+      0.295
+    ],
+    "weld_grasp": true,
+    "wrist_flip": true
   },
   "mechanism_demo": {
     "video": "artifacts/demo-mechanism/mechanism_demo.mp4",
@@ -594,13 +609,13 @@
     "caps": 4,
     "ball": 1,
     "model": {
-      "nbody": 189,
+      "nbody": 193,
       "ngeom": 570,
       "nmesh": 411,
       "ntex": 7,
-      "nq": 279,
-      "nu": 48,
-      "njnt": 81
+      "nq": 283,
+      "nu": 52,
+      "njnt": 85
     },
     "collision_fix": "prop conaffinity=3; field_stone_pedestal y 4.0->4.25 to match web ball pedestal at 4.25",
     "scenario": "config/web_midgame_snapshot.json (generateEndgame seed42/rem60, validateStateFull valid)",
@@ -715,11 +730,67 @@
     },
     "scoring_scope": "V4 tower placement points only (10/20/40 x level); excludes transport/ball/protection bonus",
     "limits": [
-      "base teleported between grasp and place; not autonomous drive",
-      "no cap flip (needs wrist or double-sided cap)",
-      "not hooked into MuJoCo autonomous match loop"
+      "grasp_place stock->tower7 still uses base teleport (run_grasp_place); run_autonomous_flip does not",
+      "autonomous flip starts already on L1; no ground->L1 autonomous transport yet",
+      "score excludes transport/ball/protection bonus",
+      "no D455 perception integrated yet"
     ],
     "test": "physim/tests/test_competition_grasp.py",
-    "verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics82); audit100 0 counterexamples; ramp/stairs 10/10"
-  }
+    "verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics82); audit100 0 counterexamples; ramp/stairs 10/10",
+    "wrist_joint": true,
+    "weld_parent": "wrist_link",
+    "flip_done": true,
+    "autonomous_l1_drive": true
+  },
+  "flip_cap": {
+    "module": "physim/grasp_place.py run_flip_cap",
+    "cap": "prop_tower_2_2_blue",
+    "wrist_angle": 3.14159,
+    "rzz_start": 1.0,
+    "rzz_flipped": -1.0,
+    "rzz_final": -1.0,
+    "final_xyz": [
+      2.7053797437174154,
+      -2.7001044400656617,
+      1.3969516375768443
+    ],
+    "tower_blocks_intact": true,
+    "delta_tower_points": {
+      "red": 40,
+      "blue": -40
+    },
+    "delta_full": {
+      "red": 1,
+      "blue": -1
+    },
+    "score_rule": "cap owner from cap_o4/cap_o5 red-face normal z orientation",
+    "test": "test_competition_grasp.py::test_wrist_roll_flips_cap_and_changes_ownership"
+  },
+  "autonomous_flip": {
+    "module": "physim/grasp_place.py run_autonomous_flip",
+    "start_xy": [
+      1.55,
+      -2.7
+    ],
+    "target": {
+      "name": "prop_tower_2_2_blue",
+      "value": 35.4
+    },
+    "drive": {
+      "reached": true,
+      "x": 2.1597914749594134,
+      "y": -2.699999999178226,
+      "dist_err": 0.020208525040586806,
+      "sim_elapsed_s": 5.517500000000163,
+      "steps": 2207
+    },
+    "no_base_teleport": true,
+    "delta_tower_points": {
+      "red": 40,
+      "blue": -40
+    },
+    "scope": "L1 flat only; starts already on L1; no D455 perception",
+    "test": "test_competition_grasp.py::test_autonomous_l1_drive_target_select_and_wrist_flip"
+  },
+  "wrist_flip_verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics84); audit100=0; ramp/stairs 10/10"
 }

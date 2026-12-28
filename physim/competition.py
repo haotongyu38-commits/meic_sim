@@ -155,16 +155,20 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<geom name="{nm("reach_collision_l")}" type="box" size=".06 .045 .055" pos=".17 .24 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         f'<geom name="{nm("reach_collision_r")}" type="box" size=".06 .045 .055" pos=".17 -.24 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>' 
         + vis.get("reach", "") +
-        f'<body name="{nm("jaw_left_link")}" pos="0 0 0" gravcomp="1">'
+        f'<body name="{nm("wrist_link")}" pos=".17 0 .295" gravcomp="1">'
+        f'<joint name="{nm("wrist_joint")}" type="hinge" axis="1 0 0" range="-3.14159 3.14159" armature=".05" damping=".6"/>'
+        f'<inertial pos="0 0 0" mass=".15" diaginertia=".0006 .0006 .0006"/>'
+        f'<body name="{nm("jaw_left_link")}" pos="-.17 0 -.295" gravcomp="1">'
         f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
         f'<geom name="{nm("jaw_left_collision")}" type="box" size=".075 .05 .045" pos=".17 .238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("jaw_left", "") + '</body>'
-        f'<body name="{nm("jaw_right_link")}" pos="0 0 0" gravcomp="1">'
+        f'<body name="{nm("jaw_right_link")}" pos="-.17 0 -.295" gravcomp="1">'
         f'<joint name="{nm("jaw_right_joint")}" type="slide" axis="0 -1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 -0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
         f'<geom name="{nm("jaw_right_collision")}" type="box" size=".075 .05 .045" pos=".17 -.238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("jaw_right", "") + '</body>'
+        '</body>'
         '</body>'
     ]
     out.append('</body>')
@@ -174,6 +178,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<velocity joint="{nm("wheel%d" % i)}" kv="12" forcerange="-7 7"/>' for i in range(4))
     acts += (f'<position joint="{nm("lift_joint")}" kp="900" kv="60" forcerange="-120 120"/>'
              f'<position joint="{nm("reach_joint")}" kp="700" kv="40" forcerange="-80 80"/>'
+             f'<position joint="{nm("wrist_joint")}" kp="180" kv="12" forcerange="-25 25"/>'
              f'<position joint="{nm("jaw_left_joint")}" kp="600" kv="30" forcerange="-60 60"/>'
              f'<position joint="{nm("jaw_right_joint")}" kp="600" kv="30" forcerange="-60 60"/>')
     return "".join(out), acts, "".join(mesh_assets), "".join(mat_assets)
@@ -209,7 +214,7 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
         # Inactive by default; pick_place activates one and writes the current
         # relative pose into eq_data before solving (runtime weld grasp).
         grasp_eq = "".join(
-            f'<weld name="grasp_{p["name"]}" body1="reach_link" body2="{p["name"]}" active="false"/>'
+            f'<weld name="grasp_{p["name"]}" body1="wrist_link" body2="{p["name"]}" active="false"/>'
             for p in prop_layout() if p["kind"] in ("block", "cap"))
     sensor = '<sensor><gyro name="imu_gyro" site="imu"/><accelerometer name="imu_accel" site="imu"/></sensor>'
     # arena textures/materials/meshes then vehicle meshes/materials then props

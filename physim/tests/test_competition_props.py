@@ -66,7 +66,7 @@ class CompetitionPropsTest(unittest.TestCase):
     def test_block_stock_not_in_robot_path(self):
         # the primary red BR at ramp staging should not collide with towers/caps/stock
         self.assertLess(abs(float(MATCH_START["red_BR"][0])), 10)
-        self.assertEqual(int(self.m.nq), 279)
+        self.assertEqual(int(self.m.nq), 283)
 
 
 if __name__ == "__main__":
