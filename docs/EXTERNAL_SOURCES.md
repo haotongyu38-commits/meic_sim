@@ -14,11 +14,13 @@
   （`RED_UP`/`BLUE_UP`/`MIXED`/`UNKNOWN`）、`confidence`、`verified`；`observed_fresh[i]` 过期则丢弃。
 - 我们的 `physim/nvwa_b132_bridge.py::observation_from_b132_world` 把该消息转成
   `meic_sim.observation.v2`，可喂给 maxprofit / 用户上位机 `decide(obs)`。
-- **`b132 tower_id/site_id -> 本场地 tower slot` 映射**：b132 `field_geometry.yaml` 的
-  `tower_sites` 是空数组（上游要求八塔坐标填满后才启用），本仓库场地的 10 个塔位中
-  8 个非中轴位与 b132 八塔的对应关系未由上游提供；需用户确认/填
-  `config/b132_site_map.json`（`{"tower_id_to_slot": {"1": 2, ...}}`），默认仅当 id 直接匹配。
-  这是当前唯一未自动确定的映射，不猜。
+- **`b132 tower_id/site_id -> 本场地 tower slot` 映射**（按 README/EIGHT_TOWER_WORLD.md 核实）：
+  b132 README 明确“Site id 1..8 is fixed by the field configuration”，而
+  `field/field_geometry.yaml` 的 `tower_sites` 是空模板（注释 exactly eight when populated），
+  B54_GEOMETRY_TASKBOOK 还写明“十塔位说法未核实，不填虚构坐标”。因此上游**没有**给出
+  可用的 8 塔→本场地 10 slot 官方映射。桥接不再猜 id：优先用 `TowerState.observed_pose`
+  （map 坐标）匹配最近塔位（兼容 y=-z / y=z 两种 z 约定），其次才用
+  `config/b132_site_map.json` 显式配置；都没有就丢弃为 unknown。
 
 ## PB2025 controller 接入
 

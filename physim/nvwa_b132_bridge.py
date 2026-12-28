@@ -52,6 +52,23 @@ def observation_from_b132_world(world, *, side="red", remaining_s=60.0, id_map=N
         # explicit map preferred by tower_id, then site_id; otherwise same id if valid
         mapped = id_map.get(str(tid), id_map.get(str(site)))
         if mapped is None:
+            # README/field_geometry.yaml: tower_sites currently empty, so there is no
+            # official site_id->field slot table. If b132 supplies a map-frame
+            # observed_pose, use nearest tower site (same map frame) instead of guessing.
+            pos = ((st.get("observed_pose") or {}).get("pose") or {}).get("position") or {}
+            if all(isinstance(pos.get(k), (int, float)) for k in ("x", "y")):
+                px, py = float(pos["x"]), float(pos["y"])
+                # b132's map y convention vs web z is not fixed by its empty field template;
+                # accept either y=-z (MuJoCo/map-north) or y=z (web z), choosing nearest.
+                def _d2(q, use_web_z):
+                    qy = q["z"] if use_web_z else -q["z"]
+                    return (q["x"] - px) ** 2 + (qy - py) ** 2
+                cand = min(tower_layout, key=lambda q: min(_d2(q, False), _d2(q, True)))
+                d2 = min(_d2(cand, False), _d2(cand, True))
+                if d2 <= 1.2 ** 2:
+                    mapped = int(cand["id"])
+        if mapped is None:
+            # final identity fallback only when it is already a real slot id
             mapped = tid if tid in by_id else site if site in by_id else None
         if mapped is None or mapped not in by_id:
             continue

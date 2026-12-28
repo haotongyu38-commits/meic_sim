@@ -36,5 +36,22 @@ class B132BridgeTest(unittest.TestCase):
         self.assertEqual(t["observed_layers"], ["blue", "blue", "red"])
 
 
+    def test_observed_pose_nearest_tower_when_no_field_map(self):
+        # README: field_geometry tower_sites is empty -> use b132 observed_pose (map)
+        # to select the nearest tower slot instead of guessing site_id.
+        world = {"observed": [
+            {"tower_id": 1, "site_id": 1, "layers_bottom_to_top": ["blue", "blue", "blue"],
+             "top_orientation": "BLUE_UP", "confidence": .9, "verified": True,
+             "observed_pose": {"pose": {"position": {"x": 2.7, "y": -2.7}}}},
+            {"tower_id": 2, "site_id": 2, "layers_bottom_to_top": ["red"],
+             "top_orientation": "MIXED", "confidence": .9, "verified": True,
+             "observed_pose": {"pose": {"position": {"x": -2.7, "y": 2.7}}}},
+        ], "observed_fresh": [True, True]}
+        obs = observation_from_b132_world(world)
+        by = {t["id"]: t for t in obs["towers"]}
+        self.assertEqual(by[2]["observed_layers"], ["blue", "blue", "blue"])
+        self.assertEqual(by[0]["observed_layers"], ["red"])
+
+
 if __name__ == "__main__":
     unittest.main()

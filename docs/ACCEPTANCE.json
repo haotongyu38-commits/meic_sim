@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "pb2025-b132-final-20261228",
+    "run_id": "b132-map-final2-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 96
+        "tests": 97
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,7 +511,7 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "pb2025-b132-final-20261228",
+    "latest_full_run": "b132-map-final2-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
@@ -996,6 +996,7 @@
     "map": "configurable b132 tower_id/site_id -> our tower slot via config/b132_site_map.json (mapping not supplied upstream; no guessing)",
     "executed_b132_node": false,
     "reason": "no ROS2 Humble / TensorRT 10 / .engine weights locally",
-    "tests": "physim/tests/test_nvwa_b132_bridge.py (2)"
+    "tests": "physim/tests/test_nvwa_b132_bridge.py (3)",
+    "mapping": "README/EIGHT_TOWER_WORLD: site_id 1..8 fixed by field configuration; field_geometry.yaml tower_sites empty -> no official 8->10 mapping. Bridge uses observed_pose nearest tower (both y=-z and y=z conventions), then config/b132_site_map.json, else unknown."
   }
 }

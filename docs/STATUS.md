@@ -19,12 +19,16 @@
   - `tests/test_nvwa_b132_bridge.py` 2 项通过；
   - **本机无 ROS 2/TensorRT10 + b132 `.engine`，b132 节点本身尚未跑**；当前 D455 颜色
     检测是无 b132 输出时的本地回退。
-  - 唯一待用户确认：b132 tower_id 1..8 → 本场地 8 个非中轴塔位的 `site_map`（上游
-    field_geometry tower_sites 为空），可写 `config/b132_site_map.json`；不猜。
+  - **映射问题按 README 自查**：b132 `EIGHT_TOWER_WORLD.md` 说 site_id 1..8 由 field
+    configuration 固定；`field/field_geometry.yaml` tower_sites 空模板，README 说明
+    “十塔位说法未核实，不填虚构坐标” → 上游没有官方映射。桥接改为优先用 `observed_pose`
+    (map 坐标) 匹配最近塔位（兼容 y=-z / y=z 两种约定），其次 `config/b132_site_map.json`
+    显式配置，否则 unknown；**不猜 id**。`test_nvwa_b132_bridge.py` 3 项通过。
 - 来源/commit/接口细节：[EXTERNAL_SOURCES.md](/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/docs/EXTERNAL_SOURCES.md)。
 - 规划器保持用户改过的 `meic_livo`（Ramp / Stairs / Journey）；未替代。
-- 最新验证 `verify_all --run-id pb2025-b132-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
-  （logic 66 / physics 96），audit100=0；ramp/stairs 仍 10/10（上轮 seed_sweep）。
+- 最新验证 `verify_all --run-id b132-map-final2-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 97），audit100=0；ramp/stairs 仍 10/10（上轮 seed_sweep）。
+  （一次全量 verify 曾遇 MuJoCo/OpenGL SIGSEGV 瞬时崩溃 rc=-11；physics 单独重跑 97/97 PASS，随后全量复跑 PASS。）
 
 ---
 
