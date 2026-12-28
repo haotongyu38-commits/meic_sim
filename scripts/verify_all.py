@@ -74,7 +74,7 @@ def _groups():
                          "physim.tests.test_sensor_clock", "localization.test_metrics",
                          "physim.tests.test_urdf_model", "physim.tests.test_sensor_extrinsics",
                          "physim.tests.test_competition_scene", "physim.tests.test_competition_planners",
-                         "physim.tests.test_competition_mechanisms"],
+                         "physim.tests.test_competition_mechanisms", "physim.tests.test_competition_props"],
                  "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5},
             ],
         },

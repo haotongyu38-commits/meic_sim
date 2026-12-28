@@ -51,6 +51,14 @@ def collision_only_field_xml() -> str:
     room = tree.find(".//body[@name='nuwa_rule_field']")
     assert room is not None
     removed_vis = 0
+    # web arena.js puts the stone pedestal at z=-4.25 (MuJoCo y=+4.25) and the
+    # ball at y=4.25; the generated field XML had 4.0.  Align collisions to the
+    # original web scene so the dynamic ball is supported.
+    for body in room.iter():
+        if body.tag == "body" and (body.get("name") or "").startswith("field_stone_pedestal"):
+            pos = [float(x) for x in (body.get("pos") or "0 0 0").split()]
+            pos[1] += 0.25
+            body.set("pos", " ".join(str(x) for x in pos))
     for body in room.iter():
         if body.tag != "body":
             continue

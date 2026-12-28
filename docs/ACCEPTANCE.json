@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "mechanics-full-20261228",
+    "run_id": "props-full-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 72
+        "tests": 75
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -510,7 +510,14 @@
       "total": 5,
       "done": 5
     },
-    "summary": "artifacts/full-scale-20261228/verification_summary.json"
+    "summary": "artifacts/full-scale-20261228/verification_summary.json",
+    "latest_full_run": "props-full-20261228",
+    "post_props_seed_sweeps": {
+      "ramp": 10,
+      "stairs": 10,
+      "ok": true,
+      "detail": "artifacts/props-full-20261228/seed_sweep.json"
+    }
   },
   "verification_post_mechanism": {
     "run_id": "mechanics-verify",
@@ -576,5 +583,21 @@
     "fps": 10,
     "resolution": "1280x720",
     "note": "joint motion + original visuals; no mechanism colliders or grasp dynamics"
+  },
+  "dynamic_props": {
+    "source": "config/web_initial_snapshot.json (web Match initial)",
+    "blocks": 40,
+    "caps": 12,
+    "ball": 1,
+    "model": {
+      "nbody": 213,
+      "ngeom": 602,
+      "nmesh": 415,
+      "ntex": 7,
+      "nq": 447,
+      "nu": 48,
+      "njnt": 105
+    },
+    "collision_fix": "prop conaffinity=3; field_stone_pedestal y 4.0->4.25 to match web ball pedestal at 4.25"
   }
 }

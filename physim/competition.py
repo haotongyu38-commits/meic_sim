@@ -22,10 +22,12 @@ try:
     from .robot_profile import load_robot_profile
     from .sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from .web_arena import arena_visual_xml, collision_only_field_xml
+    from .props import props_assets_and_bodies
 except ImportError:  # pragma: no cover
     from robot_profile import load_robot_profile
     from sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from web_arena import arena_visual_xml, collision_only_field_xml
+    from props import props_assets_and_bodies
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELD_XML = ROOT / "nuwa_robotics/mujoco/nuwa_go2_field.xml"
@@ -172,7 +174,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
 
 
 def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
-          all_vehicles: bool = True, primary: str = PRIMARY):
+          all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True):
     """Build the MuJoCo web-arena scene. If all_vehicles, four vehicles are added;
     `spawn` is the pose of the primary red BR; other vehicles default to match starts."""
     p = profile or load_robot_profile()
@@ -195,9 +197,10 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
         bodies.append(b); acts.append(a)
         mesh_assets.append(m)
 
+    prop_mesh_assets, prop_mat_assets, prop_bodies, nprops = (props_assets_and_bodies() if with_props else ("", "", "", 0))
     sensor = '<sensor><gyro name="imu_gyro" site="imu"/><accelerometer name="imu_accel" site="imu"/></sensor>'
-    # arena textures/materials/meshes then vehicle meshes/materials
-    assets = arena_assets + "".join(mesh_assets) + "".join(mat_assets)
+    # arena textures/materials/meshes then vehicle meshes/materials then props
+    assets = arena_assets + "".join(mesh_assets) + "".join(mat_assets) + prop_mesh_assets + prop_mat_assets
     return f"""<mujoco>
   <compiler angle="radian"/>
   <option gravity="0 0 -9.81" timestep="{DT}" integrator="implicitfast" cone="elliptic" iterations="40" noslip_iterations="4"/>
@@ -211,6 +214,7 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
     {arena_vis}
     {collision}
     {''.join(bodies)}
+    {prop_bodies}
     <light name="web_key" directional="true" dir="0.45 -0.65 -0.62" diffuse="0.60 0.57 0.51" specular="0.05 0.05 0.05"/>
     <light name="web_rim" directional="true" dir="-0.4 -0.4 -0.7" diffuse="0.20 0.24 0.30"/>
   </worldbody>
@@ -220,9 +224,9 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
 
 
 def load_scene_model(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
-                     all_vehicles: bool = True, primary: str = PRIMARY):
+                     all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True):
     import mujoco as mj
-    return mj.MjModel.from_xml_string(scene(profile, extrinsics, spawn, all_vehicles, primary))
+    return mj.MjModel.from_xml_string(scene(profile, extrinsics, spawn, all_vehicles, primary, with_props))
 
 
 def spawn_base(data, x, y, z, yaw, qpos_offset: int = 0):

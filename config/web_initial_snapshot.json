@@ -1,0 +1,529 @@
+{
+  "format": "meic_sim.match.v1",
+  "episode_id": "web_initial",
+  "parent_id": null,
+  "note": null,
+  "created_at": null,
+  "options": {
+    "practice": false,
+    "opponent": true,
+    "speed": 2.4,
+    "accel": 4,
+    "stock": 20,
+    "swap": false,
+    "layout": 0,
+    "strategy": "balanced",
+    "strict": false,
+    "rampOnly": false
+  },
+  "time_s": 0,
+  "frames": 0,
+  "remainder": 0,
+  "over": false,
+  "result": {
+    "winner": null,
+    "reason": ""
+  },
+  "ball": {
+    "ready": true,
+    "owner": null,
+    "respawn": 0
+  },
+  "towers": [
+    {
+      "x": -2.7,
+      "z": 2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 0,
+      "z": 2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 2.7,
+      "z": 2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": -1.25,
+      "z": 1.25,
+      "level": 2,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 1.25,
+      "z": 1.25,
+      "level": 2,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": -2.7,
+      "z": -2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 0,
+      "z": -2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 2.7,
+      "z": -2.7,
+      "level": 1,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": -1.25,
+      "z": -1.25,
+      "level": 2,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    },
+    {
+      "x": 1.25,
+      "z": -1.25,
+      "level": 2,
+      "parts": [],
+      "priority": null,
+      "changed": -100
+    }
+  ],
+  "caps": [
+    {
+      "x": -0.4,
+      "z": 3.85,
+      "orientation": 0
+    },
+    {
+      "x": 0,
+      "z": 3.85,
+      "orientation": 0
+    },
+    {
+      "x": 0.4,
+      "z": 3.85,
+      "orientation": 2
+    },
+    {
+      "x": -0.2,
+      "z": 4.05,
+      "orientation": 1
+    },
+    {
+      "x": 0.2,
+      "z": 4.05,
+      "orientation": 3
+    },
+    {
+      "x": -0.4,
+      "z": 4.25,
+      "orientation": 2
+    },
+    {
+      "x": 0.4,
+      "z": 4.25,
+      "orientation": 0
+    },
+    {
+      "x": -0.2,
+      "z": 4.45,
+      "orientation": 3
+    },
+    {
+      "x": 0.2,
+      "z": 4.45,
+      "orientation": 1
+    },
+    {
+      "x": -0.4,
+      "z": 4.65,
+      "orientation": 0
+    },
+    {
+      "x": 0,
+      "z": 4.65,
+      "orientation": 2
+    },
+    {
+      "x": 0.4,
+      "z": 4.65,
+      "orientation": 2
+    }
+  ],
+  "red": {
+    "side": "red",
+    "sign": -1,
+    "spawn": {
+      "x": -5.15,
+      "z": 5.15
+    },
+    "brSpawn": {
+      "x": -4.35,
+      "z": 5.15
+    },
+    "boxes": [
+      {
+        "x": -3.72,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": -4.11,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": -4.5,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": -4.890000000000001,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": -5.28,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": -3.72,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.11,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.5,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.890000000000001,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -5.28,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -3.72,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": -4.11,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": -4.5,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": -4.890000000000001,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": -5.28,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": -3.72,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.11,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.5,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -4.890000000000001,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": -5.28,
+        "y": 0.35,
+        "z": -5.170000000000001
+      }
+    ],
+    "buffer": [],
+    "rampOnly": false,
+    "tr": {
+      "x": -5.15,
+      "z": 5.15,
+      "role": "TR",
+      "yaw": 0,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "准备就绪",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": null,
+      "nav": null,
+      "upper": false
+    },
+    "br": {
+      "x": -4.35,
+      "z": 5.15,
+      "role": "BR",
+      "yaw": 0,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "准备就绪",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": null,
+      "nav": null,
+      "upper": false
+    },
+    "score": 0,
+    "points": {
+      "transport": 0,
+      "l1": 0,
+      "l2": 0,
+      "ball": 0
+    },
+    "protected": false,
+    "full": 0,
+    "retries": 0,
+    "capsDelivered": 0,
+    "blocksDelivered": 0,
+    "flips": 0,
+    "nextFlip": 40,
+    "l1Count": 0,
+    "l2Count": 0,
+    "goal": null,
+    "strategy": "balanced"
+  },
+  "blue": {
+    "side": "blue",
+    "sign": 1,
+    "spawn": {
+      "x": 5.15,
+      "z": 5.15
+    },
+    "brSpawn": {
+      "x": 4.35,
+      "z": 5.15
+    },
+    "boxes": [
+      {
+        "x": 3.72,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": 4.11,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": 4.5,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": 4.890000000000001,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": 5.28,
+        "y": 0,
+        "z": -4.73
+      },
+      {
+        "x": 3.72,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.11,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.5,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.890000000000001,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 5.28,
+        "y": 0,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 3.72,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": 4.11,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": 4.5,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": 4.890000000000001,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": 5.28,
+        "y": 0.35,
+        "z": -4.73
+      },
+      {
+        "x": 3.72,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.11,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.5,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 4.890000000000001,
+        "y": 0.35,
+        "z": -5.170000000000001
+      },
+      {
+        "x": 5.28,
+        "y": 0.35,
+        "z": -5.170000000000001
+      }
+    ],
+    "buffer": [],
+    "rampOnly": false,
+    "tr": {
+      "x": 5.15,
+      "z": 5.15,
+      "role": "TR",
+      "yaw": 0,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "准备就绪",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": "auto",
+      "nav": null,
+      "upper": false
+    },
+    "br": {
+      "x": 4.35,
+      "z": 5.15,
+      "role": "BR",
+      "yaw": 0,
+      "vx": 0,
+      "vz": 0,
+      "omega": 0,
+      "cargo": [],
+      "action": "准备就绪",
+      "penalty": 0,
+      "progress": 0,
+      "focus": null,
+      "task": null,
+      "route": [],
+      "docked": false,
+      "blocked": 0,
+      "target": null,
+      "nav": null,
+      "upper": false
+    },
+    "score": 0,
+    "points": {
+      "transport": 0,
+      "l1": 0,
+      "l2": 0,
+      "ball": 0
+    },
+    "protected": false,
+    "full": 0,
+    "retries": 0,
+    "capsDelivered": 0,
+    "blocksDelivered": 0,
+    "flips": 0,
+    "nextFlip": 40,
+    "l1Count": 0,
+    "l2Count": 0,
+    "goal": null,
+    "strategy": "balanced"
+  },
+  "events": []
+}

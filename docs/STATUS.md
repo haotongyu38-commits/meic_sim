@@ -1,5 +1,25 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 下午）· 初始局面的动态道具（积木/帽/五色石）+ 全量复核
+
+- 新增 `physim/props.py` + `models/web_items`（`export_web_items.mjs`，`vehicle.js createItem`）：
+  按 web **初始 match snapshot** 放置 **40 个积木 + 12 个帽 + 1 个五色石** 为带 freejoint 的
+  真实 MuJoCo 刚体（积木 .35 m 盒 / 帽 .2 m 盒 / 五色石 r=.1046 m 球），原版视觉分组。
+  修正了两个物理细节：道具间碰撞（contype=2 conaffinity=3）与 `field_stone_pedestal`
+  碰撞 y 4.0→4.25 对齐网页五色石台（否则球会穿过台面）；1 s 沉降至上积木 z≈.523、
+  五色石 z≈.548，不再穿透。
+- 最新模型：**nbody=213, ngeom=602, nmesh=415, ntex=7, nq=447, nu=48, njnt=105**
+  （四车 + 53 个动态道具 + 原版场馆 + 碰撞）。
+- 最新全量验证 `./scripts/verify_all.sh --run-id props-full-20261228` → **PASS 4 / FAIL 0 /
+  BLOCKED 4**：logic 60、physics **75**（新增 3 项 props 测试）、meic_livo_sim、ui_offline 通过；
+  audit --seeds 100 rc=0、errors={}、counterexamples=0；上坡/上台阶各 **10/10 seeds DONE**。
+- 规划器联测视频与网页对照图已重录：含初始道具、四车、机构；尾卡更改为
+  “初始道具已动态化，但堆塔/抓取/搬运/计分未接”。
+- 仍未接：塔上三块堆叠/翻转/抓放/计分逻辑与 MCU 机构联锁、完整“识别→决策→任务”决策树、
+  R9 视觉识别、实车标定。固定场馆/四车/机构/传感器/两个规划器 + 初始道具是目前范围。
+
+---
+
 ## 追加（2026-12-28 上午）· 四车机构关节（lift / reach / jaws）+ 原版分件网格
 
 - 四台原版车已从 `vehicle.js` **拆分导出机构视觉**（13 link：base frame / lift / reach /

@@ -1,0 +1,122 @@
+{
+  "source": "Nuwa-R1-V4.zip vehicle.js createItem",
+  "coord": "MuJoCo x=x_web, y=-z_web, z=y_web",
+  "items": {
+    "block_red": {
+      "groups": [
+        {
+          "mesh": "block_red_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "block_blue": {
+      "groups": [
+        {
+          "mesh": "block_blue_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        }
+      ]
+    },
+    "ball": {
+      "groups": [
+        {
+          "mesh": "ball_ffc334.obj",
+          "hex": "ffc334",
+          "tris": 1656
+        },
+        {
+          "mesh": "ball_b97916.obj",
+          "hex": "b97916",
+          "tris": 1440
+        }
+      ]
+    },
+    "cap_o0": {
+      "groups": [
+        {
+          "mesh": "cap_o0_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o0_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "cap_o1": {
+      "groups": [
+        {
+          "mesh": "cap_o1_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o1_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "cap_o2": {
+      "groups": [
+        {
+          "mesh": "cap_o2_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o2_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "cap_o3": {
+      "groups": [
+        {
+          "mesh": "cap_o3_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o3_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "cap_o4": {
+      "groups": [
+        {
+          "mesh": "cap_o4_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o4_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    },
+    "cap_o5": {
+      "groups": [
+        {
+          "mesh": "cap_o5_3200ff.obj",
+          "hex": "3200ff",
+          "tris": 108
+        },
+        {
+          "mesh": "cap_o5_df2222.obj",
+          "hex": "df2222",
+          "tris": 108
+        }
+      ]
+    }
+  }
+}

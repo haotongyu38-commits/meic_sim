@@ -81,7 +81,7 @@ def title_card():
     d.rectangle((0, 0, 18, H), fill=(38, 166, 105))
     d.text((70, 110), "meic_sim · 压缩包车辆 + 场馆 · MuJoCo 全场", font=font(44), fill=(238, 246, 255))
     d.text((70, 185), "先用 meic_livo 自己的规划器，分别验证 上坡 / 上台阶", font=font(30), fill=(147, 197, 253))
-    d.text((70, 280), "场馆：arena.js buildArena 原版资产 → 101 mesh / 27k tris / 7 张 canvas 贴图（看台/灯/文字/场地图）", font=font(23), fill=(226, 232, 240))
+    d.text((70, 280), "场馆：arena.js 原版 101 mesh / 27k tris / 7 贴图 + 初始 40 积木 / 12 帽 / 1 五色石动态刚体", font=font(23), fill=(226, 232, 240))
     d.text((70, 325), "车：vehicle.js 四台原版 TR/BR（红蓝）；每台 56 色网格；四车都有 4 舵轮 + lift/reach/jaw 关节", font=font(23), fill=(226, 232, 240))
     d.text((70, 400), "传感器：D455 RGB-D 640×480（aligned depth）· MID360 20Hz raycast · IMU · 轮编码器", font=font(23), fill=(226, 232, 240))
     d.text((70, 445), "链路：物理控制只经 MCU 输出 → drive()；MEIC v2 帧/ACK/SUCCEEDED/STOP 都在", font=font(23), fill=(226, 232, 240))
@@ -114,7 +114,7 @@ def end_card(rr, rs):
     d.text((70, 405), "MID360 20Hz raycast（每帧几千点，喂给 meic_livo 地形/台阶风险）· IMU / 轮编码器 / MEIC v2", font=font(22), fill=(226, 232, 240))
     d.text((70, 480), "仍未完成（下一步）：", font=font(24), fill=(251, 191, 36))
     d.text((70, 520), "• 机构关节: lift/reach/jaw×2 已在四车上建立（16 DOF / 16 个位置伺服）；无机构碰撞块、无抓取动力学", font=font(20), fill=(251, 191, 36))
-    d.text((70, 557), "• 上台阶的整车抬升仍是运动学 MCU assist；塔块/道具/球未做动态实体", font=font(20), fill=(251, 191, 36))
+    d.text((70, 557), "• 上台阶的整车抬升仍是运动学 MCU assist；初始道具已动态化，但堆塔/抓取/搬运/计分未接", font=font(20), fill=(251, 191, 36))
     d.text((70, 594), "• 未接视觉识别（R9 权重未提供）；未做完整“识别→决策选择→任务”的决策树与全场比赛", font=font(20), fill=(251, 191, 36))
     return im
 
