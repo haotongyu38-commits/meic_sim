@@ -1,5 +1,7 @@
 # 女娲补天 BR 仿真平台（meic_sim）
 
+> **[四排八轮爬阶 URDF 和接触试验](docs/STAIR_GEAR.md)**　运行 `python3 scripts/stair_bench.py --video stairs.mp4 --output stairs.json`。
+
 > **[BR 实时仿真 + RViz 双窗口调试](docs/BR_LIVE.md)**　运行 `ros2 launch ./scripts/br_live.launch.py`，按空格开始。
 
 > [BR 传感器采集、FAST-LIVO 参数、RViz 回放和扩展串口](docs/BR_STREAM.md) · [接触仿真与坡道测试](docs/BR_CONTACT_REWORK.md)
