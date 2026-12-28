@@ -331,7 +331,7 @@ def run_autonomous_flip(seed=7):
               'cap_xyz': d.xpos[bid].tolist(), 'decision': action}
     # base pose that puts the gripper centre at the cap (yaw 0)
     pose_target = (target['cap_xyz'][0] - (.17 + .35), target['cap_xyz'][1], 0.0)
-    drive = drive_base_to(m, d, pose_target[:2], target_yaw=pose_target[2])
+    drive = drive_base_to_pb2025(m, d, pose_target[:2], target_yaw=pose_target[2])
     achieved = d.xpos[base][:2].copy()
     # mechanism pre-grasp (servo targets) at current pose
     qts = {'lift_joint': target['cap_xyz'][2] - (.721 + .295), 'reach_joint': .35,
@@ -483,7 +483,7 @@ def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
     cap_xyz = d.xpos[bid].copy()
     base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
     pose_target = (float(cap_xyz[0]) - (.17 + .35), float(cap_xyz[1]), 0.0)
-    drive_to = drive_base_to(m, d, pose_target[:2], target_yaw=pose_target[2])
+    drive_to = drive_base_to_pb2025(m, d, pose_target[:2], target_yaw=pose_target[2])
     # ---- wrist flip at current base pose (same sequence as run_autonomous_flip) ----
     qts = {'lift_joint': float(cap_xyz[2]) - (.721 + .295), 'reach_joint': .35,
            'wrist_joint': 0.0, 'jaw_left_joint': .07, 'jaw_right_joint': .07}
@@ -511,7 +511,7 @@ def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     # back up to the camera viewpoint for a fresh RGB-D observation
-    drive_back = drive_base_to(m, d, (1.20, -2.70), target_yaw=0.0)
+    drive_back = drive_base_to_pb2025(m, d, (1.20, -2.70), target_yaw=0.0)
     score_after = score_state(m, d)
     obs_after, perc_after = build_camera_observation(m, d, remaining_s=60.0, side='red')
     return {'action': action, 'target_cap': cap, 'drive_to': drive_to, 'drive_back': drive_back,
@@ -523,3 +523,55 @@ def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
             'v4_before': score_before, 'v4_after': score_after,
             'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score']
                          for k in ('red', 'blue')}}
+
+
+def drive_base_to_pb2025(m, d, target_xy, target_yaw=0.0, speed=0.16, tol=0.02,
+                         timeout_s=25.0, intermediate=None, control_dt=0.05):
+    """Run the ported PB2025 omni PID pursuit controller over a waypoint path on flat L1."""
+    from .paths import ensure_meic_livo
+    ensure_meic_livo()
+    from .full_field import drive
+    from .pb2025_nav import PB2025OmniPursuit
+    base = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'base')
+    x0, y0 = float(d.xpos[base][0]), float(d.xpos[base][1])
+    pts = [(x0, y0)]
+    for p in (intermediate or []):
+        pts.append((float(p[0]), float(p[1])))
+    pts.append((float(target_xy[0]), float(target_xy[1])))
+    # densify straight segments (global path points)
+    plan = [pts[0]]
+    for a, b in zip(pts[:-1], pts[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = max(1, int(math.ceil(L / 0.02)))
+        for k in range(1, n + 1):
+            plan.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    ctrl = PB2025OmniPursuit(control_dt=control_dt, v_linear_min=-speed, v_linear_max=speed,
+                             v_angular_min=-.35, v_angular_max=.35)
+    ctrl.set_plan(plan, goal_yaw=target_yaw)
+    def yaw_now():
+        R = d.xmat[base].reshape(3, 3)
+        return math.atan2(R[1, 0], R[0, 0])
+    steps = int(round(timeout_s / 0.0025)); t0 = float(d.time)
+    hit = False; cmd = (0.0, 0.0, 0.0); decimate = max(1, int(round(control_dt / 0.0025)))
+    for k in range(steps):
+        x, y = d.xpos[base][:2]
+        dist = math.hypot(target_xy[0] - x, target_xy[1] - y)
+        yawerr = abs(math.atan2(math.sin(target_yaw - yaw_now()), math.cos(target_yaw - yaw_now())))
+        if dist < tol and yawerr < 0.06:
+            hit = True; break
+        if k % decimate == 0:
+            # body velocity feedback for velocity-scaled lookahead
+            R = d.xmat[base].reshape(3, 3)
+            vxw, vyw = float(d.qvel[0]), float(d.qvel[1])
+            vxb = R[0, 0] * vxw + R[1, 0] * vyw
+            vyb = R[0, 1] * vxw + R[1, 1] * vyw
+            cmd = ctrl.compute((x, y, yaw_now()), (vxb, vyb, 0.0))
+        drive(d, cmd)
+        __import__('mujoco').mj_step(m, d)
+    drive(d, (0.0, 0.0, 0.0))
+    __import__('mujoco').mj_step(m, d, nstep=80)
+    x, y = d.xpos[base][:2]
+    return {'reached': hit, 'x': float(x), 'y': float(y), 'yaw': float(yaw_now()),
+            'dist_err': float(math.hypot(target_xy[0] - x, target_xy[1] - y)),
+            'sim_elapsed_s': float(d.time - t0), 'steps': int(round((d.time - t0) / 0.0025)),
+            'controller': 'pb2025_omni_pid_pursuit', 'waypoints': len(intermediate or []) + 2}

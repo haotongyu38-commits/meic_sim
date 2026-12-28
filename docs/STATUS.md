@@ -1,5 +1,33 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 夜）· 接回真实算法来源：PB2025 导航 + NVWA b132 视觉契约
+
+- **导航 = 北极熊 PB2025**：将 `nvwa-pb2025-pb_omni_pid_pursuit_controller`
+  （`nvwa/w1-customization`，上游 b542c5794b91）的 omni PID pursuit 控制器忠实移植到
+  `physim/pb2025_nav.py`（`PID`、`getLookAheadPoint` 圆-线段插值、velocity-scaled
+  lookahead、rotate-to-heading、approach velocity scaling、路径裁剪）。`drive_base_to_pb2025`
+  用它驱动 L1 平层自主接近；`run_camera_flip` / `run_autonomous_flip` 已切换到它。
+  - 实测 1.20→2.18 m 平层：DONE，误差 0.020 m，PB2025 controller 实际输出 twist；
+  - `tests/test_pb2025_nav.py` 2 项通过；
+  - 未运行 ROS 2 Nav2/Point-LIO/GICP/costmap（本机无 ROS 2），algorithm port 直接接受
+    waypoint path 代替 Nav2 global plan。
+- **视觉 = NVWA b132 (`nvwa_132`)**：读取 `nvwa` 仓库 `b132-seg-v3`（commit b9652de46a）
+  的真实 `TowerState`/`EightTowerWorld` 契约，新增 `physim/nvwa_b132_bridge.py`：
+  从 `/br/world/eight_towers` dump（`observed[].layers_bottom_to_top` + `top_orientation`
+  RED_UP/BLUE_UP/MIXED/UNKNOWN + `observed_fresh` + confidence/verified）转成
+  `meic_sim.observation.v2`；`top_orientation` 校正顶层归属，过期 observed_fresh 丢弃。
+  - `tests/test_nvwa_b132_bridge.py` 2 项通过；
+  - **本机无 ROS 2/TensorRT10 + b132 `.engine`，b132 节点本身尚未跑**；当前 D455 颜色
+    检测是无 b132 输出时的本地回退。
+  - 唯一待用户确认：b132 tower_id 1..8 → 本场地 8 个非中轴塔位的 `site_map`（上游
+    field_geometry tower_sites 为空），可写 `config/b132_site_map.json`；不猜。
+- 来源/commit/接口细节：[EXTERNAL_SOURCES.md](/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/docs/EXTERNAL_SOURCES.md)。
+- 规划器保持用户改过的 `meic_livo`（Ramp / Stairs / Journey）；未替代。
+- 最新验证 `verify_all --run-id pb2025-b132-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 96），audit100=0；ramp/stairs 仍 10/10（上轮 seed_sweep）。
+
+---
+
 ## 追加（2026-12-28 晚）· Python 上位机文件直接进 MuJoCo+D455 相机闭环
 
 - 新 `upper_code/` drop-in：放一个实现 `class Policy` / `create_policy()` / `decide(obs)`

@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "round2-final-20261228",
+    "run_id": "pb2025-b132-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 92
+        "tests": 96
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,7 +511,7 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "round2-final-20261228",
+    "latest_full_run": "pb2025-b132-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
@@ -947,6 +947,55 @@
         "load",
         "placeBall"
       ]
-    }
+    },
+    "camera_policy_runner": "scripts/test_camera_policy.py (Python drop-in in upper_code/)"
+  },
+  "external_sources": {
+    "vision": "haotongyu38-commits/nvwa branch b132-seg-v3 (b9652de46a); bridge physim/nvwa_b132_bridge.py; b132 ROS/TensorRT node not runnable in this env; D455 detector fallback",
+    "navigation": "haotongyu38-commits/nvwa-pb2025-pb_omni_pid_pursuit_controller nvwa/w1-customization (upstream b542c5794b91); ported in physim/pb2025_nav.py; ROS2 Nav2/Point-LIO/GICP not run",
+    "planner": "meic_livo (user-modified; Ramp/Stairs/Journey directly used)",
+    "provenance_doc": "docs/EXTERNAL_SOURCES.md"
+  },
+  "pb2025_nav": {
+    "module": "physim/pb2025_nav.py",
+    "source": "nvwa-pb2025-pb_omni_pid_pursuit_controller@nvwa/w1-customization upstream b542c5794b91",
+    "ported": [
+      "PID",
+      "getLookAheadPoint circle-segment interpolation",
+      "velocity-scaled lookahead",
+      "rotate-to-heading",
+      "approach velocity scaling",
+      "path pruning"
+    ],
+    "driver": "grasp_place.drive_base_to_pb2025",
+    "used_by": [
+      "run_camera_flip",
+      "run_autonomous_flip"
+    ],
+    "measured": {
+      "from": [
+        1.2,
+        -2.7
+      ],
+      "to": [
+        2.18,
+        -2.7
+      ],
+      "dist_err": 0.019819,
+      "sim_elapsed_s": 10.31,
+      "steps": 4124,
+      "reached": true
+    },
+    "not_run": "Nav2 costmap/TF2/global planner/Point-LIO/GICP (no ROS 2 in env)",
+    "tests": "physim/tests/test_pb2025_nav.py (2)"
+  },
+  "nvwa_b132_bridge": {
+    "module": "physim/nvwa_b132_bridge.py",
+    "source": "nvwa branch b132-seg-v3 commit b9652de46a",
+    "topic_contract": "/br/world/eight_towers (EightTowerWorld): observed[].layers_bottom_to_top / top_orientation RED_UP|BLUE_UP|MIXED|UNKNOWN / confidence / verified + observed_fresh",
+    "map": "configurable b132 tower_id/site_id -> our tower slot via config/b132_site_map.json (mapping not supplied upstream; no guessing)",
+    "executed_b132_node": false,
+    "reason": "no ROS2 Humble / TensorRT 10 / .engine weights locally",
+    "tests": "physim/tests/test_nvwa_b132_bridge.py (2)"
   }
 }
