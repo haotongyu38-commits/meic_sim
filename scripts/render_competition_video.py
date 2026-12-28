@@ -113,9 +113,9 @@ def end_card(rr, rs):
     d.text((70, 365), "同一场景里实际采样：D455 640×480 RGB + aligned depth (near/far, invalid=NaN)", font=font(22), fill=(226, 232, 240))
     d.text((70, 405), "MID360 20Hz raycast（每帧几千点，喂给 meic_livo 地形/台阶风险）· IMU / 轮编码器 / MEIC v2", font=font(22), fill=(226, 232, 240))
     d.text((70, 480), "仍未完成（下一步）：", font=font(24), fill=(251, 191, 36))
-    d.text((70, 520), "• 机构关节: lift/reach/jaw×2 已在四车上建立（16 DOF / 16 个位置伺服）；无机构碰撞块、无抓取动力学", font=font(20), fill=(251, 191, 36))
-    d.text((70, 557), "• 上台阶抬升仍是运动学 MCU assist；合法塔块/帽/球动态已入，但 buffer/抓取/搬运/计分未接", font=font(20), fill=(251, 191, 36))
-    d.text((70, 594), "• 未接视觉识别（R9 权重未提供）；未做完整“识别→决策选择→任务”的决策树与全场比赛", font=font(20), fill=(251, 191, 36))
+    d.text((70, 520), "• 机构关节+机构碰撞箱（5/车）已入；lift/reach/jaw 抓取-释放-堆塔-翻转-计分动力学仍未接", font=font(20), fill=(251, 191, 36))
+    d.text((70, 557), "• 上台阶抬升=运动学 assist（MCU STAIRS 授权互锁已加；DONE 后 MuJoCo 沉降，轮底=.600）", font=font(20), fill=(251, 191, 36))
+    d.text((70, 594), "• maxprofit 收益决策树已用 camera obs+70 随机残局评测（均值 +40.5 vs baseline -18.5）；未接入实车闭环", font=font(19), fill=(251, 191, 36))
     return im
 
 

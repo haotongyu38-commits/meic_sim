@@ -1,0 +1,126 @@
+{
+  "dataset": {
+    "cases": 70,
+    "rem": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      60
+    ],
+    "sides": [
+      "red",
+      "blue"
+    ],
+    "difficulty": [
+      "normal",
+      "hard"
+    ]
+  },
+  "summary": {
+    "baseline": {
+      "n": 70,
+      "mean_delta": -18.5,
+      "median_delta": -20,
+      "mean_final": 598.43,
+      "wins": 22,
+      "losses": 46,
+      "ties": 2,
+      "intents": {
+        "load": 34,
+        "build": 18,
+        "wait": 18
+      },
+      "violations": 0
+    },
+    "greedy": {
+      "n": 70,
+      "mean_delta": -2.786,
+      "median_delta": -10,
+      "mean_final": 614.14,
+      "wins": 24,
+      "losses": 44,
+      "ties": 2,
+      "intents": {
+        "load": 34,
+        "build": 18,
+        "wait": 18
+      },
+      "violations": 0
+    },
+    "maxprofit": {
+      "n": 70,
+      "mean_delta": 40.5,
+      "median_delta": 20,
+      "mean_final": 657.43,
+      "wins": 37,
+      "losses": 31,
+      "ties": 2,
+      "intents": {
+        "load": 34,
+        "build": 18,
+        "wait": 15,
+        "flip": 3
+      },
+      "violations": 0
+    }
+  },
+  "paired": {
+    "baseline": {
+      "mean_gain": 59,
+      "maxprofit_better": 33,
+      "worse": 9,
+      "ties": 28
+    },
+    "greedy": {
+      "mean_gain": 43.286,
+      "maxprofit_better": 29,
+      "worse": 10,
+      "ties": 31
+    }
+  },
+  "perRem": {
+    "10": {
+      "baseline": -41,
+      "greedy": -35.5,
+      "maxprofit": -34
+    },
+    "15": {
+      "baseline": 3,
+      "greedy": 8,
+      "maxprofit": 13.5
+    },
+    "20": {
+      "baseline": -18,
+      "greedy": -10,
+      "maxprofit": 5
+    },
+    "25": {
+      "baseline": -17,
+      "greedy": 16.5,
+      "maxprofit": 67
+    },
+    "30": {
+      "baseline": -20,
+      "greedy": -16.5,
+      "maxprofit": 62.5
+    },
+    "40": {
+      "baseline": -41,
+      "greedy": -22.5,
+      "maxprofit": 54
+    },
+    "60": {
+      "baseline": 4.5,
+      "greedy": 40.5,
+      "maxprofit": 115.5
+    }
+  },
+  "noisy": {
+    "baseline": -18.67,
+    "greedy": -12.5,
+    "maxprofit": -5.17
+  }
+}

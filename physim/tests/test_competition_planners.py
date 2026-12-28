@@ -48,6 +48,26 @@ class CompetitionPlannerTest(unittest.TestCase):
         self.assertGreater(min(f["scan_points"] for f in frames), 1000)
         self.assertGreater(max(f["scan_points"] for f in frames), 3000)
 
+    def test_stairs_requires_mcu_stairs_authorization(self):
+        r = run_stairs(seed=7, max_time_s=30, lift_capable=False)
+        self.assertEqual(r["outcome"], "FAULT")
+        self.assertEqual(float(r["lift"]), 0.0)
+        self.assertFalse(r["lift_authorized"])
+        self.assertFalse(r["action_success"])
+
+    def test_stairs_done_rests_on_platform_after_settle(self):
+        import mujoco as mj
+        saved = {}
+        r = run_stairs(seed=7, max_time_s=40,
+                       record_callback=lambda f: saved.update(f) if f.get("final") else None)
+        self.assertEqual(r["outcome"], "DONE")
+        self.assertTrue(r["lift_authorized"])
+        m, d = saved["model"], saved["data"]
+        wheel = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, "wheel_0")
+        bottom = float(d.xpos[wheel][2]) - 0.054
+        self.assertAlmostEqual(bottom, 0.6, delta=0.003)
+        self.assertGreater(int(d.ncon), 0)
+
     def test_stairs_planner_is_the_existing_meic_livo_implementation(self):
         import inspect
         from meic_livo import stairs as _stairs

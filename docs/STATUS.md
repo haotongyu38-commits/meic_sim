@@ -1,5 +1,39 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 夜）· 上台阶落地修复 / 机构碰撞箱 / STAIRS 互锁 / 收益决策树
+
+- **上台阶最后“悬浮”修复**：`run_stairs` 的 DONE 状态原先只是运动学抬高 base，车体球轮底
+  离 L1 平台约 1 mm 且从没做过接触求解。现在 DONE 后把全部控制清零，做 80 步 MuJoCo
+  物理沉降（0.2 s）；最终 `base_z=0.71998`、wheel bottom=`0.600`、`ncon>0`、base qvel=0，
+  真正压在平台上。回归测试 `test_stairs_done_rests_on_platform_after_settle`。
+- **机构碰撞箱**：每台车新增 5 个碰撞 geom（lift 左右滑轨、reach 横杆、左右 jaw 滑块），
+  共 20 个，属于 robot group1；机构关节/碰撞随 lift/reach/jaw 运动。模型 ngeom 546→**566**；
+  上坡/上台阶仍 10/10 seeds DONE。
+- **MCU STAIRS 授权互锁**：升降曲线不再无条件按里程抬升，而是在 `VirtualMCU` 真正
+  接受 `Flag.STAIRS` 并进入 RUNNING（能力位+握手+许可）后才启用；未授权则 lift 保持 0。
+  新增 `lift_capable=False` 回归测试：`outcome=FAULT / reason=no_permission`、`lift=0.0`。
+  **注意：抬升仍是 base 的 kinematic lift assist，不是刚体升降机构动力学**（下条仍未做）。
+- **maxprofit 收益型决策树**（`Nuwa-R1/src/strategy.js` 的 `createMaxProfit`）：
+  只用 `perception.buildObservation()` 的 visible/remembered/unknown 字段，不读真值；
+  动作价值=即时分 + 成塔/中段/保护法则/五色石预期收益 − 距离·时间·旧证据惩罚；
+  覆盖持球/块/帽/空载、补塔基/中段/塔顶、翻塔、装料、未知/记忆塔、剩余时间不足、
+  无合法目标不盲猜。参照 `meic_livo` 的 policy/autonomy 证据门控 + routes fallback 语义。
+  - 新 `tests/maxprofit_decision.test.mjs`（6 组，含全部 intent 分支）；
+  - 70 个随机残局（10–60 s；红蓝；normal/hard）：
+    baseline mean Δ=-18.50 / final 598.4；greedy -2.79 / 614.1；**maxprofit +40.50 / 657.4**；
+    paired：对 baseline +59.0（33胜9负28平），对 greedy +43.3（29胜10负31平）；
+    0.06 观测噪声（30例）：maxprofit -5.17，baseline -18.67，greedy -12.50。
+  - 证据：`artifacts/decision-tree-maxprofit-20261228/{eval.json,summary.json,README.md}`。
+- **验证**：`verify_all --run-id final-tree-mech-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**；
+  logic **66**（58 JS+8 Py）、physics **77**、meic_livo_sim、ui_offline PASS；audit seeds100
+  rc=0 / 0 反例；当前模型 nbody=189/ngeom=566/nmesh=411/ntex=7/nq=279/nu=48/njnt=81；
+  上坡/上台阶各 10/10 seeds DONE。联测视频已重录，尾卡更新为当前未完成项。
+- **仍未完成（绝不冒充）**：真实刚体升降机构带动上台阶（当前仍 kinematic base lift）；
+  抓取/释放/堆塔/翻转/计分的 MuJoCo 动力学；把 maxprofit 决策树接进 MuJoCo+真实 D455
+  感知闭环；R9 视觉识别（无权重）；FastLIVO→训练模型（按用户计划后续）；实车标定。
+
+---
+
 ## 追加（2026-12-28 傍晚）· 按 V4 规则的动态道具（塔块/帽/积木/五色石）
 
 - 采用 **合法中局局面**：`Nuwa-R1` `generateEndgame(seed=42, remaining=60, side=red)` →

@@ -138,6 +138,132 @@ export function createRandom(seed = 1) {
   }
 }
 
+
+// —— 收益优先的高层决策树（仅用 perception 的 visible/remembered/unknown） -----
+// 设计参照 meic_livo：先看证据新鲜度/置信，再按“分数/时间/距离”比较动作价值；
+// 不使用 match 真值、种子、未来帧。覆盖：持球/持块/持帽/空载、可见/记忆/未知塔、
+// 翻塔、交接区有料/无料、时间紧迫、保护法则进度、L2 翻倍、公共塔。
+export function createMaxProfit() {
+  let side = 'red'
+  return {
+    name: 'maxprofit',
+    reset(ctx = {}) { side = ctx.side || 'red' },
+    decide(obs) {
+      const cargo = (obs.cargo || []).map(c => c.object_type)
+      const rem = Number(obs.remaining_s) || 0
+      const towers = obs.towers || []
+      const layout = obs.static?.tower_layout || []
+      const xOf = id => { const t = layout.find(q => q.id === id); return t ? t.x : null }
+      const layers = t => Array.isArray(t.observed_layers) ? t.observed_layers : null
+      const ownFull = towers.filter(t => { const l = layers(t); return l && l.length === 3 && l[2] === side })
+      const sharedFull = ownFull.filter(t => t.level === 2 || xOf(t.id) === 0)
+      const protectedNow = ownFull.length >= 2 && sharedFull.length >= 1
+      const ballUnplaced = obs.ball && obs.ball.status !== 'placed'
+      const protectedBonus = () => (ballUnplaced ? 250 : 80)
+
+      if (cargo.includes('ball')) return act('placeBall', { confidence: .99, reason: '收益树：持五色石 → 安放 (250)' })
+      const kind = cargo[0] || null
+
+      function eta(t, actionS) { return (Number(t.distance_m) || 0) / 0.9 + actionS }
+      function freshPenalty(t) {
+        if (t.visible) return 0
+        // remembered: evidence_age_s is honest; stale evidence risks wrong layer
+        return 5 + (Number(t.evidence_age_s) || 0) * 1.6
+      }
+      function protectionBonusAfterCap(t) {
+        if (protectedNow) return 0
+        const nf = ownFull.length + 1
+        const ns = sharedFull.length + ((t.level === 2 || xOf(t.id) === 0) ? 1 : 0)
+        if (nf >= 2 && ns >= 1) return protectedBonus()
+        if (t.level === 2 || xOf(t.id) === 0) return 30
+        return 0
+      }
+      function buildValue(t) {
+        const l = layers(t); if (!l || l.length > 2) return -Infinity
+        if (kind === 'block') {
+          if (l.length >= 2) return -Infinity
+          const gain = (l.length === 1 ? 20 : 10) * t.level
+          // 接近成塔的中段更有价值；L2/公共塔对保护法则更重要
+          let v = gain + (l.length === 1 ? 12 * t.level : 2 * t.level)
+          if (t.level === 2 || xOf(t.id) === 0) v += 6
+          return v
+        }
+        if (kind === 'cap') {
+          if (l.length !== 2) return -Infinity
+          let v = 40 * t.level + protectionBonusAfterCap(t)
+          if (l[0] === side) v += 4
+          if (l[1] === side) v += 6
+          return v
+        }
+        return -Infinity
+      }
+      function flipValue(t) {
+        const l = layers(t)
+        if (!l || l.length !== 3 || l[2] === side) return -Infinity
+        let v = 40 * t.level
+        // flipping a top that blocks our own full tower/wins full + protection
+        if (l[0] === side && l[1] === side) {
+          const nf = ownFull.length + 1
+          if (!protectedNow && nf >= 2 && (t.level === 2 || xOf(t.id) === 0 || sharedFull.length >= 1)) v += protectedBonus()
+          else v += 10
+        }
+        v -= 4
+        return v
+      }
+      function choose(cands) {
+        let best = null, bestV = -Infinity
+        for (const t of cands) {
+          const v = buildValue(t) - freshPenalty(t) - (Number(t.distance_m) || 0) * (rem <= 18 ? 3.5 : 1.6)
+          if (v > bestV) { bestV = v; best = t }
+        }
+        return best ? { t: best, v: bestV } : null
+      }
+      function chooseFlip(cands) {
+        let best = null, bestV = -Infinity
+        for (const t of cands) {
+          const v = flipValue(t) - freshPenalty(t) - (Number(t.distance_m) || 0) * (rem <= 18 ? 3.0 : 1.2)
+          if (v > bestV) { bestV = v; best = t }
+        }
+        return best ? { t: best, v: bestV } : null
+      }
+      const known = towers.filter(t => layers(t))
+      const flips = chooseFlip(known)
+
+      if (kind === 'block' || kind === 'cap') {
+        const cands = known.filter(t => {
+          const l = layers(t)
+          return kind === 'block' ? l.length < 2 : l.length === 2
+        })
+        const pick = choose(cands)
+        // A known build that finishes before time is always worth more than flipping.
+        if (pick && eta(pick.t, .88) <= Math.max(0, rem - 0.5)) {
+          const l = layers(pick.t)
+          return act('build', { towerId: pick.t.id, confidence: clamp(.65 + Math.min(.25, pick.v / 200), 0, .99),
+            reason: `收益树：${kind === 'cap' ? '补塔顶' : (l.length === 1 ? '放中段' : '放塔基')}，估值 ${pick.v.toFixed(1)}，d=${pick.t.distance_m}m` })
+        }
+        if (flips && eta(flips.t, 1.55) <= Math.max(0, rem - 0.5)) {
+          return act('flip', { towerId: flips.t.id, confidence: .66, reason: `收益树：无合适建造目标 → 翻塔估值 ${flips.v.toFixed(1)}` })
+        }
+        // 手里有料但没有已知目标：回到交接区等待（不盲猜未知塔导致的物料不匹配）
+        return act('wait', { confidence: .45, reason: '收益树：持料无已知合法目标 → 回交接区等待新观测' })
+      }
+
+      // 空载
+      const pad = obs.transfer_pad
+      const padKnown = pad && pad.state !== 'unknown' && pad.blocks !== null && pad.caps !== null && (pad.blocks + pad.caps) > 0
+      if (padKnown) {
+        const padValue = (pad.blocks || 0) * 8 + (pad.caps || 0) * 16 - (Number(pad.distance_m) || 0) * 1.2
+        if (padValue > 0) return act('load', { confidence: .8, reason: `收益树：交接区有料 b=${pad.blocks} c=${pad.caps} → 先装载` })
+      }
+      if (flips) {
+        return act('flip', { towerId: flips.t.id, confidence: .62, reason: `收益树：空载无料 → 翻塔估值 ${flips.v.toFixed(1)}` })
+      }
+      if (rem <= 2) return act('stop', { confidence: .8, reason: '收益树：时间不足，安全停车' })
+      return act('wait', { confidence: .5, reason: '收益树：无已知可争取收益 → 等待' })
+    }
+  }
+}
+
 // —— 占位“MLP”（仅占位，固定噪声打散 tie，不是训练模型）------------------
 export function createMlpPlaceholder(seed = 3) {
   const base = createBaseline()
@@ -160,7 +286,8 @@ export const STRATEGIES = {
   baseline: createBaseline,
   greedy: createGreedy,
   random: createRandom,
-  mlp_placeholder: createMlpPlaceholder
+  mlp_placeholder: createMlpPlaceholder,
+  maxprofit: createMaxProfit
 }
 
 export function createStrategy(name, opts = {}) {

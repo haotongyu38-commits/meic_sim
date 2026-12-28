@@ -146,18 +146,23 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<body name="{nm("lift_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("lift_joint")}" type="slide" axis="0 0 1" range="{lift_lo:.4f} {lift_hi:.4f}" armature=".20" damping="2.0"/>'
         f'<inertial pos="0.06 0 0.28" mass="3.5" diaginertia=".08 .07 .05"/>'
+        f'<geom name="{nm("lift_collision_l")}" type="box" size=".075 .05 .15" pos=".06 .21 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("lift_collision_r")}" type="box" size=".075 .05 .15" pos=".06 -.21 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("lift", "") +
         f'<body name="{nm("reach_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("reach_joint")}" type="slide" axis="1 0 0" range="{reach_lo:.4f} {reach_hi:.4f}" armature=".12" damping="1.5"/>'
         f'<inertial pos="0.17 0 0.32" mass="1.2" diaginertia=".015 .015 .01"/>'
+        f'<geom name="{nm("reach_collision")}" type="box" size=".06 .22 .055" pos=".17 0 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("reach", "") +
         f'<body name="{nm("jaw_left_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
+        f'<geom name="{nm("jaw_left_collision")}" type="box" size=".075 .05 .045" pos=".17 .238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("jaw_left", "") + '</body>'
         f'<body name="{nm("jaw_right_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("jaw_right_joint")}" type="slide" axis="0 -1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 -0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
+        f'<geom name="{nm("jaw_right_collision")}" type="box" size=".075 .05 .045" pos=".17 -.238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("jaw_right", "") + '</body>'
         '</body>'
     ]

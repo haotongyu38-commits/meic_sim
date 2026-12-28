@@ -56,7 +56,8 @@ def lift_height(s, start=-0.38, step=0.30, rise=0.15, count=4):
 
 def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                record_callback=None, record_every: int = 40,
-               route_config: str = None, lift_start: float = -0.38) -> LoopResult:
+               route_config: str = None, lift_start: float = -0.38,
+               lift_capable: bool = True) -> LoopResult:
     """Run the meic_livo stairs planner on the red entry stairs.
 
     Returns LoopResult with outcome in {DONE, FAULT, UNCONFIRMED, TIMEOUT}; a DONE means
@@ -93,7 +94,7 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
 
     transport = SimulatedTransport(down_latency=0.006, up_latency=0.006)
     link = Link(timeout=LINK_TIMEOUT)
-    mcu = VirtualMCU(sim_cmd_sink=None, lift_up=True, lift_down=True, tool=True, timeout_s=MCU_TIMEOUT)
+    mcu = VirtualMCU(sim_cmd_sink=None, lift_up=lift_capable, lift_down=lift_capable, tool=True, timeout_s=MCU_TIMEOUT)
     decoder = Decoder()
 
     def set_base_pose(now):
@@ -135,6 +136,7 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     controller_done_at = None
     crash = None
     last_pose = None
+    lift_authorized = False
 
     def send_command(cmd, now, note=""):
         nonlocal last_reject
@@ -316,7 +318,11 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         s += ds
         y += dy
         yaw_rel += wz * DT
-        lift = lift_height(s, lift_start)
+        # MCU 互锁：只有 STAIRS 任务被 VirtualMCU 接受进入 RUNNING（能力/握手/许可）
+        # 后才允许真实抬升；一旦授权即保持到下车。未授权时 base 高度保持 0 抬升。
+        if mcu.status == 1 and int(mcu.flag) == int(Flag.STAIRS):
+            lift_authorized = True
+        lift = lift_height(s, lift_start) if lift_authorized else 0.0
 
         if outcome in ("DONE", "UNCONFIRMED"):
             break
@@ -331,6 +337,13 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     if outcome == "DONE" and not action_success:
         outcome = "UNCONFIRMED"
         failure_reason = "mcu_success_not_confirmed"
+
+    # The stair planner is kinematic, so its final pose can sit ~1 mm above the
+    # landing.  Let MuJoCo resolve real wheel/platform contacts for a short
+    # post-DONE settle (all controls zero) so the car visually rests on L1.
+    if outcome == "DONE":
+        data.ctrl[:] = 0.0
+        mj.mj_step(model, data, nstep=80)
 
     if record_callback is not None:
         record_callback({
@@ -361,5 +374,6 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         mcu_events=list(mcu.events)[-400:], transport_stats=transport.stats.__dict__.copy(),
         link_error=link_error, last_reject=last_reject,
         scan_points=int(last_scan_count), lift_mode="kinematic_mcu_assist_not_rigid_lift",
+        lift_authorized=bool(lift_authorized), lift_capable=bool(lift_capable),
         world="competition", route_config=str(route_config or CONFIG),
     )

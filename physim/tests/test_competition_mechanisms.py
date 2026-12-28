@@ -28,6 +28,11 @@ class CompetitionMechanismTest(unittest.TestCase):
         self.assertAlmostEqual(float(m.jnt_range[m.joint("reach_joint").id][1]), 0.418, places=3)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("jaw_left_joint").id][1]), 0.075, places=3)
         self.assertEqual(int(m.nu), 48)
+        # collision boxes for lift/reach/jaws exist per vehicle
+        for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
+            for gn in ("lift_collision_l", "lift_collision_r", "reach_collision",
+                       "jaw_left_collision", "jaw_right_collision"):
+                self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + gn), 0, prefix + gn)
 
     def test_primary_mechanism_moves_bodies_and_meshes(self):
         m, d = self.m, self.d
