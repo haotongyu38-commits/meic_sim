@@ -1,0 +1,176 @@
+{
+  "ramp": [
+    {
+      "seed": 0,
+      "outcome": "DONE",
+      "x": -3.4995,
+      "y": -1.2791,
+      "z": 0.72,
+      "estimate_error_mm": 2.16,
+      "trace": 1015
+    },
+    {
+      "seed": 1,
+      "outcome": "DONE",
+      "x": -3.5005,
+      "y": -1.2788,
+      "z": 0.72,
+      "estimate_error_mm": 2.66,
+      "trace": 1015
+    },
+    {
+      "seed": 2,
+      "outcome": "DONE",
+      "x": -3.5002,
+      "y": -1.2791,
+      "z": 0.72,
+      "estimate_error_mm": 2.34,
+      "trace": 1015
+    },
+    {
+      "seed": 3,
+      "outcome": "DONE",
+      "x": -3.5001,
+      "y": -1.2794,
+      "z": 0.72,
+      "estimate_error_mm": 2.64,
+      "trace": 1015
+    },
+    {
+      "seed": 4,
+      "outcome": "DONE",
+      "x": -3.4994,
+      "y": -1.2787,
+      "z": 0.72,
+      "estimate_error_mm": 2.73,
+      "trace": 1015
+    },
+    {
+      "seed": 5,
+      "outcome": "DONE",
+      "x": -3.4993,
+      "y": -1.278,
+      "z": 0.72,
+      "estimate_error_mm": 3.66,
+      "trace": 1015
+    },
+    {
+      "seed": 6,
+      "outcome": "DONE",
+      "x": -3.5002,
+      "y": -1.2786,
+      "z": 0.72,
+      "estimate_error_mm": 2.72,
+      "trace": 1015
+    },
+    {
+      "seed": 7,
+      "outcome": "DONE",
+      "x": -3.5008,
+      "y": -1.2796,
+      "z": 0.72,
+      "estimate_error_mm": 1.86,
+      "trace": 1015
+    },
+    {
+      "seed": 8,
+      "outcome": "DONE",
+      "x": -3.5009,
+      "y": -1.2787,
+      "z": 0.72,
+      "estimate_error_mm": 2.74,
+      "trace": 1015
+    },
+    {
+      "seed": 9,
+      "outcome": "DONE",
+      "x": -3.4994,
+      "y": -1.2797,
+      "z": 0.72,
+      "estimate_error_mm": 1.5,
+      "trace": 1015
+    }
+  ],
+  "stairs": [
+    {
+      "seed": 0,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 1,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 2,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 3,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 4,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 5,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 6,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 7,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 8,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    },
+    {
+      "seed": 9,
+      "outcome": "DONE",
+      "s": 1.3672,
+      "lift": 0.6,
+      "action_success": true,
+      "trace": 1348
+    }
+  ]
+}

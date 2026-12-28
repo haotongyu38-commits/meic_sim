@@ -12,11 +12,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = ROOT / "models/web_items/items_manifest.json"
-SNAPSHOT = ROOT / "config/web_initial_snapshot.json"
+# 合法中局：generateEndgame(seed=42, remaining=60) 通过 validateStateFull；
+# 9 个塔位 21 件（17 块+4 帽）、1 红箱+6 蓝箱、1 五色石；buffer 暂不放入。
+SNAPSHOT = ROOT / "config/web_midgame_snapshot.json"
+INITIAL_SNAPSHOT = ROOT / "config/web_initial_snapshot.json"
 
 
-def prop_layout(snapshot_path: Path = SNAPSHOT):
-    snap = json.loads(Path(snapshot_path).read_text())
+def prop_layout(snapshot_path: Path | None = None):
+    """Legal prop layout. Default is the validated seed42/remaining=60 midgame snapshot.
+    Rules applied: tower parts are block(base)+block(middle)+cap(top) at L1 z=.6 or L2 z=.9;
+    top cap orientation is 4 for red / 5 for blue (web syncItems); caps on floor at y=.1;
+    stock blocks at y+.175; stone on pedestal at (0,4.25,.561) when ready.
+    Buffers (items waiting for BR at the transfer lane) are intentionally not included yet.
+    """
+    snap = json.loads(Path(snapshot_path or SNAPSHOT).read_text())
     out = []
     for side in ("red", "blue"):
         for i, b in enumerate(snap[side]["boxes"]):
@@ -26,6 +35,20 @@ def prop_layout(snapshot_path: Path = SNAPSHOT):
     for i, c in enumerate(snap["caps"]):
         out.append({"name": f"prop_cap_{i:02d}", "variant": f"cap_o{int(c['orientation'])}",
                     "kind": "cap", "x": float(c["x"]), "y": -float(c["z"]), "z": 0.1, "yaw": 0.0})
+    # legal tower stacks from the snapshot; heights are per V4: L1 base .6 / L2 base .9
+    for ti, tw in enumerate(snap.get("towers", [])):
+        base = 0.9 if int(tw.get("level", 1)) == 2 else 0.6
+        for i, side in enumerate(tw.get("parts", [])):
+            if i > 2:  # at most base + middle + cap
+                break
+            yc = base + [0.175, 0.525, 0.8][i]
+            if i < 2:
+                variant, kind = f"block_{side}", "block"
+            else:
+                variant, kind = ("cap_o4" if side == "red" else "cap_o5"), "cap"
+            out.append({"name": f"prop_tower_{ti}_{i}_{side}", "variant": variant, "kind": kind,
+                        "x": float(tw["x"]), "y": -float(tw["z"]), "z": yc, "yaw": 0.0,
+                        "tower": ti, "layer": i, "level": int(tw.get("level", 1))})
     if snap.get("ball", {}).get("ready"):
         out.append({"name": "prop_ball", "variant": "ball", "kind": "ball",
                     "x": 0.0, "y": 4.25, "z": 0.561, "yaw": 0.0})

@@ -1,5 +1,30 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 傍晚）· 按 V4 规则的动态道具（塔块/帽/积木/五色石）
+
+- 采用 **合法中局局面**：`Nuwa-R1` `generateEndgame(seed=42, remaining=60, side=red)` →
+  `serializeMatch` → `config/web_midgame_snapshot.json`；`validateStateFull` = valid；
+  9 个非空塔位共 21 件（17 积木 + 4 塔顶帽），储存区 1 红箱 + 6 蓝箱，五色石 1 个。
+  该 snapshot 里球原为红队持有；为在 MuJoCo 场景中看到五色石，将其恢复为
+  `ready`（`validateStateFull` 仍为 valid）。
+- `physim.props` 实现 **按规则高度/方向** 摆放：
+  - 塔基块中心 = L1 .6 / L2 .9 + .175；中段 + .525；塔顶帽 + .8；
+  - 塔顶帽按网页 `syncItems` 的 `cap orientation=4`（红）/`5`（蓝）；
+  - 帽在塔顶顶面颜色决定归属；储存区积木中心 = snapshot `y + .175`；
+  - 五色石在石台 `(0, 4.25, .561)`；不在场的 buffer 未放（只放“一些”合法道具）。
+- 修正物理：道具自碰撞 `conaffinity=3`（道具-道具也碰撞）；`field_stone_pedestal` 碰撞
+  从 y=4.0 对齐到 web arena 的 y=4.25，五色石可落台；1 s 沉降：上积木/塔帽/球均稳定。
+- 新塔-prop 场景加载后模型：**nbody=189, ngeom=546, nmesh=411, ntex=7, nq=279, nu=48,
+  njnt=81**。新增 `test_competition_props.py` 3 项（合法布局/高度规则 + 稳定沉降）。
+- **重要稳健性修复**：加入 L1/L2 附近塔块后，台阶 MID360 扫描被近旁塔遮挡，seed 4 曾
+  `missing_tread_or_landing`。把 stairs 扫描密度从 140×56 提到 **188×76** 后，上台阶
+  10/10 seeds DONE；上坡 10/10 seeds DONE。
+- 最终全量复核 `./scripts/verify_all.sh --run-id rules-props-final-20261228` → **PASS 4 /
+  FAIL 0 / BLOCKED 4**（logic 60, physics 75, meic_livo_sim, ui_offline），audit seeds100
+  rc=0 / 0 反例；视频/总览/对照图已按中局塔块重新生成。
+
+---
+
 ## 追加（2026-12-28 下午）· 初始局面的动态道具（积木/帽/五色石）+ 全量复核
 
 - 新增 `physim/props.py` + `models/web_items`（`export_web_items.mjs`，`vehicle.js createItem`）：

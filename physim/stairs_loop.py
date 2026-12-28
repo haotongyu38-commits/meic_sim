@@ -88,7 +88,7 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     extrinsics = __import__("physim.sensor_extrinsics", fromlist=["load_sensor_extrinsics"]).load_sensor_extrinsics()
     scan_origin = tuple(float(v) for v in extrinsics["frames"]["mid360_link"]["xyz_m"])
     scanner = scanner_module().Scanner(rng, False, origin=scan_origin, body_id=base_id,
-                                            elevation=(-70.0, 15.0), density=(140, 56))
+                                            elevation=(-70.0, 15.0), density=(188, 76))
     case_up = scanner_module().Case("up")
 
     transport = SimulatedTransport(down_latency=0.006, up_latency=0.006)
