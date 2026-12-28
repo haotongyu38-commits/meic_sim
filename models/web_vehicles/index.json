@@ -1,0 +1,29 @@
+{
+  "source": "Nuwa-R1-V4.zip vehicle.js, all four variants",
+  "vehicles": [
+    {
+      "key": "red_TR",
+      "links": 9,
+      "groups": 56,
+      "tris": 12292
+    },
+    {
+      "key": "red_BR",
+      "links": 9,
+      "groups": 56,
+      "tris": 13276
+    },
+    {
+      "key": "blue_TR",
+      "links": 9,
+      "groups": 56,
+      "tris": 12292
+    },
+    {
+      "key": "blue_BR",
+      "links": 9,
+      "groups": 56,
+      "tris": 13276
+    }
+  ]
+}

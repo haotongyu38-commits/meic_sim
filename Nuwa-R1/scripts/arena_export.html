@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/Nuwa-R1/node_modules/three/build/three.module.js","three/addons/":"/Nuwa-R1/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as T from 'three'
+import { buildArena } from '/Nuwa-R1/src/arena.js'
+
+function convert() {
+  const scene = new T.Scene()
+  const rig = buildArena(scene)
+  scene.updateMatrixWorld(true)
+  const M = new T.Matrix4().set(1,0,0,0, 0,0,-1,0, 0,1,0,0, 0,0,0,1) // x,-z,y (web Y-up -> MuJoCo Z-up)
+  const groups = new Map(), textures = new Map(), skipped = []
+  const isInRig = o => { for (let p=o; p; p=p.parent) if (p===rig) return true; return false }
+
+  function texId(mat){
+    const tex = mat.map
+    if (!tex || !tex.image) return null
+    if (!textures.has(tex.uuid)) {
+      let url = null
+      try { url = tex.image.toDataURL('image/png') } catch(e) { url = null }
+      textures.set(tex.uuid, {dataUrl:url, width:tex.image.width, height:tex.image.height,
+                              name:tex.name||'', flipY:tex.flipY!==false})
+    }
+    return tex.uuid
+  }
+  function getGroup(mat, overrideColor){
+    const map = texId(mat)
+    const hex = overrideColor || (mat.color ? mat.color.getHexString() : 'ffffff')
+    const key = map ? ('tex:'+map) : ('col:'+hex)
+    if (!groups.has(key)) groups.set(key, {key, map, hex, basic:mat.type==='MeshBasicMaterial',
+      materialType:mat.type, positions:[], normals:[], uvs:[], tris:0})
+    return groups.get(key)
+  }
+  function pushGeom(g, mesh, matrix, colorOverride){
+    const geo = mesh.geometry
+    const pos = geo.attributes.position
+    if (!pos) return
+    const nor = geo.attributes.normal
+    const uv = geo.attributes.uv
+    const idx = geo.index
+    const nmat = new T.Matrix3().getNormalMatrix(matrix)
+    const count = idx ? idx.count : pos.count
+    const v = new T.Vector3(), n = new T.Vector3()
+    for (let i=0;i<count;i+=3){
+      for(let k=0;k<3;k++){
+        const vi = idx ? idx.getX(i+k) : (i+k)
+        v.fromBufferAttribute(pos, vi).applyMatrix4(matrix)
+        g.positions.push(v.x, v.y, v.z)
+        if(nor){ n.fromBufferAttribute(nor, vi).applyMatrix3(nmat).normalize(); g.normals.push(n.x,n.y,n.z) }
+        else g.normals.push(0,0,1)
+        if(uv) g.uvs.push(uv.getX(vi), uv.getY(vi)); else g.uvs.push(0,0)
+      }
+      g.tris++
+    }
+  }
+  scene.traverse(o=>{
+    if (!o.isMesh) return
+    if (isInRig(o)) { skipped.push({type:'rig', tris:o.isInstancedMesh?o.count*(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3:(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3}); return }
+    const mat0 = Array.isArray(o.material) ? o.material[0] : o.material
+    if (!mat0) return
+    if (o.isInstancedMesh) {
+      const m4 = new T.Matrix4(), col = new T.Color()
+      for (let ii=0; ii<o.count; ii++) {
+        o.getMatrixAt(ii, m4)
+        const world = new T.Matrix4().multiplyMatrices(o.matrixWorld, m4)
+        const final = new T.Matrix4().multiplyMatrices(M, world)
+        o.getColorAt(ii, col)
+        const hex = col.getHexString()
+        pushGeom(getGroup(mat0, hex), o, final, hex)
+      }
+    } else {
+      const final = new T.Matrix4().multiplyMatrices(M, o.matrixWorld)
+      pushGeom(getGroup(mat0), o, final)
+    }
+  })
+  const outGroups = []
+  let gi=0
+  for (const [key,g] of groups) {
+    const nm = 'arena_'+String(gi).padStart(3,'0')
+    const lines = ['# Nuwa-R1 web arena (buildArena) exporter; MuJoCo coords x, -z, y','o '+nm, 's 1']
+    const nv = g.positions.length/3
+    for (let i=0;i<g.positions.length;i+=3) lines.push('v '+g.positions[i].toFixed(6)+' '+g.positions[i+1].toFixed(6)+' '+g.positions[i+2].toFixed(6))
+    for (let i=0;i<g.uvs.length;i+=2) lines.push('vt '+g.uvs[i].toFixed(6)+' '+g.uvs[i+1].toFixed(6))
+    for (let i=0;i<g.normals.length;i+=3) lines.push('vn '+g.normals[i].toFixed(6)+' '+g.normals[i+1].toFixed(6)+' '+g.normals[i+2].toFixed(6))
+    for (let i=0;i<nv;i+=3) lines.push(`f ${i+1}/${i+1}/${i+1} ${i+2}/${i+2}/${i+2} ${i+3}/${i+3}/${i+3}`)
+    outGroups.push({name:nm,key,hex:g.hex,map:g.map,basic:g.basic,materialType:g.materialType,tris:g.tris, obj:lines.join('\n')+'\n'})
+    gi++
+  }
+  const texOut = []
+  for (const [id,t] of textures) texOut.push({id,...t})
+  const rigSkippedTris = skipped.reduce((a,b)=>a+Math.round((b.tris||0)),0)
+  return {groups:outGroups, textures:texOut, stats:{meshes:outGroups.length, triangles:outGroups.reduce((a,g)=>a+g.tris,0), textures:texOut.length, rigSkippedTris}, sceneChildren:scene.children.length}
+}
+
+try { window.__arena_export = convert() } catch(e) { window.__arena_export = {error:String(e&&e.stack||e)} }
+</script></body></html>

@@ -1,0 +1,426 @@
+{
+  "run_id": "full-scale-20261228",
+  "recorded_at": "2026-12-28T10:05:35+08:00",
+  "verify_all": {
+    "verdict": "PASS",
+    "groups": [
+      {
+        "name": "logic",
+        "status": "PASS",
+        "required": true,
+        "reason": ""
+      },
+      {
+        "name": "physics",
+        "status": "PASS",
+        "required": true,
+        "reason": ""
+      },
+      {
+        "name": "meic_livo",
+        "status": "BLOCKED",
+        "required": false,
+        "reason": "环境权限限制：PTY 创建被拒（非代码断言失败）"
+      },
+      {
+        "name": "meic_livo_sim",
+        "status": "PASS",
+        "required": false,
+        "reason": ""
+      },
+      {
+        "name": "vision",
+        "status": "BLOCKED",
+        "required": false,
+        "reason": "缺 torch/ultralytics 或 R9 权重（设置 MEIC_R9_DIR）"
+      },
+      {
+        "name": "localization",
+        "status": "BLOCKED",
+        "required": false,
+        "reason": "缺 kiss_icp；BR 定位测试待接新四舵轮 engine"
+      },
+      {
+        "name": "ui_offline",
+        "status": "PASS",
+        "required": false,
+        "reason": ""
+      },
+      {
+        "name": "ros",
+        "status": "BLOCKED",
+        "required": false,
+        "reason": "未安装 ROS 2 Humble 或未 source 工作区（本机导出 BLOCKED，不冒充实测）"
+      }
+    ]
+  },
+  "audit": {
+    "seeds": 200,
+    "rc": 0,
+    "errors": {},
+    "counterexamples": 0
+  },
+  "seed_sweeps": {
+    "full_field_ramp": {
+      "seeds": 10,
+      "done": 10,
+      "results": [
+        {
+          "seed": 0,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.4996,
+          "y": -1.2794,
+          "z": 0.72,
+          "est_err_mm": 1.79,
+          "trace": 1015,
+          "sec": 2.53
+        },
+        {
+          "seed": 1,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5005,
+          "y": -1.2789,
+          "z": 0.72,
+          "est_err_mm": 2.48,
+          "trace": 1015,
+          "sec": 2.12
+        },
+        {
+          "seed": 2,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5002,
+          "y": -1.2796,
+          "z": 0.72,
+          "est_err_mm": 1.77,
+          "trace": 1015,
+          "sec": 2.15
+        },
+        {
+          "seed": 3,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5001,
+          "y": -1.2796,
+          "z": 0.72,
+          "est_err_mm": 2.55,
+          "trace": 1015,
+          "sec": 2.12
+        },
+        {
+          "seed": 4,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.4994,
+          "y": -1.2787,
+          "z": 0.72,
+          "est_err_mm": 2.7,
+          "trace": 1015,
+          "sec": 2.13
+        },
+        {
+          "seed": 5,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.4994,
+          "y": -1.2785,
+          "z": 0.72,
+          "est_err_mm": 3.06,
+          "trace": 1015,
+          "sec": 2.12
+        },
+        {
+          "seed": 6,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5002,
+          "y": -1.2788,
+          "z": 0.72,
+          "est_err_mm": 2.54,
+          "trace": 1015,
+          "sec": 2.14
+        },
+        {
+          "seed": 7,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5008,
+          "y": -1.2798,
+          "z": 0.72,
+          "est_err_mm": 1.7,
+          "trace": 1015,
+          "sec": 2.13
+        },
+        {
+          "seed": 8,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.5009,
+          "y": -1.2788,
+          "z": 0.72,
+          "est_err_mm": 2.59,
+          "trace": 1015,
+          "sec": 2.13
+        },
+        {
+          "seed": 9,
+          "outcome": "DONE",
+          "reason": "",
+          "x": -3.4994,
+          "y": -1.2798,
+          "z": 0.72,
+          "est_err_mm": 1.33,
+          "trace": 1015,
+          "sec": 2.14
+        }
+      ]
+    },
+    "full_field_stairs": {
+      "seeds": 10,
+      "done": 10,
+      "results": [
+        {
+          "seed": 0,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1359,
+          "sec": 2.05
+        },
+        {
+          "seed": 1,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1359,
+          "sec": 2.02
+        },
+        {
+          "seed": 2,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1363,
+          "sec": 2.04
+        },
+        {
+          "seed": 3,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1363,
+          "sec": 2.0
+        },
+        {
+          "seed": 4,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1363,
+          "sec": 2.0
+        },
+        {
+          "seed": 5,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3664,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3336,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1352,
+          "sec": 2.05
+        },
+        {
+          "seed": 6,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1359,
+          "sec": 2.01
+        },
+        {
+          "seed": 7,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1363,
+          "sec": 2.04
+        },
+        {
+          "seed": 8,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1363,
+          "sec": 2.04
+        },
+        {
+          "seed": 9,
+          "outcome": "DONE",
+          "reason": "",
+          "s": 1.3672,
+          "lift": 0.6,
+          "x": -3.5,
+          "y": -1.3328,
+          "z": 0.721,
+          "action_success": true,
+          "trace": 1359,
+          "sec": 2.01
+        }
+      ]
+    },
+    "legacy_ramp_scene": {
+      "seeds": 5,
+      "done": 5,
+      "results": [
+        {
+          "seed": 0,
+          "outcome": "DONE",
+          "reason": "",
+          "x": 3.9685,
+          "z": 0.735,
+          "err_mm": 12.74,
+          "trace": 1016
+        },
+        {
+          "seed": 1,
+          "outcome": "DONE",
+          "reason": "",
+          "x": 3.9685,
+          "z": 0.735,
+          "err_mm": 12.79,
+          "trace": 1016
+        },
+        {
+          "seed": 2,
+          "outcome": "DONE",
+          "reason": "",
+          "x": 3.969,
+          "z": 0.735,
+          "err_mm": 12.37,
+          "trace": 1016
+        },
+        {
+          "seed": 3,
+          "outcome": "DONE",
+          "reason": "",
+          "x": 3.9699,
+          "z": 0.735,
+          "err_mm": 11.6,
+          "trace": 1016
+        },
+        {
+          "seed": 4,
+          "outcome": "DONE",
+          "reason": "",
+          "x": 3.9688,
+          "z": 0.735,
+          "err_mm": 12.6,
+          "trace": 1016
+        }
+      ]
+    }
+  },
+  "asset_integrity": {
+    "arena": {
+      "groups": 101,
+      "triangles": 27426,
+      "textures": 7,
+      "missing_files": 0
+    },
+    "vehicles": [
+      {
+        "key": "red_TR",
+        "links": 9,
+        "groups": 56,
+        "tris": 12292
+      },
+      {
+        "key": "red_BR",
+        "links": 9,
+        "groups": 56,
+        "tris": 13276
+      },
+      {
+        "key": "blue_TR",
+        "links": 9,
+        "groups": 56,
+        "tris": 12292
+      },
+      {
+        "key": "blue_BR",
+        "links": 9,
+        "groups": 56,
+        "tris": 13276
+      }
+    ],
+    "all_files_present": true
+  },
+  "model": {
+    "nbody": 144,
+    "ngeom": 405,
+    "nmesh": 325,
+    "ntex": 7,
+    "nq": 60,
+    "nu": 32,
+    "ncam": 1,
+    "nsensor": 2
+  },
+  "known_blocks": [
+    "meic_livo unit tests need PTY; local sandbox denies PTY (environment)",
+    "vision: torch/ultralytics/R9 weights absent",
+    "localization: kiss_icp absent",
+    "ros: no ROS 2 Humble"
+  ],
+  "known_gaps": [
+    "four vehicle mechanism dynamics (lift/reach/jaws) not articulated in MuJoCo yet",
+    "towers/caps/ball dynamic props not in MuJoCo yet",
+    "visual recognition absent (R9 weights)",
+    "no full autonomous decision tree yet",
+    "actual-device parameters provisional (zip + arbitrary extrinsics)"
+  ]
+}

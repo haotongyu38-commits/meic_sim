@@ -29,7 +29,7 @@ class ExtrinsicsTest(unittest.TestCase):
         for n in ("imu_link", "d455_optical_link", "mid360_link"):
             self.assertEqual(ext["frames"][n]["parent"], "base_link")
         self.assertEqual(ext["frames"]["d455_optical_link"]["xyz_m"], [0.3, 0.0, 0.18])
-        self.assertEqual(ext["frames"]["mid360_link"]["xyz_m"], [0.255, 0.0, 0.20])
+        self.assertEqual(ext["frames"]["mid360_link"]["xyz_m"], [0.255, 0.0, 0.82])
         self.assertEqual(ext["frames"]["imu_link"]["xyz_m"], [0.0, 0.0, 0.083])
 
     def test_d455_optical_frame_looks_body_forward(self):

@@ -49,6 +49,8 @@ export class PythonPolicyProcess {
     })
     this.proc.stdout.setEncoding('utf8')
     this.proc.stdout.on('data', chunk => this._onData(chunk))
+    // may close right after a timed-out request kills the child -> write() emits async EPIPE
+    this.proc.stdin.on('error', () => {})
     this.proc.stderr.setEncoding('utf8')
     this.proc.stderr.on('data', chunk => { this.stderr = (this.stderr || '') + chunk })
     this.proc.on('exit', (code, signal) => {

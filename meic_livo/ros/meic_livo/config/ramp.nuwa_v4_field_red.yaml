@@ -1,0 +1,24 @@
+# Red-team ramp lane inside the 11x11 competition field (MuJoCo x=-3.5, travel -Y).
+# Geometry from config/field.yaml web_v4: z0=-2.7..z1=0.8 => MuJoCo y=2.7..-0.8.
+# Simulation dimensions only. Never enable these flags before surveying and brake tests.
+surveyed: false
+brake_verified: false
+frame: map
+base_frame: base_link
+cloud_topic: /cloud_registered
+# Centres of the two grade breaks [x,y,z] in metres. z is the surface.
+bottom: [-3.5, 2.7, 0.0]
+top: [-3.5, -0.8, 0.60]
+width: 1.0
+# Conservative symmetric envelope around the midpoint of the axles.
+length: 0.66
+breadth: 0.62
+height: 0.65
+base_z: 0.12
+wheelbase: 0.42
+# Bounds include the TF/field uncertainty, MCU latency and downhill braking.
+uncertainty: 0.030
+reaction_s: 0.40
+brake_mps2: 0.55
+up_mps: 0.32
+down_mps: 0.23

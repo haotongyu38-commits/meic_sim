@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "match-scene-model-final",
+    "run_id": "full-scale-20261228",
     "required": [
       "logic",
       "physics"
@@ -68,6 +68,8 @@
     "groups": {
       "logic": {
         "status": "PASS",
+        "required": true,
+        "reason": "",
         "tests": {
           "js": 52,
           "python_policy": 8
@@ -75,34 +77,39 @@
       },
       "physics": {
         "status": "PASS",
-        "tests": 63
+        "required": true,
+        "reason": "",
+        "tests": 69
       },
       "meic_livo": {
         "status": "BLOCKED",
-        "reason": "PTY 创建被本机权限拒绝 (1/34)"
+        "required": false,
+        "reason": "环境权限限制：PTY 创建被拒（非代码断言失败）"
       },
       "meic_livo_sim": {
         "status": "PASS",
-        "details": [
-          "mission_sim 12/12",
-          "ramp_mujoco 15/15",
-          "stairs_sim 27/27"
-        ]
-      },
-      "ui_offline": {
-        "status": "PASS"
+        "required": false,
+        "reason": ""
       },
       "vision": {
         "status": "BLOCKED",
-        "reason": "缺 torch/ultralytics/R9 权重"
+        "required": false,
+        "reason": "缺 torch/ultralytics 或 R9 权重（设置 MEIC_R9_DIR）"
       },
       "localization": {
         "status": "BLOCKED",
+        "required": false,
         "reason": "缺 kiss_icp；BR 定位测试待接新四舵轮 engine"
+      },
+      "ui_offline": {
+        "status": "PASS",
+        "required": false,
+        "reason": ""
       },
       "ros": {
         "status": "BLOCKED",
-        "reason": "未安装 ROS 2 Humble"
+        "required": false,
+        "reason": "未安装 ROS 2 Humble 或未 source 工作区（本机导出 BLOCKED，不冒充实测）"
       }
     }
   },
@@ -425,5 +432,84 @@
     },
     "imported_glb": "models/nuwa_r1_v4/br_nuwa_v4_visual.glb",
     "import_status": "br_nuwa_v4_visual.glb · 宽 × 长 × 高约 620.0 × 645.0 × 689.2 mm"
+  },
+  "web_arena_import": {
+    "source": "Nuwa-R1/src/arena.js buildArena(scene) (roof rig excluded)",
+    "export_script": "Nuwa-R1/scripts/export_arena.mjs",
+    "meshes": 101,
+    "triangles": 27426,
+    "textures": 7,
+    "models": [
+      "red_TR",
+      "red_BR",
+      "blue_TR",
+      "blue_BR"
+    ],
+    "vehicles": 4,
+    "model_nq": 60,
+    "model_nu": 32,
+    "model_ngeom": 405,
+    "model_nmesh": 325,
+    "model_ntex": 7,
+    "physics_collision": "nuwa_go2_field.xml web_v4 collision geoms, geomgroup 3, hidden by scene_option()",
+    "verification": "verified: 101 arena groups + 4x56 vehicle groups, all mesh/texture files present; nbody 144/ngeom 405/nmesh 325/ntex 7/nq 60/nu 32"
+  },
+  "full_field_planners": {
+    "video": "artifacts/demo-full-field-ramp-stairs/mj_full_field_ramp_stairs.mp4",
+    "comparison": "artifacts/demo-full-field-ramp-stairs/compare_web_vs_mujoco.jpg",
+    "overview": "artifacts/demo-full-field-ramp-stairs/mujoco_web_arena_four_cars.png",
+    "ramp": {
+      "outcome": "DONE",
+      "x": -3.5008325,
+      "y": -1.2797986,
+      "z": 0.719979,
+      "max_s": 3.98,
+      "estimate_error_m": 0.0017,
+      "trace_len": 1015,
+      "pose_source": "odometry",
+      "world": "competition"
+    },
+    "stairs": {
+      "outcome": "DONE",
+      "s": 1.36717,
+      "lift_m": 0.6,
+      "x": -3.5,
+      "y": -1.33283,
+      "z": 0.721,
+      "action_success": true,
+      "trace_len": 1363,
+      "lift_mode": "kinematic_mcu_assist_not_rigid_lift"
+    },
+    "sensors": [
+      "D455 640x480 RGB",
+      "D455 aligned depth",
+      "MID360 20Hz raycast",
+      "IMU gyro+accel",
+      "wheel encoders"
+    ],
+    "limitations": [
+      "four-car mechanism dynamics not yet articulated in MuJoCo",
+      "towers/caps/ball props not yet dynamic in MuJoCo",
+      "no visual recognition (R9 weights absent)",
+      "no full decision tree yet",
+      "actual-device parameters provisional/from zip only"
+    ]
+  },
+  "scale_verification": {
+    "audit_seeds": 200,
+    "audit_counterexamples": 0,
+    "full_field_ramp_seeds": {
+      "total": 10,
+      "done": 10
+    },
+    "full_field_stairs_seeds": {
+      "total": 10,
+      "done": 10
+    },
+    "legacy_ramp_seeds": {
+      "total": 5,
+      "done": 5
+    },
+    "summary": "artifacts/full-scale-20261228/verification_summary.json"
   }
 }

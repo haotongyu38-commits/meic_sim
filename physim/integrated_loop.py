@@ -35,6 +35,7 @@ try:  # 包内 import
     from .odometry import ProprioceptiveOdometry
     from .robot_profile import load_robot_profile
     from .sensor_extrinsics import load_sensor_extrinsics
+    from .competition import scene as competition_scene
 except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from paths import ROOT, ensure_meic_livo, resolve_meic_livo
     from mcu import VirtualMCU
@@ -43,6 +44,7 @@ except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from odometry import ProprioceptiveOdometry
     from robot_profile import load_robot_profile
     from sensor_extrinsics import load_sensor_extrinsics
+    from competition import scene as competition_scene
 
 ensure_meic_livo()
 from meic_livo.ramp import Ramp, load_route, ZERO  # noqa: E402
@@ -126,7 +128,9 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                    max_time_s: float = 48.0, pose_source: str = "odometry",
                    use_odometry: bool = None, odometry_noise: bool = True,
                    settle_after_success: bool = True, record_callback=None,
-                   record_every: int = 40) -> LoopResult:
+                   record_every: int = 40, world: str = "ramp",
+                   route_config: str = None, spawn_s: float = -0.5,
+                   scan_elevation=None) -> LoopResult:
     """跑一局坡道闭环，返回结果与（可选）逐控制帧 trace。
 
     faults:
@@ -142,20 +146,36 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
 
     rng = np.random.default_rng(seed)
     robot = load_robot_profile()
-    route = load_route(CONFIG, "up", training=True)
+    extrinsics = load_sensor_extrinsics()
+    route = load_route(Path(route_config) if route_config else CONFIG, "up", training=True)
     ctrl = Ramp(route)
-    model = mj.MjModel.from_xml_string(scene(robot))
+    sx = float(route.origin[0] + route.axes[0][0] * spawn_s)
+    sy = float(route.origin[1] + route.axes[0][1] * spawn_s)
+    start_yaw = float(route.heading)
+    start_xyz = (sx, sy, float(route.bottom[2]) + float(robot.base_z))
+    if world == "competition":
+        model = mj.MjModel.from_xml_string(competition_scene(robot, extrinsics, spawn=(sx, sy, start_yaw)))
+    else:
+        model = mj.MjModel.from_xml_string(scene(robot))
     data = mj.MjData(model)
     base_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, "base")
-    spawn_at_ramp_bottom(data, robot)
+    if world == "competition":
+        from .competition import spawn_base
+        spawn_base(data, sx, sy, start_xyz[2], start_yaw)
+    else:
+        spawn_at_ramp_bottom(data, robot)
     mj.mj_step(model, data, nstep=200)
+    if world == "competition":
+        start_xyz = (float(data.qpos[0]), float(data.qpos[1]), float(data.qpos[2]))
 
-    extrinsics = load_sensor_extrinsics()
     scan_origin = tuple(float(v) for v in extrinsics["frames"]["mid360_link"]["xyz_m"])
     if os.environ.get("MEIC_SCAN_ORIGIN_Z"):
         # 仅调试用覆盖；默认完全来自 config/sensor_extrinsics.yaml。
         scan_origin = (scan_origin[0], scan_origin[1], float(os.environ["MEIC_SCAN_ORIGIN_Z"]))
-    scanner = scanner_module().Scanner(rng, False, origin=scan_origin)
+    if scan_elevation is None:
+        scan_elevation = (-75.0, 15.0)  # mast-top MID360 sees ramp surface/top
+    scanner = scanner_module().Scanner(rng, False, origin=scan_origin, body_id=base_id,
+                                            elevation=tuple(scan_elevation) if scan_elevation else None)
     transport = SimulatedTransport(
         down_latency=float(faults.get("down_latency_s", 0.006)),
         up_latency=float(faults.get("up_latency_s", 0.006)),
@@ -168,7 +188,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     decoder = Decoder()
 
     odo = ProprioceptiveOdometry(
-        (float(SPAWN[0]), float(SPAWN[1]), float(robot.base_z)), start_yaw=0.0,
+        start_xyz, start_yaw=start_yaw,
         wheel_radius=robot.wheel_radius, modules=robot.modules,
         wheel_noise=0.004 if odometry_noise else 0.0,
         gyro_noise=0.0008 if odometry_noise else 0.0,
@@ -211,6 +231,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     ctrl_phase_before = None
     action_task = None
     last_scan_count = 0
+    last_scan_pts = None
 
     def send_command(cmd, now, note=""):
         nonlocal last_reject
@@ -287,6 +308,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             if k % SCAN_EVERY == 0:
                 pts = scanner.scan(model, data, scanner_module().Case("up"))
                 last_scan_count = int(len(pts))
+                last_scan_pts = pts
                 ctrl.terrain.observe(now, pts)
 
             if pose_source == "odometry":
@@ -448,7 +470,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             record_callback({
                 "k": k, "sim_t": float(now), "phase": ctrl.phase,
                 "ctrl_reason": ctrl.reason, "x": float(data.xpos[base_id][0]),
-                "z": float(data.xpos[base_id][2]), "base_z": float(data.qpos[2]),
+                "y": float(data.xpos[base_id][1]), "z": float(data.xpos[base_id][2]), "base_z": float(data.qpos[2]),
                 "est": [float(v) for v in odo.xyz],
                 "speed": float(np.linalg.norm(data.qvel[:3])),
                 "mcu_status": int(mcu.status), "mcu_output": tuple(float(v) for v in mcu.last_cmd),
@@ -456,6 +478,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 "ready": bool(last_ready), "action_success": bool(action_success),
                 "evidence": last_ev or {}, "outcome": outcome,
                 "link_task": int(link.task), "link_running": bool(link.running),
+                "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
                 "model": model, "data": data, "final": False,
             })
 
@@ -472,7 +495,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     if record_callback is not None:
         record_callback({
             "k": k, "sim_t": float(now), "phase": ctrl.phase, "ctrl_reason": ctrl.reason,
-            "x": float(data.xpos[base_id][0]), "z": float(data.xpos[base_id][2]),
+            "x": float(data.xpos[base_id][0]), "y": float(data.xpos[base_id][1]),
+            "z": float(data.xpos[base_id][2]),
             "base_z": float(data.qpos[2]), "est": [float(v) for v in odo.xyz],
             "speed": float(np.linalg.norm(data.qvel[:3])),
             "mcu_status": int(mcu.status), "mcu_output": tuple(float(v) for v in mcu.last_cmd),
@@ -480,6 +504,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             "ready": bool(last_ready), "action_success": bool(action_success),
             "evidence": last_ev or {}, "outcome": outcome,
             "link_task": int(link.task), "link_running": bool(link.running),
+            "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
             "model": model, "data": data, "final": True,
         })
 
@@ -502,7 +527,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     est_xyz = odo.xyz.copy()
     result = LoopResult(
         outcome=outcome, reason=failure_reason or ctrl.reason, phase=ctrl.phase,
-        x=float(truth_xyz[0]), z=float(truth_xyz[2]), base_z=float(data.qpos[2]),
+        x=float(truth_xyz[0]), y=float(truth_xyz[1]), z=float(truth_xyz[2]), base_z=float(data.qpos[2]),
+        world=world, route_config=str(route_config) if route_config else str(CONFIG),
         truth_xyz=[float(v) for v in truth_xyz],
         estimate_xyz=[float(v) for v in est_xyz],
         estimate_error_m=float(np.linalg.norm(est_xyz - truth_xyz)),

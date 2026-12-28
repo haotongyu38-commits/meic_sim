@@ -1,5 +1,78 @@
 # STATUS · 阶段记录与验收证据
 
+## 全量复核（2026-12-28）· 大规模验证据此为准
+
+- 先修了两个会让验证失真的基础设施问题：`scripts/lib.sh` 优先真实 node（此前 DSH GUI 可执行文件会
+  被当 node，JS 测试从 11s 拖到 1184s）；`Nuwa-R1/src/python_policy.js` 给 stdin 加 async EPIPE
+  保护（超时 kill 子进程后 close 偶发 EPIPE）。
+- `./scripts/verify_all.sh --run-id full-scale-20261228`：**PASS 4 / FAIL 0 / BLOCKED 4 /
+  SKIPPED 0**；logic 60（52 JS + 8 Py policy）、physics 69、meic_livo_sim 三组场景全过、
+  ui_offline 浏览器离线烟测 167.7s 通过。BLOCKED：meic_livo（PTY 被本机沙箱拒，非断言失败）、
+  vision（缺 torch/ultralytics/R9 权重）、localization（缺 kiss_icp）、ros（无 ROS 2 Humble）。
+  - 证据：`artifacts/full-scale-20261228/{test_results.json,manifest.json,replay.json,*.log}`。
+- `tools/meic_sim_audit.py . --seeds 200`：rc=0，errors={}，counterexamples=**0**
+  （`artifacts/full-scale-20261228/audit-seeds200.json`）。
+- 多 seed 闭环复核：完整原版场地上坡 **10/10 DONE**（估位误差 1.33–3.06 mm，均停在
+  x≈-3.5, y≈-1.28, z=.720）；上台阶 **10/10 DONE**（s≈1.367, lift=.600,
+  action_success=True）；旧 `full_field` 坡道 **5/5 DONE**。明细
+  `artifacts/full-scale-20261228/seed_sweep_*.json`。
+- 资产完整性：arena 101 组/27,426 tris/7 贴图，车辆 4×9 link×56 组，所有 OBJ/PNG 存在；
+  MuJoCo 模型 nbody=144, ngeom=405, nmesh=325, ntex=7, nq=60, nu=32。
+- `./scripts/sim.sh doctor`：logic PASS、physics PASS（四舵轮 nbody=10,nq=15,nu=8；
+  nuwa_v4 URDF 16 joints）；vision/ros BLOCKED 与上同。
+- 当前**未通过最终验收的仍是**：四车机构动力学（升降/伸缩/双夹爪）、动态塔块/球/道具、
+  完整决策树与 R9 识别、实车标定。本轮全量复核只证明已实现部分的回归/种子稳健性，
+  不把这些未完成项算作完成。
+
+---
+
+## 追加（2026-12-28 深夜）· 原版场馆资产 + 四台原版车进入 MuJoCo；上坡/上台阶单规划器再跑通
+
+- 用户确认口径：**原版资产 1:1 搬进 MuJoCo**、**红蓝 TR/BR 四台都做**、没有实车参数
+  （沿用 zip + 现有 provisional 外参，标未实测）、**场景/车/机构/传感器/规划器一次全做完**。
+- **场馆 1:1 资产导入**：`Nuwa-R1/scripts/export_arena.mjs` 在浏览器里实际跑
+  `arena.js buildArena(scene)`（`arena_export.html`，import map 指向同一 three 0.180），
+  仅排除 overview 时网页也不显示的 roof rig。导出 **101 个按外观分组的 OBJ、27,426 三角面、
+  7 张原版 2048/1024/768/256×896 canvas 贴图** → `models/web_arena/`；`physim/web_arena.py`
+  生成 MJCF，`models/web_arena/arena_manifest.json` 记录材质/贴图/三角面。
+  MuJoCo 中重建了网页版的 field/l1/l2 原版贴图、RED/BLUE TEAM/ROBOCON 2027 字样、
+  看台、看台灯带、场边广告/坡道/台阶；碰撞仍来自 web_v4 场地的碰撞 geom（geomgroup 3，
+  渲染时 `scene_option()` 隐藏，MID360 扫描纳入本组）。
+- **四台原版车**：`Nuwa-R1/scripts/export_web_vehicles.mjs` 导出 `red_TR / red_BR /
+  blue_TR / blue_BR`（每台 9 link、56 色网格、12k–13k tris）→ `models/web_vehicles/`。
+  `physim/competition.py` 的四台车各有 freejoint + 4 steer + 4 wheel + 碰撞 + 执行器，
+  放在 web match.js 的初始位置（红蓝 TR/BR x=±5.15/±4.35, y=+5.15 → MuJoCo y=-5.15，
+  初始朝向 +Y）。**总模型 144 bodies / 405 geoms / 325 meshes / 7 textures / nq 60 / nu 32**。
+  目前只有主车 red BR 接自己的算法和传感器；其余三台是原版外观 + 四舵轮物理待机。
+- **传感器**：D455 640×480 RGB + aligned depth，D455 在 `v1` 已接入；MID360 的安装高度从
+  `.20` 调到桅杆顶 `.82`（`.20` 在 L1 顶面以下，扫不到台阶/坡道顶面）——更新
+  `config/sensor_extrinsics.yaml`、重建 URDF 并改测试；扫描扇面 Ramp 用 -75..15°、
+  Stairs 用 -70..15°。IMU 陀螺/加速度计、轮编码器、MEIC v2 → VirtualMCU 同一链。
+- **上坡（完整场地红坡道，真实物理闭环）**：`run_integrated(world='competition',
+  route_config=config/ramp.nuwa_v4_field_red.yaml)` → **DONE**，x=-3.5008, y=-1.2798,
+  z=0.7200, max_s=3.980, estimate_error=1.70 mm, trace 1015。赛道边界/坡面/顶层全来自
+  原版场地碰撞；MID360 扫描 2600+ 点/帧；控制只用 ProprioceptiveOdometry。
+- **上台阶（完整场地红入口台阶，规划器 + 运动学 MCU lift assist）**：
+  `run_stairs(seed=7)` → **DONE**，s=1.3672/1.40, lift=0.60, x=-3.5, y=-1.3328, z=0.721,
+  action_success=True，经过 WAIT→ALIGN→APPROACH→REQUEST→CROSS→SETTLE→DONE 全相位；
+  MCU 在 s≈1.367 收到 landed/past_edge/settled 证据后 SUCCEEDED，随后 STOP→IDLE。
+  **已知限制：抬升是运动学 lift assist（沿用 stairs_sim 的语义），不是刚体升降机构动力学。**
+- **单规划器联测视频**：`artifacts/demo-full-field-ramp-stairs/mj_full_field_ramp_stairs.mp4`
+  （1280×720, 10 fps, 56.6s, 6.6MB）：原版场馆 + 四台原版车；D455 RGB+深度、MID360 俯视
+  扫描散点、HUD、上坡/上台阶两个规划器。对照图
+  `compare_web_vs_mujoco.jpg`（网页原版 vs MuJoCo 原版场馆）及 `mujoco_web_arena_four_cars.png`。
+- **新增测试**：`test_competition_scene.py`（原版场馆/四车/7 贴图/325 mesh/D455/MID360）、
+  `test_competition_planners.py`（完整场地上坡/上台阶）；physics 69 项通过，logic 60 通过。
+  上坡/上台阶结果、场景/四车/贴图/传感器、视频记录均在 artifacts 与 ACCEPTANCE。
+- **仍未完成（下一轮继续，不冒充完成）**：
+  1) 四车机构的 MuJoCo 动力学（升降/伸缩/双夹爪关节、机构扫掠、质量/限位）尚未进
+     四车场景；当前主车只有四舵轮物理 + 原版外观静态上装；
+  2) 塔块/五色石/帽子/球等动态道具未导入 MuJoCo，场地目前只还原固定场馆/看台/坡道/台阶；
+  3) 完整“自主导航 + 决策树”和 R9 视觉识别（缺权重/engine）未接；本轮验收是两个单规划器；
+  4) “完全贴近实际设备”的参数仍为 zip 模型 + 临时外参，没有实车标定。
+
+---
+
 ## 更正（2026-12-28 晚）· URDF 已导入压缩包原版场地，撤掉简陋场地版
 
 - 用户指出：不要用 `physim/competition.py` 的简化 MJCF 场地，直接用压缩包里的场地+车。

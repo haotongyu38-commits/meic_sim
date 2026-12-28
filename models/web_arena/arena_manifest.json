@@ -1,0 +1,979 @@
+{
+  "source": "Nuwa-R1-V4.zip / Nuwa-R1/src/arena.js buildArena(scene) (rig excluded)",
+  "coord": "MuJoCo x = web x, y = -web z, z = web y",
+  "groups": [
+    {
+      "name": "arena_000",
+      "file": "arena_000.obj",
+      "hex": "ffffff",
+      "map": "tex_507204bf37",
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_001",
+      "file": "arena_001.obj",
+      "hex": "ffffff",
+      "map": "tex_5da44d225a",
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_002",
+      "file": "arena_002.obj",
+      "hex": "ffffff",
+      "map": "tex_34fc24a358",
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_003",
+      "file": "arena_003.obj",
+      "hex": "ffffff",
+      "map": "tex_8fcd48db36",
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_004",
+      "file": "arena_004.obj",
+      "hex": "d89080",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 44
+    },
+    {
+      "name": "arena_005",
+      "file": "arena_005.obj",
+      "hex": "ffffff",
+      "map": "tex_66ab4c388a",
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_006",
+      "file": "arena_006.obj",
+      "hex": "69acca",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 44
+    },
+    {
+      "name": "arena_007",
+      "file": "arena_007.obj",
+      "hex": "ffffff",
+      "map": "tex_0743d5f172",
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_008",
+      "file": "arena_008.obj",
+      "hex": "443a2a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_009",
+      "file": "arena_009.obj",
+      "hex": "895006",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_010",
+      "file": "arena_010.obj",
+      "hex": "df9d23",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 1152
+    },
+    {
+      "name": "arena_011",
+      "file": "arena_011.obj",
+      "hex": "daa125",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_012",
+      "file": "arena_012.obj",
+      "hex": "fcd66d",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_013",
+      "file": "arena_013.obj",
+      "hex": "633912",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_014",
+      "file": "arena_014.obj",
+      "hex": "ffffff",
+      "map": "tex_fe73097080",
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 2
+    },
+    {
+      "name": "arena_015",
+      "file": "arena_015.obj",
+      "hex": "0d1522",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 288
+    },
+    {
+      "name": "arena_016",
+      "file": "arena_016.obj",
+      "hex": "475a74",
+      "map": null,
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 288
+    },
+    {
+      "name": "arena_017",
+      "file": "arena_017.obj",
+      "hex": "1b2839",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_018",
+      "file": "arena_018.obj",
+      "hex": "1c283a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_019",
+      "file": "arena_019.obj",
+      "hex": "223145",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 960
+    },
+    {
+      "name": "arena_020",
+      "file": "arena_020.obj",
+      "hex": "253449",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 2784
+    },
+    {
+      "name": "arena_021",
+      "file": "arena_021.obj",
+      "hex": "1e2c3e",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 480
+    },
+    {
+      "name": "arena_022",
+      "file": "arena_022.obj",
+      "hex": "182434",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 480
+    },
+    {
+      "name": "arena_023",
+      "file": "arena_023.obj",
+      "hex": "202e41",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 1056
+    },
+    {
+      "name": "arena_024",
+      "file": "arena_024.obj",
+      "hex": "243348",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 1824
+    },
+    {
+      "name": "arena_025",
+      "file": "arena_025.obj",
+      "hex": "40536c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_026",
+      "file": "arena_026.obj",
+      "hex": "212f42",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 672
+    },
+    {
+      "name": "arena_027",
+      "file": "arena_027.obj",
+      "hex": "192535",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 576
+    },
+    {
+      "name": "arena_028",
+      "file": "arena_028.obj",
+      "hex": "1e2b3d",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 672
+    },
+    {
+      "name": "arena_029",
+      "file": "arena_029.obj",
+      "hex": "233145",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 480
+    },
+    {
+      "name": "arena_030",
+      "file": "arena_030.obj",
+      "hex": "1d293b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 288
+    },
+    {
+      "name": "arena_031",
+      "file": "arena_031.obj",
+      "hex": "1b2738",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 672
+    },
+    {
+      "name": "arena_032",
+      "file": "arena_032.obj",
+      "hex": "213043",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_033",
+      "file": "arena_033.obj",
+      "hex": "1f2d40",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 672
+    },
+    {
+      "name": "arena_034",
+      "file": "arena_034.obj",
+      "hex": "233246",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 864
+    },
+    {
+      "name": "arena_035",
+      "file": "arena_035.obj",
+      "hex": "1d2a3b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_036",
+      "file": "arena_036.obj",
+      "hex": "384960",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_037",
+      "file": "arena_037.obj",
+      "hex": "172232",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_038",
+      "file": "arena_038.obj",
+      "hex": "243347",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 672
+    },
+    {
+      "name": "arena_039",
+      "file": "arena_039.obj",
+      "hex": "1c293b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_040",
+      "file": "arena_040.obj",
+      "hex": "3a4c63",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_041",
+      "file": "arena_041.obj",
+      "hex": "233247",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 576
+    },
+    {
+      "name": "arena_042",
+      "file": "arena_042.obj",
+      "hex": "223044",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 576
+    },
+    {
+      "name": "arena_043",
+      "file": "arena_043.obj",
+      "hex": "3f516a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_044",
+      "file": "arena_044.obj",
+      "hex": "1f2c3f",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_045",
+      "file": "arena_045.obj",
+      "hex": "182333",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 288
+    },
+    {
+      "name": "arena_046",
+      "file": "arena_046.obj",
+      "hex": "243449",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 576
+    },
+    {
+      "name": "arena_047",
+      "file": "arena_047.obj",
+      "hex": "1a2636",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 384
+    },
+    {
+      "name": "arena_048",
+      "file": "arena_048.obj",
+      "hex": "1d2a3c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 576
+    },
+    {
+      "name": "arena_049",
+      "file": "arena_049.obj",
+      "hex": "2e3d50",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_050",
+      "file": "arena_050.obj",
+      "hex": "192434",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_051",
+      "file": "arena_051.obj",
+      "hex": "1c293a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_052",
+      "file": "arena_052.obj",
+      "hex": "202e40",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_053",
+      "file": "arena_053.obj",
+      "hex": "212f43",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 480
+    },
+    {
+      "name": "arena_054",
+      "file": "arena_054.obj",
+      "hex": "35455a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_055",
+      "file": "arena_055.obj",
+      "hex": "1a2637",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 288
+    },
+    {
+      "name": "arena_056",
+      "file": "arena_056.obj",
+      "hex": "202d40",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_057",
+      "file": "arena_057.obj",
+      "hex": "182332",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_058",
+      "file": "arena_058.obj",
+      "hex": "1e2b3e",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_059",
+      "file": "arena_059.obj",
+      "hex": "3c4e65",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_060",
+      "file": "arena_060.obj",
+      "hex": "172332",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_061",
+      "file": "arena_061.obj",
+      "hex": "233146",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_062",
+      "file": "arena_062.obj",
+      "hex": "3e5068",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_063",
+      "file": "arena_063.obj",
+      "hex": "334357",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_064",
+      "file": "arena_064.obj",
+      "hex": "40546c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_065",
+      "file": "arena_065.obj",
+      "hex": "243247",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_066",
+      "file": "arena_066.obj",
+      "hex": "324256",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_067",
+      "file": "arena_067.obj",
+      "hex": "243448",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_068",
+      "file": "arena_068.obj",
+      "hex": "213044",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_069",
+      "file": "arena_069.obj",
+      "hex": "182433",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_070",
+      "file": "arena_070.obj",
+      "hex": "1f2c3e",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_071",
+      "file": "arena_071.obj",
+      "hex": "1c2839",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_072",
+      "file": "arena_072.obj",
+      "hex": "223144",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_073",
+      "file": "arena_073.obj",
+      "hex": "192536",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_074",
+      "file": "arena_074.obj",
+      "hex": "35465b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_075",
+      "file": "arena_075.obj",
+      "hex": "2d3c4f",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_076",
+      "file": "arena_076.obj",
+      "hex": "1e2a3b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 72
+    },
+    {
+      "name": "arena_077",
+      "file": "arena_077.obj",
+      "hex": "adb9c7",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 12
+    },
+    {
+      "name": "arena_078",
+      "file": "arena_078.obj",
+      "hex": "556277",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 12
+    },
+    {
+      "name": "arena_079",
+      "file": "arena_079.obj",
+      "hex": "f9fafc",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 12
+    },
+    {
+      "name": "arena_080",
+      "file": "arena_080.obj",
+      "hex": "8799aa",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 12
+    },
+    {
+      "name": "arena_081",
+      "file": "arena_081.obj",
+      "hex": "53647a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 12
+    },
+    {
+      "name": "arena_082",
+      "file": "arena_082.obj",
+      "hex": "ff364d",
+      "map": null,
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 84
+    },
+    {
+      "name": "arena_083",
+      "file": "arena_083.obj",
+      "hex": "ffadb7",
+      "map": null,
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 36
+    },
+    {
+      "name": "arena_084",
+      "file": "arena_084.obj",
+      "hex": "42526a",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 480
+    },
+    {
+      "name": "arena_085",
+      "file": "arena_085.obj",
+      "hex": "7f8d9b",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 144
+    },
+    {
+      "name": "arena_086",
+      "file": "arena_086.obj",
+      "hex": "74899c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 144
+    },
+    {
+      "name": "arena_087",
+      "file": "arena_087.obj",
+      "hex": "ff2446",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 24
+    },
+    {
+      "name": "arena_088",
+      "file": "arena_088.obj",
+      "hex": "edeff4",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 48
+    },
+    {
+      "name": "arena_089",
+      "file": "arena_089.obj",
+      "hex": "607086",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 48
+    },
+    {
+      "name": "arena_090",
+      "file": "arena_090.obj",
+      "hex": "623f2c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 192
+    },
+    {
+      "name": "arena_091",
+      "file": "arena_091.obj",
+      "hex": "73859c",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 24
+    },
+    {
+      "name": "arena_092",
+      "file": "arena_092.obj",
+      "hex": "ffad35",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 24
+    },
+    {
+      "name": "arena_093",
+      "file": "arena_093.obj",
+      "hex": "ffffff",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 96
+    },
+    {
+      "name": "arena_094",
+      "file": "arena_094.obj",
+      "hex": "efb9a7",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 36
+    },
+    {
+      "name": "arena_095",
+      "file": "arena_095.obj",
+      "hex": "fff4ed",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 72
+    },
+    {
+      "name": "arena_096",
+      "file": "arena_096.obj",
+      "hex": "298aff",
+      "map": null,
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 84
+    },
+    {
+      "name": "arena_097",
+      "file": "arena_097.obj",
+      "hex": "9acdff",
+      "map": null,
+      "basic": true,
+      "materialType": "MeshBasicMaterial",
+      "tris": 36
+    },
+    {
+      "name": "arena_098",
+      "file": "arena_098.obj",
+      "hex": "1371ff",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 24
+    },
+    {
+      "name": "arena_099",
+      "file": "arena_099.obj",
+      "hex": "299ffe",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 24
+    },
+    {
+      "name": "arena_100",
+      "file": "arena_100.obj",
+      "hex": "93d2e1",
+      "map": null,
+      "basic": false,
+      "materialType": "MeshStandardMaterial",
+      "tris": 36
+    }
+  ],
+  "textures": {
+    "tex_507204bf37": {
+      "file": "textures/tex_507204bf37.png",
+      "width": 2048,
+      "height": 2048,
+      "flipY": true,
+      "key": "tex_507204bf37",
+      "id": "507204bf-378a-4f22-8673-9ecefdefe5af"
+    },
+    "tex_5da44d225a": {
+      "file": "textures/tex_5da44d225a.png",
+      "width": 2048,
+      "height": 2048,
+      "flipY": true,
+      "key": "tex_5da44d225a",
+      "id": "5da44d22-5a86-4e40-a9cc-16efc58366a3"
+    },
+    "tex_34fc24a358": {
+      "file": "textures/tex_34fc24a358.png",
+      "width": 1024,
+      "height": 1024,
+      "flipY": true,
+      "key": "tex_34fc24a358",
+      "id": "34fc24a3-58dd-40f3-8b2e-aa2b9d31f920"
+    },
+    "tex_8fcd48db36": {
+      "file": "textures/tex_8fcd48db36.png",
+      "width": 768,
+      "height": 768,
+      "flipY": true,
+      "key": "tex_8fcd48db36",
+      "id": "8fcd48db-3642-4976-b836-38e13f45d685"
+    },
+    "tex_66ab4c388a": {
+      "file": "textures/tex_66ab4c388a.png",
+      "width": 256,
+      "height": 896,
+      "flipY": true,
+      "key": "tex_66ab4c388a",
+      "id": "66ab4c38-8ae5-4085-a704-9a9051755226"
+    },
+    "tex_0743d5f172": {
+      "file": "textures/tex_0743d5f172.png",
+      "width": 256,
+      "height": 896,
+      "flipY": true,
+      "key": "tex_0743d5f172",
+      "id": "0743d5f1-72dd-480d-a926-d8974c5c55c1"
+    },
+    "tex_fe73097080": {
+      "file": "textures/tex_fe73097080.png",
+      "width": 2048,
+      "height": 128,
+      "flipY": true,
+      "key": "tex_fe73097080",
+      "id": "fe730970-80c8-4ac7-af77-e357074074cf"
+    }
+  },
+  "stats": {
+    "meshes": 101,
+    "triangles": 27426,
+    "textures": 7,
+    "rigSkippedTris": 766
+  }
+}

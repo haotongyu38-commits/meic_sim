@@ -1,0 +1,43 @@
+{
+  "video": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/demo-full-field-ramp-stairs/mj_full_field_ramp_stairs.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 10,
+  "seconds": 56.6,
+  "frames": 566,
+  "wall_seconds": 180.72,
+  "ramp": {
+    "outcome": "DONE",
+    "reason": "",
+    "phase": "DONE",
+    "x": -3.5008324967375133,
+    "y": -1.279798624575623,
+    "z": 0.7199790255792494,
+    "max_s": 3.98001934124901,
+    "estimate_error_m": 0.0017002714176944317,
+    "trace_len": 1015,
+    "pose_source": "odometry"
+  },
+  "stairs": {
+    "outcome": "DONE",
+    "reason": "",
+    "phase": "DONE",
+    "x": -3.5,
+    "y": -1.3328325000000647,
+    "z": 0.721,
+    "s": 1.3671674999999355,
+    "lift": 0.6,
+    "max_s": 1.3671674999999355,
+    "action_success": true,
+    "trace_len": 1363,
+    "lift_mode": "kinematic_mcu_assist_not_rigid_lift"
+  },
+  "sensors": [
+    "D455 640x480 RGB",
+    "D455 aligned depth",
+    "MID360 20Hz raycast",
+    "IMU gyro+accel",
+    "wheel encoders"
+  ],
+  "note": "Ramp is rigid-body MuJoCo closed loop; stairs uses kinematic MCU lift assist (not rigid lift mechanism); no visual recognition; not full decision tree yet"
+}

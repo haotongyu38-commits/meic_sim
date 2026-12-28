@@ -18,7 +18,7 @@ frames:
     label: "D455 front optical frame: x right, y down, z forward (+body x)"
   mid360_link:
     parent: base_link
-    xyz_m: [0.255, 0.0, 0.20]      # 顶置雷达，沿用坡道闭环实测可稳定 DONE 的扫描原点
+    xyz_m: [0.255, 0.0, 0.82]      # 顶置雷达：升举桅杆顶部（provisional；原 .20 在台阶下看不到 L1 顶面）
     rpy_rad: [0.0, 0.0, 0.0]
     label: "MID360 provisional"
 cameras:
@@ -55,7 +55,7 @@ lidar:
   model: MID360
   hz: 20
   range_m: [0.3, 40.0]
-  scan_origin_in_base_m: [0.255, 0.0, 0.20]
+  scan_origin_in_base_m: [0.255, 0.0, 0.82]
 imu:
   frame: imu_link
   hz: 200

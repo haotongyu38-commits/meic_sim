@@ -13,13 +13,15 @@ meic_find_node() {
   if [ -n "${MEIC_NODE:-}" ] && [ -x "$MEIC_NODE" ]; then echo "$MEIC_NODE"; return 0; fi
   c="$(command -v node 2>/dev/null || true)"
   if [ -n "$c" ] && [ -x "$c" ]; then echo "$c"; return 0; fi
-  if [ -n "${DSH_NODE_EXECUTABLE:-}" ] && [ -x "$DSH_NODE_EXECUTABLE" ]; then echo "$DSH_NODE_EXECUTABLE"; return 0; fi
+  # Prefer a real node binary over the GUI executable: using the DSH Electron
+  # binary as node works but is extremely slow for `node --test` runs.
   for c in \
     "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node" \
     "$HOME"/.nvm/versions/node/*/bin/node \
     /opt/homebrew/bin/node /usr/local/bin/node; do
     if [ -x "$c" ]; then echo "$c"; return 0; fi
   done
+  if [ -n "${DSH_NODE_EXECUTABLE:-}" ] && [ -x "$DSH_NODE_EXECUTABLE" ]; then echo "$DSH_NODE_EXECUTABLE"; return 0; fi
   return 1
 }
 

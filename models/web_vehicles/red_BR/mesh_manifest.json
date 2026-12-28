@@ -1,0 +1,323 @@
+{
+  "source": "Nuwa-R1-V4.zip vehicle.js",
+  "side": "red",
+  "role": "BR",
+  "links": {
+    "base_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/base_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 2193
+        },
+        {
+          "mesh": "red_BR/base_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 1552
+        },
+        {
+          "mesh": "red_BR/base_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 904
+        },
+        {
+          "mesh": "red_BR/base_link_f3f7fd.obj",
+          "color_hex": "f3f7fd",
+          "triangles": 835
+        },
+        {
+          "mesh": "red_BR/base_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 768
+        },
+        {
+          "mesh": "red_BR/base_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 480
+        },
+        {
+          "mesh": "red_BR/base_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 368
+        },
+        {
+          "mesh": "red_BR/base_link_daffff.obj",
+          "color_hex": "daffff",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/base_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/base_link_2c679d.obj",
+          "color_hex": "2c679d",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/base_link_ff412a.obj",
+          "color_hex": "ff412a",
+          "triangles": 72
+        },
+        {
+          "mesh": "red_BR/base_link_f02020.obj",
+          "color_hex": "f02020",
+          "triangles": 72
+        }
+      ]
+    },
+    "steer_front_left_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/steer_front_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 120
+        },
+        {
+          "mesh": "red_BR/steer_front_left_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/steer_front_left_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 32
+        },
+        {
+          "mesh": "red_BR/steer_front_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_front_left_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/wheel_front_left_link_26303a.obj",
+          "color_hex": "26303a",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/wheel_front_left_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_front_right_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/steer_front_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 120
+        },
+        {
+          "mesh": "red_BR/steer_front_right_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/steer_front_right_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 32
+        },
+        {
+          "mesh": "red_BR/steer_front_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_front_right_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/wheel_front_right_link_26303a.obj",
+          "color_hex": "26303a",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/wheel_front_right_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_rear_left_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/steer_rear_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 120
+        },
+        {
+          "mesh": "red_BR/steer_rear_left_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/steer_rear_left_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 32
+        },
+        {
+          "mesh": "red_BR/steer_rear_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_rear_left_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/wheel_rear_left_link_26303a.obj",
+          "color_hex": "26303a",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/wheel_rear_left_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 96
+        }
+      ]
+    },
+    "steer_rear_right_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/steer_rear_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 120
+        },
+        {
+          "mesh": "red_BR/steer_rear_right_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/steer_rear_right_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 32
+        },
+        {
+          "mesh": "red_BR/steer_rear_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 24
+        }
+      ]
+    },
+    "wheel_rear_right_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/wheel_rear_right_link_26303a.obj",
+          "color_hex": "26303a",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 192
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/wheel_rear_right_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 96
+        }
+      ]
+    }
+  }
+}

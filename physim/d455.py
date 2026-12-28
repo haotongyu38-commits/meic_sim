@@ -27,12 +27,15 @@ def render_d455(model, data, *, width: int = 640, height: int = 480, ext=None):
     ext = ext or load_sensor_extrinsics()
     name, c = camera_config_for(width, height, ext)
     renderer = mj.Renderer(model, height=int(height), width=int(width))
+    # group 3 is the collision-only field when the web arena is loaded -> do not draw it
+    opt = mj.MjvOption()
+    opt.geomgroup[3] = 0
     try:
-        renderer.update_scene(data, camera=c.get("mujoco_camera", "d455_color"))
+        renderer.update_scene(data, camera=c.get("mujoco_camera", "d455_color"), scene_option=opt)
         rgb = renderer.render().copy()
         renderer.enable_depth_rendering()
         # update_scene again after mode switch (MuJoCo renderer state)
-        renderer.update_scene(data, camera=c.get("mujoco_camera", "d455_color"))
+        renderer.update_scene(data, camera=c.get("mujoco_camera", "d455_color"), scene_option=opt)
         depth = np.asarray(renderer.render(), dtype=np.float32).copy()
     finally:
         try:

@@ -1,0 +1,47 @@
+[
+  {
+    "seed": 0,
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.9685,
+    "z": 0.735,
+    "err_mm": 12.74,
+    "trace": 1016
+  },
+  {
+    "seed": 1,
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.9685,
+    "z": 0.735,
+    "err_mm": 12.79,
+    "trace": 1016
+  },
+  {
+    "seed": 2,
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.969,
+    "z": 0.735,
+    "err_mm": 12.37,
+    "trace": 1016
+  },
+  {
+    "seed": 3,
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.9699,
+    "z": 0.735,
+    "err_mm": 11.6,
+    "trace": 1016
+  },
+  {
+    "seed": 4,
+    "outcome": "DONE",
+    "reason": "",
+    "x": 3.9688,
+    "z": 0.735,
+    "err_mm": 12.6,
+    "trace": 1016
+  }
+]
