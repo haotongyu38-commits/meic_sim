@@ -1,5 +1,7 @@
 # 女娲补天 BR 仿真平台（meic_sim）
 
+> [BR 传感器采集、FAST-LIVO 参数、RViz 回放和扩展串口](docs/BR_STREAM.md) · [接触仿真与坡道测试](docs/BR_CONTACT_REWORK.md)
+
 在保留 Nuwa-R1 逻辑层与 Three.js 可视化的前提下，提供随机残局、状态保存/恢复、
 同题算法对比，以及 **MuJoCo + MEIC v2 虚拟 MCU + 四舵轮参数化 BR** 的物理/感知闭环。
 

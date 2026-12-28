@@ -78,7 +78,7 @@ def _groups():
                          "physim.tests.test_route_decision",
                          "physim.tests.test_competition_grasp", "physim.tests.test_v4_score",
                          "physim.tests.test_camera_perception", "physim.tests.test_pb2025_nav",
-                         "physim.tests.test_nvwa_b132_bridge", "physim.tests.test_repair_evidence"],
+                         "physim.tests.test_nvwa_b132_bridge", "physim.tests.test_repair_evidence", "physim.tests.test_br_stream", "physim.tests.test_tools"],
                  "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5},
             ],
         },

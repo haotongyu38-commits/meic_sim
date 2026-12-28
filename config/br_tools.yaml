@@ -1,0 +1,13 @@
+schema: meic_sim.tools.v1
+urdf: ../robots/br_nuwa_v4.urdf
+# 0 is direct handling at TCP. Slots 1 and 2 require a modeled storage mechanism.
+slots: [0]
+tools:
+  1:
+    tcp: tcp_link
+    joints: [lift_joint, reach_joint, wrist_joint, jaw_left_joint, jaw_right_joint]
+    objects: [block350, top200, ball]
+    flip: [top200]
+climbing:
+  joints: [climb_left_joint, climb_right_joint, climb_left_wheel_joint, climb_right_wheel_joint]
+  verified: false

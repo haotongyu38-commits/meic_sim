@@ -43,8 +43,8 @@ class DebugView(Node):
         super().__init__("debug_view")
         defaults = {
             "field": "", "rgb_topic": "/camera/front/color/image_raw", "map_frame": "map",
-            "x_min": -5.0, "y_min": -4.0, "resolution": 0.05,
-            "z_edges": [0.04, 0.20, 0.35, 0.70, 1.05, 1.45],
+            "x_min": -5.6, "y_min": -5.6, "resolution": 0.05,
+            "z_edges": [0.04, 0.20, 0.35, 0.70, 1.05, 1.45, 2.10],
             "allow_capture": False, "allow_calibration": False, "viewer_hz": 30.0,
         }
         p = {key: self.declare_parameter(key, value).value for key, value in defaults.items()}
