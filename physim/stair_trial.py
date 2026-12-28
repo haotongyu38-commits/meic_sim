@@ -11,7 +11,7 @@ from .web_arena import collision_only_field_xml
 from .contact_stairs import STAIRS, wheel_support
 
 
-def compile_model(payload=0., friction=.85):
+def compile_model(payload=0., friction=.85, *, suspension=False):
     src=ET.parse(URDF).getroot()
     src.insert(0,ET.fromstring('<link name="world"/>'))
     src.append(ET.fromstring('<joint name="root" type="floating"><parent link="world"/><child link="base_link"/></joint>'))
@@ -45,6 +45,11 @@ def compile_model(payload=0., friction=.85):
         else:
             ET.SubElement(acts,'position',joint=n,name=n,kp='55000' if jack else '500',
                           kv='680' if jack else '10')
+    if suspension:
+        for b in base.iter("body"):
+            if b.get("name","").startswith("steer_"):
+                ET.SubElement(b,"joint",type="slide",axis="0 0 1",name="spring_"+b.get("name"),
+                              range="-.018 .018",limited="true",stiffness="10000",springref="-.0115",damping="325")
     return mj.MjModel.from_xml_string(ET.tostring(root,encoding='unicode'))
 
 
@@ -58,10 +63,11 @@ def sequence(risers):
     level=0.
     s=-.37
     yield 'settle',s,current.copy()
-    for cross,group in sorted(events.items()):
+    for event_index,(cross,group) in enumerate(sorted(events.items())):
         level=max(level,max(group.values()))
         down=HOME+.055+level-current
-        yield 'raise',s,down
+        if event_index==0:
+            yield 'raise',s,down
         s=cross-.085
         yield 'approach',s,down
         up=down.copy()
@@ -91,7 +97,7 @@ def run(section='entry',payload=0.,friction=.85,offset=0.,yaw=0.,observer=None):
     last=-.37
     peak=0.
     lowest=12
-    max_force=max_speed=max_torque=max_offset=0.
+    max_force=max_speed=max_torque=max_offset=max_spin=0.
     trace=[]
     landings=0
     wheel_set=set(ids)
@@ -102,7 +108,7 @@ def run(section='entry',payload=0.,friction=.85,offset=0.,yaw=0.,observer=None):
                     total_kg=float(m.body_subtreemass[m.body('base_link').id]),time_s=round(d.time,4),
                     max_tilt_deg=float(peak),min_loaded_wheels=int(lowest),
                     peak_slide_N=float(max_force),peak_slide_mps=float(max_speed),
-                    peak_wheel_Nm=float(max_torque),max_lateral_m=float(max_offset),
+                    peak_wheel_Nm=float(max_torque),peak_wheel_rad_s=float(max_spin),max_lateral_m=float(max_offset),
                     handovers=landings,final_loads_N=loads.tolist(),
                     final_base_xyz=d.qpos[:3].tolist(),trace=trace)
 
@@ -110,12 +116,17 @@ def run(section='entry',payload=0.,friction=.85,offset=0.,yaw=0.,observer=None):
         distance=s-last
         if targets.max()>STROKE or targets.min()<0:
             return result('unreachable')
-        duration=max(.24,abs(distance)*1.5/.11,max(abs(targets-prev))*1.5/.20)
+        stroke=max(abs(targets-prev))
+        duration=max(.16,abs(distance)*1.5/.175,math.sqrt(6*abs(distance)/.65),
+                     stroke/.198+.12 if stroke else 0.)
         if phase=='park':
-            duration+=.5
-        for k in range(math.ceil((duration+(.85 if phase=='park' else .22))/dt)):
+            duration+=.18
+        for k in range(math.ceil((duration+(.68 if phase=='park' else .085))/dt)):
             t=min(1.,k*dt/duration)
-            d.ctrl[slides]=np.repeat(prev+(targets-prev)*(t*t*(3-2*t)),2)
+            ramp=min(.12,duration/2)
+            u=min(t,1.-t)*duration
+            progress=(u*u/(2*ramp) if u<ramp else u-ramp/2)/(duration-ramp)
+            d.ctrl[slides]=np.repeat(prev+(targets-prev)*(progress if t<=.5 else 1.-progress),2)
             d.ctrl[wheels]=distance*6*t*(1-t)/duration/R
             mj.mj_step(m,d)
             loads,z=wheel_support(m,d,ids)
@@ -128,11 +139,12 @@ def run(section='entry',payload=0.,friction=.85,offset=0.,yaw=0.,observer=None):
                 max_force=max(max_force,max(abs(d.actuator_force[slides])))
                 max_speed=max(max_speed,max(abs(d.actuator_velocity[slides])))
                 max_torque=max(max_torque,max(abs(d.actuator_force[wheels])))
+                max_spin=max(max_spin,max(abs(d.actuator_velocity[wheels])))
                 if count<4:
                     return result('lost_support')
                 if tilt>4 or max_offset>.045 or abs(d.qpos[1]-y-last)>abs(distance)+.03:
                     return result('pose_limit')
-                if max_force>500 or max_torque>6 or max_speed>.25:
+                if max_force>500 or max_torque>6 or max_speed>.25 or max_spin>6:
                     return result('actuator_limit')
                 if any(a not in wheel_set and b not in wheel_set for a,b in d.contact.geom):
                     return result('non_wheel_contact')
@@ -142,7 +154,13 @@ def run(section='entry',payload=0.,friction=.85,offset=0.,yaw=0.,observer=None):
                 zero_time=zero_time+dt if at_top and stopped else 0.
             if observer and k%15==0:
                 observer(m,d,phase,loads,z)
-        if phase in ('land','raise'):
+        # Verify load transfer before the next translation. A compressed
+        # or stuck carriage must not be dragged across the riser.
+        if phase=='unload':
+            lifted=np.repeat(targets<prev,2)
+            if not (np.all(loads[:8][lifted]<1.) and np.all(loads[:8][~lifted]>5.)):
+                return result('unload_failed')
+        if phase in ('land','raise','approach','clear'):
             if not np.all(loads[:8]>5.):
                 return result('incomplete_transfer')
             if phase=='land':

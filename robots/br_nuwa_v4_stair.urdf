@@ -149,9 +149,9 @@
       <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
     </inertial>
     <collision>
-      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <origin xyz="0 0 .028" rpy="0 0 0" />
       <geometry>
-        <box size="0.060000 0.060000 0.100000" />
+        <box size=".078 .092 .080" />
       </geometry>
     </collision>
     <visual>
@@ -266,9 +266,9 @@
       <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
     </inertial>
     <collision>
-      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <origin xyz="0 0 .028" rpy="0 0 0" />
       <geometry>
-        <box size="0.060000 0.060000 0.100000" />
+        <box size=".078 .092 .080" />
       </geometry>
     </collision>
     <visual>
@@ -383,9 +383,9 @@
       <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
     </inertial>
     <collision>
-      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <origin xyz="0 0 .028" rpy="0 0 0" />
       <geometry>
-        <box size="0.060000 0.060000 0.100000" />
+        <box size=".078 .092 .080" />
       </geometry>
     </collision>
     <visual>
@@ -500,9 +500,9 @@
       <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
     </inertial>
     <collision>
-      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <origin xyz="0 0 .028" rpy="0 0 0" />
       <geometry>
-        <box size="0.060000 0.060000 0.100000" />
+        <box size=".078 .092 .080" />
       </geometry>
     </collision>
     <visual>
@@ -816,42 +816,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -897,7 +923,7 @@
   <joint name="jack_0_l_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_0_l_guide_link" />
-    <origin xyz="0.225 0.334 0" />
+    <origin xyz="0.225 0.326 0" />
   </joint>
   <link name="jack_0_l_link">
     <inertial>
@@ -945,16 +971,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -969,26 +995,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_0_l_wheel_joint" type="continuous">
     <parent link="jack_0_l_link" />
     <child link="jack_0_l_wheel_link" />
-    <origin xyz="0 0.052 0" />
+    <origin xyz="0 0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -999,42 +1025,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1080,7 +1132,7 @@
   <joint name="jack_0_r_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_0_r_guide_link" />
-    <origin xyz="0.225 -0.334 0" />
+    <origin xyz="0.225 -0.326 0" />
   </joint>
   <link name="jack_0_r_link">
     <inertial>
@@ -1128,16 +1180,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -1152,26 +1204,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_0_r_wheel_joint" type="continuous">
     <parent link="jack_0_r_link" />
     <child link="jack_0_r_wheel_link" />
-    <origin xyz="0 -0.052 0" />
+    <origin xyz="0 -0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -1182,42 +1234,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1263,7 +1341,7 @@
   <joint name="jack_1_l_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_1_l_guide_link" />
-    <origin xyz="0.075 0.334 0" />
+    <origin xyz="0.075 0.326 0" />
   </joint>
   <link name="jack_1_l_link">
     <inertial>
@@ -1311,16 +1389,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -1335,26 +1413,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_1_l_wheel_joint" type="continuous">
     <parent link="jack_1_l_link" />
     <child link="jack_1_l_wheel_link" />
-    <origin xyz="0 0.052 0" />
+    <origin xyz="0 0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -1365,42 +1443,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1446,7 +1550,7 @@
   <joint name="jack_1_r_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_1_r_guide_link" />
-    <origin xyz="0.075 -0.334 0" />
+    <origin xyz="0.075 -0.326 0" />
   </joint>
   <link name="jack_1_r_link">
     <inertial>
@@ -1494,16 +1598,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -1518,26 +1622,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_1_r_wheel_joint" type="continuous">
     <parent link="jack_1_r_link" />
     <child link="jack_1_r_wheel_link" />
-    <origin xyz="0 -0.052 0" />
+    <origin xyz="0 -0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -1548,42 +1652,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1629,7 +1759,7 @@
   <joint name="jack_2_l_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_2_l_guide_link" />
-    <origin xyz="-0.075 0.334 0" />
+    <origin xyz="-0.075 0.326 0" />
   </joint>
   <link name="jack_2_l_link">
     <inertial>
@@ -1677,16 +1807,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -1701,26 +1831,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_2_l_wheel_joint" type="continuous">
     <parent link="jack_2_l_link" />
     <child link="jack_2_l_wheel_link" />
-    <origin xyz="0 0.052 0" />
+    <origin xyz="0 0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -1731,42 +1861,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1812,7 +1968,7 @@
   <joint name="jack_2_r_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_2_r_guide_link" />
-    <origin xyz="-0.075 -0.334 0" />
+    <origin xyz="-0.075 -0.326 0" />
   </joint>
   <link name="jack_2_r_link">
     <inertial>
@@ -1860,16 +2016,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -1884,26 +2040,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_2_r_wheel_joint" type="continuous">
     <parent link="jack_2_r_link" />
     <child link="jack_2_r_wheel_link" />
-    <origin xyz="0 -0.052 0" />
+    <origin xyz="0 -0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -1914,42 +2070,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 -0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -1995,7 +2177,7 @@
   <joint name="jack_3_l_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_3_l_guide_link" />
-    <origin xyz="-0.225 0.334 0" />
+    <origin xyz="-0.225 0.326 0" />
   </joint>
   <link name="jack_3_l_link">
     <inertial>
@@ -2043,16 +2225,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.032 0" rpy="0 0 0" />
+      <origin xyz="0 0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -2067,26 +2249,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_3_l_wheel_joint" type="continuous">
     <parent link="jack_3_l_link" />
     <child link="jack_3_l_wheel_link" />
-    <origin xyz="0 0.052 0" />
+    <origin xyz="0 0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>
@@ -2097,42 +2279,68 @@
       <inertia ixx="0.003" iyy="0.003" izz="0.001" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 0.027 0.05" rpy="0 0 0" />
+      <origin xyz="0 0.046 0.094" rpy="0 0 0" />
       <geometry>
-        <box size="0.108 0.026 0.08" />
+        <box size="0.108 0.024 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.036 0.115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.044 0.02" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.015 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.108 0.002 0.056" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="-0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
       <origin xyz="0.043 0 0.085" rpy="0 0 0" />
       <geometry>
-        <box size="0.016 0.036 0.15" />
+        <box size="0.016 0.03 0.15" />
       </geometry>
     </collision>
     <visual>
@@ -2178,7 +2386,7 @@
   <joint name="jack_3_r_guide_joint" type="fixed">
     <parent link="base_link" />
     <child link="jack_3_r_guide_link" />
-    <origin xyz="-0.225 -0.334 0" />
+    <origin xyz="-0.225 -0.326 0" />
   </joint>
   <link name="jack_3_r_link">
     <inertial>
@@ -2226,16 +2434,16 @@
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
       <material name="jack_mount" />
     </visual>
     <collision>
-      <origin xyz="0 -0.032 0" rpy="0 0 0" />
+      <origin xyz="0 -0.0215 0" rpy="0 0 0" />
       <geometry>
-        <box size="0.024 0.04 0.024" />
+        <box size="0.024 0.019 0.024" />
       </geometry>
     </collision>
   </link>
@@ -2250,26 +2458,26 @@
     <inertial>
       <origin xyz="0 0 0" />
       <mass value="0.5" />
-      <inertia ixx="0.00031" iyy="0.00051" izz="0.00031" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="0.0002733" iyy="0.00050625" izz="0.0002733" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
       <material name="jack_tire" />
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
       <geometry>
-        <cylinder radius="0.045" length="0.034" />
+        <cylinder radius="0.045" length="0.022" />
       </geometry>
     </collision>
   </link>
   <joint name="jack_3_r_wheel_joint" type="continuous">
     <parent link="jack_3_r_link" />
     <child link="jack_3_r_wheel_link" />
-    <origin xyz="0 -0.052 0" />
+    <origin xyz="0 -0.031 0" />
     <axis xyz="0 1 0" />
     <limit effort="6" velocity="6" />
   </joint>

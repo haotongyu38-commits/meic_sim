@@ -28,6 +28,16 @@ class StairGearTest(unittest.TestCase):
             np.testing.assert_allclose(j.range,[0,STROKE])
             np.testing.assert_allclose(model.jnt_actfrcrange[j.id],[-500,500])
 
+    def test_roller_envelope(self):
+        m=compile_model()
+        d=mj.MjData(m)
+        mj.mj_forward(m,d)
+        for n in NAMES:
+            g=int(m.body(n+'_wheel_link').geomadr[0])
+            self.assertAlmostEqual(abs(d.geom_xpos[g,1])+m.geom_size[g,1],.368)
+            self.assertAlmostEqual(m.geom_size[g,0],.045)
+        self.assertEqual(m.njnt-1,29)
+
     def test_clearance(self):
         m=compile_model()
         d=mj.MjData(m)
@@ -54,5 +64,23 @@ class StairGearTest(unittest.TestCase):
             self.assertTrue(report['success'],report['reason'])
             self.assertGreaterEqual(report['min_loaded_wheels'],4)
             self.assertEqual(report['handovers'],handoffs)
+            self.assertLess(report['time_s'],39 if section=='entry' else 22)
+            self.assertLessEqual(report['peak_wheel_rad_s'],6.)
+            self.assertLessEqual(report['peak_slide_mps'],.25)
             self.assertLess(report['max_tilt_deg'],2.)
             self.assertGreater(min(report['final_loads_N'][8:]),5.)
+
+    def test_sprint(self):
+        from physim.sprint import sprint
+        def inspect(m,d,*args):
+            self.assertFalse(d.qfrc_applied.any())
+            self.assertFalse(d.xfrc_applied.any())
+            self.assertEqual(m.njnt,34)
+        for mass,mu in [(0,.85),(4,.75)]:
+            r=sprint(mass,mu,observer=inspect)
+            self.assertTrue(r['pass_5s'],r['reason'])
+            self.assertLess(r['time_s'],5.)
+            self.assertGreater(r['min_N'],5.)
+            self.assertGreaterEqual(r['min_gap_m'],.130)
+            self.assertLess(r['final_xyz'][1],-1.13)
+        self.assertEqual(sprint(offset=.015)['reason'],'limit')

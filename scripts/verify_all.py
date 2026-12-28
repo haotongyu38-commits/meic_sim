@@ -86,7 +86,7 @@ def _groups():
             "name": "stair_gear", "required": False,
             "commands": [{"label": "urdf_carriage_contact",
                           "cmd": [PY, "-m", "unittest", "physim.tests.test_stair_gear"],
-                          "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 3}],
+                          "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5}],
         },
         {
             "name": "stairs_contact", "required": False,

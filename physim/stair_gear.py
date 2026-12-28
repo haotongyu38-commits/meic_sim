@@ -11,6 +11,9 @@ NAMES = tuple(f'jack_{i}_{side}' for i in range(4) for side in ('l','r'))
 R = .045
 HOME = .121-.03-R
 STROKE = .45
+GUIDE_Y = .326
+WHEEL_Y = .357
+WIDTH = .022
 
 
 def vec(*v):
@@ -53,6 +56,11 @@ def body(root,name,parent,xyz,kind,mass,com,inertia):
 def generate(path=URDF):
     root=ET.parse(SOURCE).getroot()
     root.set('name','br_nuwa_v4_stair')
+    # Bound all four OBJ parts of each steering fork in its axle frame.
+    for link in root.findall("link"):
+        if link.get("name").startswith("steer_"):
+            link.find("collision/origin").set("xyz","0 0 .028")
+            link.find("collision/geometry/box").set("size",".078 .092 .080")
     for e in list(root):
         if e.get('name','').startswith('climb_'):
             root.remove(e)
@@ -61,12 +69,14 @@ def generate(path=URDF):
         ET.SubElement(ET.SubElement(root,'material',name=name),'color',rgba=color)
     for i,name in enumerate(NAMES):
         side=1 if i%2==0 else -1
-        mount=body(root,name+'_guide','base_link',(AXLES[i//2],side*.334,0),'fixed',
+        mount=body(root,name+'_guide','base_link',(AXLES[i//2],side*GUIDE_Y,0),'fixed',
                    .85,(0,0,.085),(.003,.003,.001))
         # Two cheeks surround a through-running screw/rail cassette.
-        solid(mount,(0,-side*.027,.05),(.108,.026,.08),'jack_mount')
+        solid(mount,(0,-side*.046,.094),(.108,.024,.022),'jack_mount')
+        solid(mount,(0,-side*.036,.115),(.108,.044,.020),'jack_mount')
+        solid(mount,(0,-side*.015,.077),(.108,.002,.056),'jack_mount')
         for sign in (-1,1):
-            solid(mount,(sign*.043,0,.085),(.016,.036,.15),'jack_mount')
+            solid(mount,(sign*.043,0,.085),(.016,.030,.15),'jack_mount')
         # Nut housing around the vertical screw. Clearance for the translating shaft.
         for sign in (-1,1):
             solid(mount,(.016+sign*.014,0,.08),(.008,.028,.042),'jack_mount')
@@ -81,10 +91,10 @@ def generate(path=URDF):
             ET.SubElement(ET.SubElement(part,'geometry'),'cylinder',radius='.008',length='.632')
             if tag=='visual':
                 ET.SubElement(part,'material',name='jack_screw')
-        solid(ram,(0,side*.032,0),(.024,.04,.024),'jack_mount')
-        wheel=body(root,name+'_wheel',name+'_link',(0,side*.052,0),'continuous',
-                   .5,(0,0,0),(.00031,.00051,.00031))
-        solid(wheel,(0,0,0),(R,.034),'jack_tire')
+        solid(ram,(0,side*.0215,0),(.024,.019,.024),'jack_mount')
+        wheel=body(root,name+'_wheel',name+'_link',(0,side*(WHEEL_Y-GUIDE_Y),0),'continuous',
+                   .5,(0,0,0),(.0002733,.00050625,.0002733))
+        solid(wheel,(0,0,0),(R,WIDTH),'jack_tire')
     ET.indent(root)
     ET.ElementTree(root).write(path,encoding='utf-8',xml_declaration=True)
 
