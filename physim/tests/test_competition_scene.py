@@ -24,18 +24,18 @@ class CompetitionSceneTest(unittest.TestCase):
     def test_full_field_geometry_and_real_mesh_robot_are_in_one_model(self):
         m = self.m
         # original web arena (101 material groups / 27k tris) + 4 original vehicles (4x15 qpos)
-        self.assertGreaterEqual(m.nbody, 140)
-        self.assertGreaterEqual(m.ngeom, 400)
-        self.assertEqual(m.nq, 60)       # 4 x (freejoint 7 + 4 steer + 4 wheel)
-        self.assertEqual(m.nu, 32)
-        self.assertEqual(m.njnt, 36)     # 4 free + 32 hinges
+        self.assertGreaterEqual(m.nbody, 150)
+        self.assertEqual(m.ngeom, 483)
+        self.assertEqual(m.nq, 76)       # 4 x (freejoint 7 + 8 wheel + 4 mechanism)
+        self.assertEqual(m.nu, 48)
+        self.assertEqual(m.njnt, 52)     # 4 free + 32 steer/wheel + 16 mechanism
         for name in ("base", "module_0", "module_3", "wheel_0", "wheel_3",
                      "red_TR_base", "blue_TR_base", "blue_BR_base"):
             self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, name), 0, name)
         # all four web vehicle variants present at their match-start poses (qpos0)
-        self.assertAlmostEqual(float(m.qpos0[15]), -5.15, places=4)   # red TR
-        self.assertAlmostEqual(float(m.qpos0[30]), 5.15, places=4)    # blue TR
-        self.assertAlmostEqual(float(m.qpos0[45]), 4.35, places=4)    # blue BR
+        self.assertAlmostEqual(float(m.qpos0[19]), -5.15, places=4)   # red TR
+        self.assertAlmostEqual(float(m.qpos0[38]), 5.15, places=4)    # blue TR
+        self.assertAlmostEqual(float(m.qpos0[57]), 4.35, places=4)    # blue BR
         # field geometry actually present (red stairs + ramp + transfer + L1/L2)
         for gname in ("red_ground_step_1_solid_collision_0",
                       "red_ground_step_2_solid_collision_0",
@@ -43,10 +43,10 @@ class CompetitionSceneTest(unittest.TestCase):
                       "red_transfer_solid_collision_0",
                       "red_ramp_solid_collision_0"):
             self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, gname), 0, gname)
-        # original web arena uses 7 canvas textures; total 325 meshes = 101 arena + 4*56 vehicles
+        # original web arena: 7 canvas textures, 101 arena meshes + 4 ORIGINAL vehicles
         self.assertEqual(m.ntex, 7)
-        self.assertEqual(m.nmesh, 325)
-        self.assertEqual(m.ngeom, 405)
+        self.assertEqual(m.nmesh, 403)
+        self.assertEqual(m.ngeom, 483)
         self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, "arena_vis_000"), 0)
         # collision-only field geoms live in geomgroup 3 (hidden from renders by scene_option)
         gid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, "red_ground_step_1_solid_collision_0")

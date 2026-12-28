@@ -17,6 +17,9 @@
   —— `arena.js buildArena` 原版 101 mesh/7 贴图场馆 + 红蓝 TR/BR 四车 + D455 RGB-D/MID360/IMU；
   上坡（真实四舵轮物理 DONE）与上台阶（meic_livo.stairs，DONE，lift 为运动学 assist）。
   对照图：`artifacts/demo-full-field-ramp-stairs/compare_web_vs_mujoco.jpg`。
+- **四车机构关节演示**：[artifacts/demo-mechanism/mechanism_demo.mp4](artifacts/demo-mechanism/mechanism_demo.mp4)
+  —— 四台原版车各有 lift/reach/jaw_left/jaw_right 4 个 prismatic 关节（共 16 DOF / 16 位置伺服），
+  q=0 为网页原版姿态；演示 red BR 抬升/伸缩/开合。
 - **网页原版比赛场景**：[artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4](artifacts/demo-match-20261228/nuwa_v4_match_scene.mp4)
   —— 压缩包原版 11×11 完整场地（L1/L2、阶梯、10 塔位、红蓝 TR/BR），通过网页「导入模型」
   把 `models/nuwa_r1_v4/br_nuwa_v4_visual.glb`（我们的 URDF 同源网格）载入 BR，4× 跑完整局

@@ -92,7 +92,8 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
     p = profile
     ext = extrinsics
     names = module_names(p)
-    keys = {"base_link"} | {f"steer_{n}" for n in names} | {f"wheel_{n}" for n in names}
+    keys = ({"base_link", "lift", "reach", "jaw_left", "jaw_right"}
+            | {f"steer_{n}" for n in names} | {f"wheel_{n}" for n in names})
     mesh_assets = []
     if mat_seen is None: mat_seen = set()
     if mat_assets is None: mat_assets = []
@@ -128,10 +129,45 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
                 f'<geom type="sphere" size="{p.wheel_radius}" mass="{p.wheel_mass}" group="1" contype="2" conaffinity="1" '
                 f'friction="0.82 .001 .0001"/>',
                 '</body></body>']
+    # ---- mechanism links: lift (z), reach (x), jaws (y) -----------------
+    # Visuals are all exported in base axes at the web initial hand pose, so q=0
+    # is exactly the original vehicle appearance.  Joint ranges are translated
+    # from the zip-derived URDF values (lift .245..1.06 m hand height, reach
+    # z_web -.586..-.065 => x .065..586, jaws +- .1 + 0..075).
+    vman, _ = _load_variant(variant)
+    init = vman.get("init_pose") or {}
+    handY = float(init.get("handY", .416 if variant.endswith("BR") else .326))
+    lift_lo, lift_hi = .245 - handY, 1.06 - handY
+    reach_lo, reach_hi = .065 - .168, .586 - .168
+    jaw_lo, jaw_hi = -0.083, 0.075
+    out += [
+        f'<body name="{nm("lift_link")}" pos="0 0 0" gravcomp="1">'
+        f'<joint name="{nm("lift_joint")}" type="slide" axis="0 0 1" range="{lift_lo:.4f} {lift_hi:.4f}" armature=".20" damping="2.0"/>'
+        f'<inertial pos="0.06 0 0.28" mass="3.5" diaginertia=".08 .07 .05"/>'
+        + vis.get("lift", "") +
+        f'<body name="{nm("reach_link")}" pos="0 0 0" gravcomp="1">'
+        f'<joint name="{nm("reach_joint")}" type="slide" axis="1 0 0" range="{reach_lo:.4f} {reach_hi:.4f}" armature=".12" damping="1.5"/>'
+        f'<inertial pos="0.17 0 0.32" mass="1.2" diaginertia=".015 .015 .01"/>'
+        + vis.get("reach", "") +
+        f'<body name="{nm("jaw_left_link")}" pos="0 0 0" gravcomp="1">'
+        f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
+        f'<inertial pos="0.17 0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
+        + vis.get("jaw_left", "") + '</body>'
+        f'<body name="{nm("jaw_right_link")}" pos="0 0 0" gravcomp="1">'
+        f'<joint name="{nm("jaw_right_joint")}" type="slide" axis="0 -1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
+        f'<inertial pos="0.17 -0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
+        + vis.get("jaw_right", "") + '</body>'
+        '</body>'
+    ]
+    out.append('</body>')
     out.append('</body>')
     acts = "".join(
         f'<position joint="{nm("steer%d" % i)}" kp="48" kv="1.9" forcerange="-6 6"/>'
         f'<velocity joint="{nm("wheel%d" % i)}" kv="12" forcerange="-7 7"/>' for i in range(4))
+    acts += (f'<position joint="{nm("lift_joint")}" kp="900" kv="60" forcerange="-120 120"/>'
+             f'<position joint="{nm("reach_joint")}" kp="700" kv="40" forcerange="-80 80"/>'
+             f'<position joint="{nm("jaw_left_joint")}" kp="600" kv="30" forcerange="-60 60"/>'
+             f'<position joint="{nm("jaw_right_joint")}" kp="600" kv="30" forcerange="-60 60"/>')
     return "".join(out), acts, "".join(mesh_assets), "".join(mat_assets)
 
 

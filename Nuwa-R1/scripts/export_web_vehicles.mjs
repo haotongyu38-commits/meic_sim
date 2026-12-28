@@ -65,8 +65,16 @@ for (const side of ['red','blue']) for (const role of ['TR','BR']) {
     }
     manifest.links[linkKey] = {groups:out}
   }
-  const bodyMeshes = body.children.filter(c => c.isMesh && c.visible)
-  addLink('base_link', collect(bodyMeshes, R_URDF, true))
+  // Split the body into the frame + mechanism links.  At q=0 (web initial
+  // handY/handZ/span pose) all mechanism visuals are exactly the previous base visuals.
+  const frameMesh = body.children.find(c => c.isMesh && c.name === `${role}-${side}`)
+  if (!frameMesh) throw new Error(`frame mesh not found for ${key}`)
+  const mechMeshes = body.children.filter(c => c.isMesh && c.visible && c !== frameMesh)
+  addLink('base_link', collect([frameMesh], R_URDF, true))
+  addLink('lift_link', collect(mechMeshes.filter(m => !(m.name?.startsWith('reach-') || m.name?.startsWith('jaw-'))), R_URDF, true))
+  addLink('reach_link', collect(mechMeshes.filter(m => m.name?.startsWith('reach-')), R_URDF, true))
+  addLink('jaw_left_link', collect(mechMeshes.filter(m => m.name === 'jaw--1'), R_URDF, true))
+  addLink('jaw_right_link', collect(mechMeshes.filter(m => m.name === 'jaw-1'), R_URDF, true))
   const hubs = body.children.filter(c => c.isGroup && c.children.some(m => m.name?.startsWith('tyre')))
   for (const hub of hubs) {
     const x3 = hub.position.x, z3 = hub.position.z
@@ -77,6 +85,8 @@ for (const side of ['red','blue']) for (const role of ['TR','BR']) {
     addLink(`steer_${name}_link`, collect([fork], R_ONLY))
     addLink(`wheel_${name}_link`, collect([tyre], R_ONLY))
   }
+  manifest.mechanism_frame_note = 'q=0 equals web initial handY/handZ/span pose; lift/reach/jaws visuals are in base axes.'
+  manifest.init_pose = {handY: role === 'BR' ? .416 : .326, handZ: -.168, span: .183}
   fs.writeFileSync(path.join(dir,'mesh_manifest.json'), JSON.stringify(manifest,null,2)+'\n')
   const tris = Object.values(manifest.links).reduce((a,l)=>a+l.groups.reduce((x,g)=>x+g.triangles,0),0)
   summary.push({key, links:Object.keys(manifest.links).length, groups:Object.values(manifest.links).reduce((a,l)=>a+l.groups.length,0), tris})

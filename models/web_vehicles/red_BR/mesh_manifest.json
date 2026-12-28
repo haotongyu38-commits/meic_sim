@@ -8,37 +8,27 @@
         {
           "mesh": "red_BR/base_link_111925.obj",
           "color_hex": "111925",
-          "triangles": 2193
+          "triangles": 1889
         },
         {
           "mesh": "red_BR/base_link_8295a8.obj",
           "color_hex": "8295a8",
-          "triangles": 1552
+          "triangles": 1384
         },
         {
           "mesh": "red_BR/base_link_ea2539.obj",
           "color_hex": "ea2539",
-          "triangles": 904
+          "triangles": 792
         },
         {
           "mesh": "red_BR/base_link_f3f7fd.obj",
           "color_hex": "f3f7fd",
-          "triangles": 835
+          "triangles": 723
         },
         {
           "mesh": "red_BR/base_link_2a3440.obj",
           "color_hex": "2a3440",
-          "triangles": 768
-        },
-        {
-          "mesh": "red_BR/base_link_ffac25.obj",
-          "color_hex": "ffac25",
-          "triangles": 480
-        },
-        {
-          "mesh": "red_BR/base_link_c4d0db.obj",
-          "color_hex": "c4d0db",
-          "triangles": 368
+          "triangles": 576
         },
         {
           "mesh": "red_BR/base_link_daffff.obj",
@@ -46,9 +36,14 @@
           "triangles": 240
         },
         {
-          "mesh": "red_BR/base_link_1a202a.obj",
-          "color_hex": "1a202a",
-          "triangles": 192
+          "mesh": "red_BR/base_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 240
+        },
+        {
+          "mesh": "red_BR/base_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 224
         },
         {
           "mesh": "red_BR/base_link_2c679d.obj",
@@ -64,6 +59,127 @@
           "mesh": "red_BR/base_link_f02020.obj",
           "color_hex": "f02020",
           "triangles": 72
+        }
+      ]
+    },
+    "lift_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/lift_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 200
+        },
+        {
+          "mesh": "red_BR/lift_link_c4d0db.obj",
+          "color_hex": "c4d0db",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/lift_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 56
+        },
+        {
+          "mesh": "red_BR/lift_link_f3f7fd.obj",
+          "color_hex": "f3f7fd",
+          "triangles": 56
+        },
+        {
+          "mesh": "red_BR/lift_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 48
+        },
+        {
+          "mesh": "red_BR/lift_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 48
+        },
+        {
+          "mesh": "red_BR/lift_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 24
+        }
+      ]
+    },
+    "reach_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/reach_link_2a3440.obj",
+          "color_hex": "2a3440",
+          "triangles": 144
+        },
+        {
+          "mesh": "red_BR/reach_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/reach_link_ea2539.obj",
+          "color_hex": "ea2539",
+          "triangles": 56
+        },
+        {
+          "mesh": "red_BR/reach_link_f3f7fd.obj",
+          "color_hex": "f3f7fd",
+          "triangles": 56
+        },
+        {
+          "mesh": "red_BR/reach_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 48
+        },
+        {
+          "mesh": "red_BR/reach_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 24
+        }
+      ]
+    },
+    "jaw_left_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/jaw_left_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/jaw_left_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/jaw_left_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 28
+        },
+        {
+          "mesh": "red_BR/jaw_left_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 12
+        }
+      ]
+    },
+    "jaw_right_link": {
+      "groups": [
+        {
+          "mesh": "red_BR/jaw_right_link_ffac25.obj",
+          "color_hex": "ffac25",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/jaw_right_link_1a202a.obj",
+          "color_hex": "1a202a",
+          "triangles": 96
+        },
+        {
+          "mesh": "red_BR/jaw_right_link_111925.obj",
+          "color_hex": "111925",
+          "triangles": 28
+        },
+        {
+          "mesh": "red_BR/jaw_right_link_8295a8.obj",
+          "color_hex": "8295a8",
+          "triangles": 12
         }
       ]
     },
@@ -319,5 +435,11 @@
         }
       ]
     }
+  },
+  "mechanism_frame_note": "q=0 equals web initial handY/handZ/span pose; lift/reach/jaws visuals are in base axes.",
+  "init_pose": {
+    "handY": 0.416,
+    "handZ": -0.168,
+    "span": 0.183
   }
 }

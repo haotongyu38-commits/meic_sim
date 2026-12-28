@@ -3,26 +3,26 @@
   "vehicles": [
     {
       "key": "red_TR",
-      "links": 9,
-      "groups": 56,
+      "links": 13,
+      "groups": 75,
       "tris": 12292
     },
     {
       "key": "red_BR",
-      "links": 9,
-      "groups": 56,
+      "links": 13,
+      "groups": 76,
       "tris": 13276
     },
     {
       "key": "blue_TR",
-      "links": 9,
-      "groups": 56,
+      "links": 13,
+      "groups": 75,
       "tris": 12292
     },
     {
       "key": "blue_BR",
-      "links": 9,
-      "groups": 56,
+      "links": 13,
+      "groups": 76,
       "tris": 13276
     }
   ]

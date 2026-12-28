@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "full-scale-20261228",
+    "run_id": "mechanics-full-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 69
+        "tests": 72
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -446,10 +446,10 @@
       "blue_BR"
     ],
     "vehicles": 4,
-    "model_nq": 60,
-    "model_nu": 32,
-    "model_ngeom": 405,
-    "model_nmesh": 325,
+    "model_nq": 76,
+    "model_nu": 48,
+    "model_ngeom": 483,
+    "model_nmesh": 403,
     "model_ntex": 7,
     "physics_collision": "nuwa_go2_field.xml web_v4 collision geoms, geomgroup 3, hidden by scene_option()",
     "verification": "verified: 101 arena groups + 4x56 vehicle groups, all mesh/texture files present; nbody 144/ngeom 405/nmesh 325/ntex 7/nq 60/nu 32"
@@ -460,11 +460,11 @@
     "overview": "artifacts/demo-full-field-ramp-stairs/mujoco_web_arena_four_cars.png",
     "ramp": {
       "outcome": "DONE",
-      "x": -3.5008325,
-      "y": -1.2797986,
-      "z": 0.719979,
-      "max_s": 3.98,
-      "estimate_error_m": 0.0017,
+      "x": -3.5008376,
+      "y": -1.2796468,
+      "z": 0.7199811,
+      "max_s": 3.97988,
+      "estimate_error_m": 0.001856,
       "trace_len": 1015,
       "pose_source": "odometry",
       "world": "competition"
@@ -511,5 +511,70 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json"
+  },
+  "verification_post_mechanism": {
+    "run_id": "mechanics-verify",
+    "groups": {
+      "logic": {
+        "status": "PASS",
+        "tests": 60
+      },
+      "physics": {
+        "status": "PASS",
+        "tests": 72
+      }
+    },
+    "audit_seeds": 100,
+    "audit_counterexamples": 0,
+    "seed_sweeps": {
+      "ramp": 10,
+      "stairs": 10
+    },
+    "full_run_id": "mechanics-full-20261228"
+  },
+  "vehicle_mechanism": {
+    "description": "four original vehicles each get prismatic lift/reach/jaw_left/jaw_right joints from zip-derived ranges; original split vehicle.js visuals",
+    "links_per_vehicle": 13,
+    "joints_per_vehicle": 4,
+    "total_mechanism_joints": 16,
+    "position_servos": 16,
+    "ranges_m": {
+      "lift_BR": [
+        -0.171,
+        0.644
+      ],
+      "lift_TR": [
+        -0.081,
+        0.734
+      ],
+      "reach": [
+        -0.103,
+        0.418
+      ],
+      "jaw": [
+        -0.083,
+        0.075
+      ]
+    },
+    "q0_matches": "web initial handY/handZ/span (.416/.168/.183 BR; .326/.168/.183 TR)",
+    "gravcmp": true,
+    "collision_boxes": false,
+    "grasp_dynamics": false,
+    "model": {
+      "nbody": 160,
+      "ngeom": 483,
+      "nmesh": 403,
+      "ntex": 7,
+      "nq": 76,
+      "nu": 48,
+      "njnt": 52
+    }
+  },
+  "mechanism_demo": {
+    "video": "artifacts/demo-mechanism/mechanism_demo.mp4",
+    "seconds": 13.6,
+    "fps": 10,
+    "resolution": "1280x720",
+    "note": "joint motion + original visuals; no mechanism colliders or grasp dynamics"
   }
 }

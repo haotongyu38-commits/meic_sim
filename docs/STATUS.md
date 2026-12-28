@@ -1,5 +1,37 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 上午）· 四车机构关节（lift / reach / jaws）+ 原版分件网格
+
+- 四台原版车已从 `vehicle.js` **拆分导出机构视觉**（13 link：base frame / lift / reach /
+  jaw_left / jaw_right / 4 steer / 4 wheel；每台 75–76 个颜色组，总三角面不变：
+  TR 12,292 / BR 13,276）。
+  `physim/competition.py` 给每台车增加了 4 个 prismatic 机构关节（共 16 DOF）和
+  4 个位置伺服（共 16 个）：`lift_joint`（z 向，BR [-0.171,0.644] m，TR [-0.081,0.734]），
+  `reach_joint`（x 向 [-0.103,0.418] m），`jaw_left/right_joint`（y 向 [-0.083,0.075] m）。
+  **q=0 即网页版初始 handY/handZ/span 姿态**；视觉直接来自 vehicle.js 的 lift/reach/jaw
+  meshes；机构 body 用了 `gravcomp=1` 才能零位不垂。
+- 模型：nbody=160, ngeom=483, nmesh=403, ntex=7, nq=76, nu=48, njnt=52（四车各有
+  freejoint + 8 轮/转向 + 4 机构关节；主车 red BR 的轮关节/执行器仍排最前，原
+  `run_integrated` 索引不变）。`run_integrated` 完整场地上坡仍 **DONE**，
+  `run_stairs` 完整场地台阶仍 **DONE**；10 seeds 各 10/10。
+- 新测试 `physim/tests/test_competition_mechanisms.py` 3 项：四车都有 4 关节；
+  主车 q 位移动 0.30/0.25/±0.06 时 body 实际位移一致；默认零伺服 50 步后仍 <0.02 m；
+  `verify_all --groups logic,physics` → logic 60 / physics 72 PASS；
+  `tools/meic_sim_audit.py --seeds 100` → 0 反例（`artifacts/mechanics-audit.json`）。
+- 机构加入后的**全量重跑** `./scripts/verify_all.sh --run-id mechanics-full-20261228`
+  → **PASS 4 / FAIL 0 / BLOCKED 4 / SKIPPED 0**（logic 60, physics 72, meic_livo_sim,
+  ui_offline PASS；BLOCKED 与上轮相同），1m22s。证据在该 artifacts 目录。
+- 机构演示视频：`artifacts/demo-mechanism/mechanism_demo.mp4`
+  （1280×720/10fps，约 13.6s，2.1MB）：red BR 在原版场馆里用 4 个位置伺服抬升 lift、
+  伸出 reach、开合双夹爪；HUD 显示 q 值；题头/尾卡说明四车都有 16 JOINT/16 伺服。
+- 更新后的规划器联测视频 `artifacts/demo-full-field-ramp-stairs/mj_full_field_ramp_stairs.mp4`：
+  已用“四车 + 机构关节”的模型重录，片尾不再声称机构未建；卡内明确仍缺：机构碰撞块、
+  抓取/释放动力学、MCU STAIRS 机构联锁、动态塔块/道具、决策树、R9 识别。
+- 仍未完成：机构碰撞箱与真实抓取/释放动力学、MCU STAIRS 与机构联动（目前上台阶仍是
+  运动学整车 lift）、动态塔块/帽/球、完整“识别→决策→任务”决策树、实车标定。
+
+---
+
 ## 全量复核（2026-12-28）· 大规模验证据此为准
 
 - 先修了两个会让验证失真的基础设施问题：`scripts/lib.sh` 优先真实 node（此前 DSH GUI 可执行文件会

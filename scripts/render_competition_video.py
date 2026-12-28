@@ -82,10 +82,10 @@ def title_card():
     d.text((70, 110), "meic_sim · 压缩包车辆 + 场馆 · MuJoCo 全场", font=font(44), fill=(238, 246, 255))
     d.text((70, 185), "先用 meic_livo 自己的规划器，分别验证 上坡 / 上台阶", font=font(30), fill=(147, 197, 253))
     d.text((70, 280), "场馆：arena.js buildArena 原版资产 → 101 mesh / 27k tris / 7 张 canvas 贴图（看台/灯/文字/场地图）", font=font(23), fill=(226, 232, 240))
-    d.text((70, 325), "车：vehicle.js 四台原版 TR/BR（红蓝）；每台 56 色网格；主车 red BR 有四舵轮物理", font=font(23), fill=(226, 232, 240))
+    d.text((70, 325), "车：vehicle.js 四台原版 TR/BR（红蓝）；每台 56 色网格；四车都有 4 舵轮 + lift/reach/jaw 关节", font=font(23), fill=(226, 232, 240))
     d.text((70, 400), "传感器：D455 RGB-D 640×480（aligned depth）· MID360 20Hz raycast · IMU · 轮编码器", font=font(23), fill=(226, 232, 240))
     d.text((70, 445), "链路：物理控制只经 MCU 输出 → drive()；MEIC v2 帧/ACK/SUCCEEDED/STOP 都在", font=font(23), fill=(226, 232, 240))
-    d.text((70, 490), "场馆与四车外观：压缩包原版资产 1:1 导入 MuJoCo；四车各有四舵轮+执行器", font=font(23), fill=(226, 232, 240))
+    d.text((70, 490), "机构：四车各 4 个 prismatic 机构关节（lift/reach/jaw ×2）+ 位置伺服；碰撞/抓取仍待做", font=font(23), fill=(226, 232, 240))
     d.text((70, 540), "未接：R9 视觉识别（缺权重/engine）→ 本轮不识别", font=font(26), fill=(251, 191, 36))
     d.text((70, 585), "口径：上坡 = 刚体物理闭环；上台阶 = 运动学 MCU lift assist（升降机构动力学未建模）", font=font(23), fill=(251, 191, 36))
     d.text((70, 660), "不是完整比赛决策树——这一轮先过两个单规划器。", font=font(21), fill=(148, 163, 184))
@@ -113,9 +113,9 @@ def end_card(rr, rs):
     d.text((70, 365), "同一场景里实际采样：D455 640×480 RGB + aligned depth (near/far, invalid=NaN)", font=font(22), fill=(226, 232, 240))
     d.text((70, 405), "MID360 20Hz raycast（每帧几千点，喂给 meic_livo 地形/台阶风险）· IMU / 轮编码器 / MEIC v2", font=font(22), fill=(226, 232, 240))
     d.text((70, 480), "仍未完成（下一步）：", font=font(24), fill=(251, 191, 36))
-    d.text((70, 520), "• 上台阶目前是运动学 MCU lift assist（非刚体升降机构动力学）", font=font(22), fill=(251, 191, 36))
-    d.text((70, 557), "• 未接视觉识别；未做 Ramp/Stairs 自动选择 + 任务级决策树", font=font(22), fill=(251, 191, 36))
-    d.text((70, 594), "• 四车机构（升降/伸缩/夹爪）未进 MuJoCo 关节动力学；塔块/道具/球未做动态实体", font=font(22), fill=(251, 191, 36))
+    d.text((70, 520), "• 机构关节: lift/reach/jaw×2 已在四车上建立（16 DOF / 16 个位置伺服）；无机构碰撞块、无抓取动力学", font=font(20), fill=(251, 191, 36))
+    d.text((70, 557), "• 上台阶的整车抬升仍是运动学 MCU assist；塔块/道具/球未做动态实体", font=font(20), fill=(251, 191, 36))
+    d.text((70, 594), "• 未接视觉识别（R9 权重未提供）；未做完整“识别→决策选择→任务”的决策树与全场比赛", font=font(20), fill=(251, 191, 36))
     return im
 
 

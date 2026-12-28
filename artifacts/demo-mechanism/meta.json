@@ -1,0 +1,26 @@
+{
+  "video": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/demo-mechanism/mechanism_demo.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 10,
+  "seconds": 16.3,
+  "mechanism_joints_per_vehicle": 4,
+  "vehicles": 4,
+  "qpos": 76,
+  "nu": 48,
+  "ranges_m": {
+    "lift": [
+      -0.171,
+      0.644
+    ],
+    "reach": [
+      -0.103,
+      0.418
+    ],
+    "jaw": [
+      -0.083,
+      0.075
+    ]
+  },
+  "note": "joint motion + original visuals only; no mechanism colliders/grasp dynamics yet"
+}
