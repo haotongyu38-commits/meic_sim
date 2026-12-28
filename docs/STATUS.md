@@ -1,5 +1,21 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-29 更晚）· maxprofit 决策树真正接进 MuJoCo 翻塔闭环
+
+- 新增 `Nuwa-R1/scripts/maxprofit_decide.mjs`（stdin observation → maxprofit action）与
+  `grasp_place.build_maxprofit_obs`：从 MuJoCo 当前塔体/朝向/距离/同层可达性构造
+  `meic_sim.observation.v2`，再调真实 `createStrategy('maxprofit').decide(obs)`。
+- `run_autonomous_flip` 不再硬编码目标：decision 输出 **`intent=flip, towerId=2`**
+  （reason "收益树：空载无料 → 翻塔估值 34.6"）→ 用该 towerId 找蓝帽 → 四舵轮自主
+  驱到 (2.16,-2.70) → 腕部 π 翻转 → 计分。测试新增 decision intent/towerId 断言。
+- 范围：这是 MuJoCo 状态→observation→maxprofit→MuJoCo 动作 的真实闭环；
+  **不是 D455 像素感知**（观测中的 visible/level 是按同层可达规则构造的），
+  也只覆盖 flip 一个高层动作，不含 build/load/placeBall 的自主执行。
+- 最新全量复核 `verify_all --run-id maxprofit-loop-final-20261228` → **PASS 4 / FAIL 0 /
+  BLOCKED 4**（logic 66 / physics 84），audit100=0；ramp/stairs 各 10/10。
+
+---
+
 ## 追加（2026-12-29）· 腕部旋转自由度 + 物理翻塔 + L1 自主轮驱选塔
 
 - **夹爪加旋转自由度**：`wrist_joint`（hinge，轴 = 夹爪中心 x 轴，range ±π），位于

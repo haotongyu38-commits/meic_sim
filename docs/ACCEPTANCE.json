@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "wrist-flip-final-20261228",
+    "run_id": "maxprofit-loop-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -511,12 +511,12 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "wrist-flip-final-20261228",
+    "latest_full_run": "maxprofit-loop-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
       "ok": true,
-      "detail": "artifacts/wrist-flip-final-20261228/seed_sweep.json"
+      "detail": "artifacts/maxprofit-loop-final-20261228/seed_sweep.json"
     },
     "stair_scan_robustness": "density 188x76 (140x56 was occluded by nearby legal towers; one seed failed before)"
   },
@@ -790,7 +790,24 @@
       "blue": -40
     },
     "scope": "L1 flat only; starts already on L1; no D455 perception",
-    "test": "test_competition_grasp.py::test_autonomous_l1_drive_target_select_and_wrist_flip"
+    "test": "test_competition_grasp.py::test_autonomous_l1_drive_target_select_and_wrist_flip",
+    "decision": {
+      "intent": "flip",
+      "towerId": 2,
+      "confidence": 0.62
+    }
   },
-  "wrist_flip_verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics84); audit100=0; ramp/stairs 10/10"
+  "wrist_flip_verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics84); audit100=0; ramp/stairs 10/10",
+  "maxprofit_mujoco_loop": {
+    "bridge": "Nuwa-R1/scripts/maxprofit_decide.mjs",
+    "obs": "physim.grasp_place.build_maxprofit_obs from MuJoCo tower state",
+    "decision": {
+      "intent": "flip",
+      "towerId": 2,
+      "confidence": 0.62,
+      "reason": "收益树：空载无料 → 翻塔估值 34.6"
+    },
+    "executed": "run_autonomous_flip: wheel drive 5.52s → wrist flip → score red+40 blue-40",
+    "scope": "one high-level action (flip); observation is model-derived visible/level, NOT D455 pixels; build/load/placeBall execution not wired"
+  }
 }

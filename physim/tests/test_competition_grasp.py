@@ -51,6 +51,9 @@ class GraspPlaceTest(unittest.TestCase):
     def test_autonomous_l1_drive_target_select_and_wrist_flip(self):
         r = run_autonomous_flip()
         self.assertEqual(r['target']['name'], 'prop_tower_2_2_blue')
+        # target came from the real Nuwa-R1 maxprofit JS tree over a MuJoCo-derived observation
+        self.assertEqual(r['decision']['intent'], 'flip')
+        self.assertEqual(int(r['decision']['towerId']), 2)
         self.assertTrue(r['drive']['reached'])
         self.assertLess(r['drive']['dist_err'], 0.03)
         self.assertGreater(r['drive']['sim_elapsed_s'], 1.0)

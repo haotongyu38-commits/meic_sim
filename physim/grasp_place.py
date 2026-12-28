@@ -306,10 +306,17 @@ def run_autonomous_flip(seed=7):
     mj.mj_forward(m, d)
     base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
     before = tower_points(m, d)
-    target = select_flip_target(m, d, d.xpos[base][:2])
-    if target is None:
-        raise RuntimeError('no reachable enemy cap')
-    cap = target['name']; bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
+    # real decision tree: MuJoCo state -> observation -> Nuwa-R1 maxprofit -> action
+    action, _obs = maxprofit_select_flip(m, d, side='red')
+    if action.get('intent') != 'flip':
+        raise RuntimeError('maxprofit did not choose flip: ' + json.dumps(action))
+    tid = int(action['towerId'])
+    cap_entry = next(p for p in prop_layout()
+                     if p['kind'] == 'cap' and int(p.get('tower', -1)) == tid and p['name'].endswith('_blue'))
+    cap = cap_entry['name']; bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
+    target = {'name': cap, 'tower': tid, 'level': int(cap_entry.get('level', 1)),
+              'value': round(40 * int(cap_entry.get('level', 1)), 1),
+              'cap_xyz': d.xpos[bid].tolist(), 'decision': action}
     # base pose that puts the gripper centre at the cap (yaw 0)
     pose_target = (target['cap_xyz'][0] - (.17 + .35), target['cap_xyz'][1], 0.0)
     drive = drive_base_to(m, d, pose_target[:2], target_yaw=pose_target[2])
@@ -343,9 +350,77 @@ def run_autonomous_flip(seed=7):
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     after = tower_points(m, d)
-    return {'target': target, 'start_xy': [1.55, -2.70], 'target_base_xy': list(pose_target[:2]),
+    return {'target': target, 'decision': action, 'start_xy': [1.55, -2.70], 'target_base_xy': list(pose_target[:2]),
             'drive': drive, 'achieved_xy': achieved.tolist(),
             'rzz_flipped': rzz_flipped, 'rzz_final': float(d.xmat[bid].reshape(3, 3)[2, 2]),
             'final_cap_xyz': d.xpos[bid].tolist(), 'weld_active_after': bool(d.eq_active[eqid]),
             'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
             'tower_points_after': after}
+
+
+def _node_exe():
+    import shutil
+    n = shutil.which('node')
+    if n:
+        return n
+    fallback = '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node'
+    return fallback if Path(fallback).exists() else 'node'
+
+
+def build_maxprofit_obs(m, d, remaining_s=60.0, side='red'):
+    """MuJoCo state -> Nuwa-R1 camera-observation schema (same FOV/visible semantics).
+
+    For this L1 mechanism demo the perceived set is the same-level (L1) towers
+    reachable from the robot; L2 towers are not offered as flip candidates.
+    """
+    import mujoco as mj
+    base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
+    bx, by = d.xpos[base][0], d.xpos[base][1]
+    R = d.xmat[base].reshape(3, 3)
+    yaw = math.atan2(R[1, 0], R[0, 0])
+    snap = json.loads(SNAPSHOT.read_text())
+    tp = tower_points(m, d)
+    towers = []
+    layout = []
+    for i, t in enumerate(snap['towers']):
+        tx, ty = float(t['x']), -float(t['z']); lvl = int(t['level'])
+        layout.append({'id': i, 'x': tx, 'z': float(t['z']), 'level': lvl})
+        dist = math.hypot(tx - bx, ty - by)
+        # bearing in web convention: atan2(x - px, z - pz); web z = -mujoco y
+        bearing = math.atan2(tx - bx, (-ty) - (-by)) - yaw
+        bearing = math.atan2(math.sin(bearing), math.cos(bearing))
+        layer_map = {int(k): v for k, v in tp['layers'].get(str(i), {}).items()}
+        # camera/model can only resolve the current level's towers in this L1 demo
+        observed = [layer_map[k] for k in sorted(layer_map)] if (lvl == 1 and layer_map) else None
+        visible = observed is not None and dist <= 6.0 and abs(bearing) <= math.radians(120)
+        towers.append({'id': i, 'level': lvl, 'bearing_rad': round(bearing, 4), 'distance_m': round(dist, 3),
+                       'observed_layers': observed, 'visible': bool(visible), 'occluded': False,
+                       'state': 'visible' if visible else ('remembered' if observed else 'unknown'),
+                       'evidence_age_s': 0 if visible else (1.0 if observed else None)})
+    return {
+        'schema': 'meic_sim.observation.v2', 'side': side, 'remaining_s': float(remaining_s),
+        'received_at_s': 0.0,
+        'ego': {'pose': {'x': round(bx, 3), 'z': round(-by, 3), 'yaw': round(yaw, 3), 'level': 1},
+                'confidence': 0.95, 'vx': 0.0, 'vz': 0.0, 'omega': 0.0,
+                'docked': False, 'upper': True, 'penalty_s': 0.0},
+        'cargo': [], 'mechanism': {'task': None, 'progress': 0.0, 'gripper_open': 0.8, 'faults': []},
+        'towers': towers,
+        'transfer_pad': {'bearing_rad': 0.0, 'distance_m': 3.0, 'blocks': None, 'caps': None,
+                         'visible': False, 'state': 'unknown', 'evidence_age_s': None},
+        'ball': {'status': 'unknown', 'body_position': None, 'visible': False, 'state': 'unknown',
+                 'bearing_rad': None, 'distance_m': None, 'evidence_age_s': None},
+        'opponent': None, 'static': {'tower_layout': layout}, 'history': []
+    }
+
+
+def maxprofit_select_flip(m, d, side='red'):
+    """Run the real Nuwa-R1 maxprofit JS strategy on a MuJoCo-derived observation."""
+    import subprocess
+    obs = build_maxprofit_obs(m, d, remaining_s=60.0, side=side)
+    script = ROOT / 'Nuwa-R1' / 'scripts' / 'maxprofit_decide.mjs'
+    p = subprocess.run([_node_exe(), str(script)], input=json.dumps(obs), capture_output=True,
+                       text=True, timeout=30)
+    if p.returncode != 0:
+        raise RuntimeError('maxprofit bridge failed: ' + p.stderr[-500:])
+    action = json.loads(p.stdout)
+    return action, obs
