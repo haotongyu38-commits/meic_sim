@@ -1,5 +1,7 @@
 # 女娲补天 BR 仿真平台（meic_sim）
 
+> **[BR 实时仿真 + RViz 双窗口调试](docs/BR_LIVE.md)**　运行 `ros2 launch ./scripts/br_live.launch.py`，按空格开始。
+
 > [BR 传感器采集、FAST-LIVO 参数、RViz 回放和扩展串口](docs/BR_STREAM.md) · [接触仿真与坡道测试](docs/BR_CONTACT_REWORK.md)
 
 在保留 Nuwa-R1 逻辑层与 Three.js 可视化的前提下，提供随机残局、状态保存/恢复、

@@ -1,0 +1,99 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 30
+    Background Color: 11; 19; 31
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Map 0.5 m
+      Cell Size: 0.5
+      Enabled: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Static elevation samples
+      Enabled: true
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: AxisColor
+      Axis: Z
+      Topic:
+        Value: /meic/debug/terrain
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Live ramp scanner (wheel IMU)
+      Enabled: true
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 168; 194; 213
+      Topic:
+        Value: /meic/debug/scan
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Static 2.5D A-star
+      Enabled: true
+      Color: 77; 166; 255
+      Line Style: Billboards
+      Line Width: 0.065
+      Topic:
+        Value: /meic/debug/astar
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Ramp controller center
+      Enabled: true
+      Color: 84; 235; 181
+      Line Style: Billboards
+      Line Width: 0.021
+      Topic:
+        Value: /meic/debug/center
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Wheel IMU base estimate
+      Enabled: true
+      Color: 226; 140; 255
+      Line Style: Billboards
+      Line Width: 0.042
+      Topic:
+        Value: /meic/debug/estimate
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Judge only - actual base
+      Enabled: true
+      Color: 255; 165; 60
+      Line Style: Billboards
+      Line Width: 0.016
+      Topic:
+        Value: /meic/debug/actual
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: External Nav2 plan
+      Enabled: true
+      Color: 255; 240; 60
+      Topic:
+        Value: /plan
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: BR RGB
+      Enabled: true
+      Topic:
+        Value: /camera/front/color/image_raw
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Image
+      Name: BR aligned depth
+      Enabled: true
+      Topic:
+        Value: /camera/front/aligned_depth_to_color/image_raw
+        Durability Policy: Transient Local
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 6.8
+      Focal Point: {X: -3.5, Y: 0.9, Z: 0.3}
+      Pitch: 0.58
+      Yaw: 0.65
+Window Geometry:
+  Width: 1200
+  Height: 800
