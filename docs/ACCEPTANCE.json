@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "round-final-20261228",
+    "run_id": "round2-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 91
+        "tests": 92
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,7 +511,7 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "round-final-20261228",
+    "latest_full_run": "round2-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
@@ -917,6 +917,36 @@
     },
     "js_strategy": "Nuwa-R1/src/strategy.js registered; run_camera_flip(strategy=name) invokes it via maxprofit_decide.mjs",
     "meic_livo_route": "route_decision.run_entry_decision / Journey",
-    "scope": "high-level BR policy + meic_livo route/ramp/stairs; ROS node-level meic_livo drop-in not yet wired"
+    "scope": "high-level BR policy + meic_livo route/ramp/stairs; ROS node-level meic_livo drop-in not yet wired",
+    "camera_dropin": {
+      "dir": "upper_code/",
+      "runner": "scripts/test_camera_policy.py --file upper_code/example_policy.py",
+      "hook": "run_camera_flip(policy_fn=fn)",
+      "also": "--policy maxprofit_py from br_policy auto-discovery",
+      "example_result": {
+        "before_tower2_layers": [
+          "blue",
+          "blue",
+          "blue"
+        ],
+        "after_tower2_layers": [
+          "blue",
+          "blue",
+          "red"
+        ],
+        "v4_delta": {
+          "red": 40,
+          "blue": -40
+        }
+      },
+      "executor_actions": [
+        "flip"
+      ],
+      "pending_actions": [
+        "build",
+        "load",
+        "placeBall"
+      ]
+    }
   }
 }

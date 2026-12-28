@@ -1,5 +1,20 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 晚）· Python 上位机文件直接进 MuJoCo+D455 相机闭环
+
+- 新 `upper_code/` drop-in：放一个实现 `class Policy` / `create_policy()` / `decide(obs)`
+  的文件即可；`scripts/test_camera_policy.py --file upper_code/example_policy.py`
+  走完整 D455 感知 → decide → 四舵轮 → 腕翻 → 回拍 → V4 计分。
+- `run_camera_flip(..., policy_fn=fn)` 可接任意 Python `decide(obs)`；
+  `--policy maxprofit_py` 也可直接从 `br_policy/policies/` 自动发现策略。
+- 空载示例（相机 layer2 blue/blue/blue → flip → blue/blue/red；V4 +40/−40）实测通过；
+  新测试 `test_python_dropin_policy_hook`；physics 91→**92**。
+- 全量验证 `verify_all --run-id round2-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 92），audit100=0。
+- 目前 MuJoCo 相机闭环执行器支持 `flip`；`build/load/placeBall` 执行器仍待补。
+
+---
+
 ## 追加（2026-12-28 晚）· 上台阶稳定化 / V4 完整计分 / D455 相机感知闭环 / 上位机代码 drop-in
 
 - **上台阶稳定性**：stair-lift 力作动器改成带目标速度前馈的 PD（kp=400000, kd=10000，

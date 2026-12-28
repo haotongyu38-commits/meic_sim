@@ -452,13 +452,15 @@ def maxprofit_decide_obs(obs, strategy='maxprofit'):
     return json.loads(p.stdout)
 
 
-def run_camera_flip(seed=7, strategy='maxprofit'):
+def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
     """D455 RGB-D → tower perception → strategy → wheel drive → wrist flip → re-perceive.
 
     Closed loop using camera pixels/depth for the observation; no tower-truth layers
     are passed to the decision tree.  Start/end camera viewpoint is (1.20,-2.70) on L1.
     strategy: any registered Nuwa-R1/src/strategy.js name (maxprofit default; drop in
     your own JS strategy there and pass its name).
+    policy_fn: optional Python callable(obs)->action; when given, decisions come from
+    your own upper-computer code (see scripts/test_camera_policy.py + upper_code/).
     """
     import mujoco as mj
     from .camera_perception import build_camera_observation
@@ -470,7 +472,8 @@ def run_camera_flip(seed=7, strategy='maxprofit'):
     from .v4_score import score_state
     score_before = score_state(m, d)
     obs_before, perc_before = build_camera_observation(m, d, remaining_s=60.0, side='red')
-    action = maxprofit_decide_obs(obs_before, strategy)
+    action = (policy_fn(obs_before) if policy_fn is not None
+              else maxprofit_decide_obs(obs_before, strategy))
     if action.get('intent') != 'flip':
         raise RuntimeError('camera maxprofit did not choose flip: ' + json.dumps(action))
     tid = int(action['towerId'])

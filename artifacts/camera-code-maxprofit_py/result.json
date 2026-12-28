@@ -1,0 +1,41 @@
+{
+  "policy": "maxprofit_py",
+  "action": {
+    "intent": "flip",
+    "towerId": 2,
+    "confidence": 0.62,
+    "reason": "收益树：空载无料 → 翻塔估值 34.2"
+  },
+  "camera_before": [
+    "blue",
+    "blue",
+    "blue"
+  ],
+  "camera_after": [
+    "blue",
+    "blue",
+    "red"
+  ],
+  "drive_to": {
+    "reached": true,
+    "x": 2.159788162395091,
+    "y": -2.6999999996146418,
+    "yaw": 1.1756695438659448e-08,
+    "dist_err": 0.020211837604909192,
+    "sim_elapsed_s": 7.705000000000505,
+    "steps": 3082
+  },
+  "drive_back": {
+    "reached": true,
+    "x": 1.2202631400544615,
+    "y": -2.7000013255850126,
+    "yaw": 2.4321943367846927e-08,
+    "dist_err": 0.02026314009782042,
+    "sim_elapsed_s": 7.600000000000694,
+    "steps": 3040
+  },
+  "v4_delta": {
+    "red": 40,
+    "blue": -40
+  }
+}

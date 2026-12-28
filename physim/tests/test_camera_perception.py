@@ -33,6 +33,22 @@ class CameraPerceptionTest(unittest.TestCase):
         self.assertEqual(r['v4_delta'], {'red': 40, 'blue': -40})
         self.assertEqual(r['obs_after']['towers'][2]['observed_layers'], ['blue', 'blue', 'red'])
 
+    def test_python_dropin_policy_hook(self):
+        def my_upper_code(obs):
+            for t in obs['towers']:
+                l = t.get('observed_layers')
+                if t.get('visible') and isinstance(l, list) and len(l) == 3 and l[2] != 'red':
+                    return {'intent': 'flip', 'towerId': t['id'], 'confidence': 0.7,
+                            'reason': 'test drop-in'}
+            return {'intent': 'wait', 'confidence': 0.4, 'reason': 'no target'}
+
+        r = run_camera_flip(policy_fn=my_upper_code)
+        self.assertEqual(r['action']['intent'], 'flip')
+        self.assertEqual(r['action']['towerId'], 2)
+        self.assertEqual(r['before_layers'], ['blue', 'blue', 'blue'])
+        self.assertEqual(r['after_layers'], ['blue', 'blue', 'red'])
+        self.assertEqual(r['v4_delta'], {'red': 40, 'blue': -40})
+
 
 if __name__ == '__main__':
     unittest.main()

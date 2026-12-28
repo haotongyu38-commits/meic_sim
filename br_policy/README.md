@@ -53,3 +53,5 @@ node cli/sim.mjs benchmark --algo py:maxprofit_py --algo2 baseline --seeds 20 --
 
 前端 JS 策略的落点是 `Nuwa-R1/src/strategy.js` 的 `STRATEGIES`；注册后 MuJoCo 相机闭环
 `physim.grasp_place.run_camera_flip(strategy="your_strategy")` 会直接调用它。
+Python 自定义文件也可直接进相机闭环：`scripts/test_camera_policy.py --file upper_code/your.py`
+（接口见 `upper_code/README.md`）。
