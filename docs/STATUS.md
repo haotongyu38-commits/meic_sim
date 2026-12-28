@@ -1,5 +1,51 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 晚）· 上台阶稳定化 / V4 完整计分 / D455 相机感知闭环 / 上位机代码 drop-in
+
+- **上台阶稳定性**：stair-lift 力作动器改成带目标速度前馈的 PD（kp=400000, kd=10000，
+  |F|≤20000 N），并统计 tracking：
+  - seed 7：z tracking **max=0.0214 m**、**rms=0.00378 m**、峰值力 17.56 kN；
+  - 10 seeds 全 DONE，10 seed 最大 max=0.0214 m / 最大 rms=0.00378 m；DONE 后 80 步物理
+    沉降，最终 z=.71998、轮底=.600；
+  - 记录字段 `lift_tracking_max_m / lift_tracking_rms_m / lift_force_peak_n`；
+    `test_stairs_lift_is_force_driven_actuator` 断言 max<0.03、rms<0.012。
+  - 仍是 force-driven vertical lift（x/y/yaw 按 STAIRS planner 积分）；climb 滚轮 stowed，
+    不是接触式滚梯。
+- **完整 V4 计分 `physim/v4_score.py`**（逐条复刻 `match.js score()/finish()`）：
+  - transport 5×(blocksDelivered+capsDelivered−held)；塔 i 层 `(10<<i)*level`；
+    五色石 250 仅 ballOwner==side；保护法则 full≥2 且至少一满塔在 L2/公共 x=0（monotonic）；
+  - 终局顺序：总分→五色石→同色塔顶→L2 得分件→L1 得分件；
+  - 重要：`web_midgame_snapshot.json` 的 old red.score=705 是“球 owner 被重置为 null 前”
+    的旧值；按当前状态重算初始为 **red 455 / blue 350**（ball 0），与 blue 的旧 points
+    一致、与 red 除 ball 外一致；不沿用旧 score；
+  - 结果：stock 红块放到 tower7 → red 455→480（+20 塔分 +5 transport=+25）；翻 tower2
+    蓝帽 → red 455→495、blue 350→310（+40/−40、full 3/1）；ball=blue 时 blue 600 > red 455；
+  - `tests/test_v4_score.py` 4 项。
+- **D455 相机感知闭环 `physim/camera_perception.py`**：
+  - `perceive_towers`：D455 640×480 RGB+aligned depth → 反投影世界点 → 已知塔位空间分箱 →
+    各层 z 区间红/蓝像素多数投票；帽按**上半带**颜色判归属（cap_o5 初始上半蓝、
+    翻 180° 后上半红）；完全不读塔层真值；
+  - `build_camera_observation` 输出 Nuwa-R1 observation；`run_camera_flip`：
+    (1.20,-2.70) 相机观测 layer2=`blue/blue/blue` → maxprofit `flip tower2`
+    → 四舵轮驱到 (2.16,-2.70) → 腕部翻转 → 回到相机位重拍 → `blue/blue/red`；
+    V4 +40/−40；`tests/test_camera_perception.py` 2 项。
+- **“代码放进去就能测”上位机入口**：
+  - `br_policy/policies/maxprofit_policy.py` 是 Python 版 maxprofit，放进去即自动发现为
+    `maxprofit_py`；`br_policy/test_policy.py` 8 项通过；
+  - 新 `scripts/test_upper_code.py --policy maxprofit_py --vs baseline --seeds 20 --remaining 25`
+    一条命令跑 V4 整局随机残局（Python policy server），输出 mean Δ / 胜负 / 对照到
+    `artifacts/upper-code-*`；smoke 8 seeds：`mean_delta=26.875` vs baseline -10.625；
+  - JS 侧策略落点 `Nuwa-R1/src/strategy.js` 注册后，`run_camera_flip(strategy="你的名字")`
+    直接进 D455→maxprofit→MuJoCo 闭环（`maxprofit_decide.mjs` 已支持 argv 策略名）。
+  - “上位机代码”目前覆盖的是 BR 高层策略（Nuwa-R1/br_policy）与 meic_livo route/ramp/stairs；
+    如果你指的是 ROS 节点级 meic_livo 代码，请告知入口再按那个接。
+- 最新验证：`verify_all --run-id round-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 91）；audit seeds100=0；ramp/stairs 10/10。
+- 仍缺：真实接触式滚轮爬梯、地面→L1 全自主搬运、maxprofit 的 build/load/placeBall 执行、
+  R9/FastLIVO/实车标定。
+
+---
+
 ## 追加（2026-12-29）· 简单上台阶机构：主动升降作动器 + 可收起滚轮（保留原机构）
 
 - **不再用 `qpos[2]` 写死抬升**：`run_stairs` 默认 `physical_lift=True`，抬升由作用在

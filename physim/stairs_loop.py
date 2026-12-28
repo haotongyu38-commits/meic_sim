@@ -163,6 +163,11 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     crash = None
     last_pose = None
     lift_authorized = False
+    prev_target_z = None
+    lift_err_max = 0.0
+    lift_err_sq = 0.0
+    lift_err_n = 0
+    lift_force_peak = 0.0
 
     def send_command(cmd, now, note=""):
         nonlocal last_reject
@@ -356,10 +361,21 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         lift = lift_height(s, lift_start) if lift_authorized else 0.0
         if physical_lift:
             target_z = float(route.origin[2]) + float(robot.base_z) + lift
+            if prev_target_z is None:
+                prev_target_z = target_z
+            vz_cmd = (target_z - prev_target_z) / DT
+            prev_target_z = target_z
             # vertical jack / active suspension; do not snap qpos[2].
-            fz = robot_mass * 9.81 + 22000.0 * (target_z - float(data.qpos[2])) - 1600.0 * float(data.qvel[2])
-            data.qfrc_applied[2] = max(-6000.0, min(6000.0, fz))
+            # feed-forward target vz + critically damped PD around target height.
+            fz = (robot_mass * 9.81 + 400000.0 * (target_z - float(data.qpos[2]))
+                  + 10000.0 * (vz_cmd - float(data.qvel[2])))
+            data.qfrc_applied[2] = max(-20000.0, min(20000.0, fz))
             mj.mj_step(model, data)
+            err = float(data.qpos[2]) - target_z
+            lift_err_max = max(lift_err_max, abs(err))
+            lift_err_sq += err * err
+            lift_err_n += 1
+            lift_force_peak = max(lift_force_peak, abs(float(data.qfrc_applied[2])))
 
         if outcome in ("DONE", "UNCONFIRMED"):
             break
@@ -419,5 +435,8 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                    else "kinematic_mcu_assist_not_rigid_lift"),
         lift_authorized=bool(lift_authorized), lift_capable=bool(lift_capable),
         physical_lift=bool(physical_lift),
+        lift_tracking_max_m=round(lift_err_max, 6),
+        lift_tracking_rms_m=round(math.sqrt(lift_err_sq / max(1, lift_err_n)), 6),
+        lift_force_peak_n=round(lift_force_peak, 2),
         world="competition", route_config=str(route_config or CONFIG),
     )

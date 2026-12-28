@@ -1,0 +1,136 @@
+{
+  "ramp": [
+    {
+      "seed": 0,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 1,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 2,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 3,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 4,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 5,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 6,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 7,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 8,
+      "outcome": "DONE"
+    },
+    {
+      "seed": 9,
+      "outcome": "DONE"
+    }
+  ],
+  "stairs": [
+    {
+      "seed": 0,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 1,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 2,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 3,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 4,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 5,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 6,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 7,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 8,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    },
+    {
+      "seed": 9,
+      "outcome": "DONE",
+      "z": 0.72,
+      "mode": "force_driven_vertical_stair_lift_xy_planner",
+      "max_err": 0.021358,
+      "rms": 0.003781,
+      "peakF": 17557.46
+    }
+  ]
+}

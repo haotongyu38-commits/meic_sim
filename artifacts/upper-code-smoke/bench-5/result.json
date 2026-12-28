@@ -1,0 +1,61 @@
+{
+  "a": {
+    "episode_id": "bench-5",
+    "parent_id": null,
+    "algo": "py:maxprofit_py",
+    "side": "red",
+    "implementation": "python_process",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 830,
+    "final_score": 810,
+    "score_delta": -20,
+    "ball_points": 250,
+    "full_towers": 4,
+    "full_towers_delta": 0,
+    "first_decision_time_s": 155,
+    "first_decision_latency_s": 0,
+    "first_action": {
+      "intent": "build",
+      "towerId": 5,
+      "confidence": 0.783952,
+      "reason": "收益树：放中段，估值 26.8，d=3.256m"
+    },
+    "decisions_count": 29,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180,
+    "policy_version": "maxprofit_py@a456d76d807f",
+    "policy_failures": [],
+    "timeouts": 0,
+    "invalid_actions": 0
+  },
+  "b": {
+    "episode_id": "bench-5",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 830,
+    "final_score": 810,
+    "score_delta": -20,
+    "ball_points": 250,
+    "full_towers": 4,
+    "full_towers_delta": 0,
+    "first_decision_time_s": 155.02,
+    "first_decision_latency_s": 0.02,
+    "first_action": {
+      "intent": "build",
+      "confidence": 0.8,
+      "reason": "向可见且可建的塔放置大块",
+      "towerId": 5
+    },
+    "decisions_count": 29,
+    "target_changes": 0,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

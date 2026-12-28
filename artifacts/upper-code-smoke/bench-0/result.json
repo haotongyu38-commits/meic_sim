@@ -1,0 +1,61 @@
+{
+  "a": {
+    "episode_id": "bench-0",
+    "parent_id": null,
+    "algo": "py:maxprofit_py",
+    "side": "red",
+    "implementation": "python_process",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 515,
+    "final_score": 595,
+    "score_delta": 80,
+    "ball_points": 0,
+    "full_towers": 4,
+    "full_towers_delta": 0,
+    "first_decision_time_s": 155,
+    "first_decision_latency_s": 0,
+    "first_action": {
+      "intent": "flip",
+      "towerId": 8,
+      "confidence": 0.66,
+      "reason": "收益树：无合适建造目标 → 翻塔估值 323.7"
+    },
+    "decisions_count": 25,
+    "target_changes": 1,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180,
+    "policy_version": "maxprofit_py@a456d76d807f",
+    "policy_failures": [],
+    "timeouts": 0,
+    "invalid_actions": 0
+  },
+  "b": {
+    "episode_id": "bench-0",
+    "parent_id": null,
+    "algo": "baseline",
+    "side": "red",
+    "started_at_s": 155,
+    "remaining_at_start_s": 25,
+    "initial_score": 515,
+    "final_score": 515,
+    "score_delta": 0,
+    "ball_points": 0,
+    "full_towers": 3,
+    "full_towers_delta": -1,
+    "first_decision_time_s": 155.02,
+    "first_decision_latency_s": 0.02,
+    "first_action": {
+      "intent": "flip",
+      "confidence": 0.5,
+      "reason": "无塔可建，改翻塔",
+      "towerId": 8
+    },
+    "decisions_count": 33,
+    "target_changes": 1,
+    "violations": [],
+    "over": true,
+    "final_time_s": 180
+  }
+}

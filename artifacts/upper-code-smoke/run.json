@@ -1,0 +1,28 @@
+{
+  "run_id": "upper-code-smoke",
+  "algoA": "py:maxprofit_py",
+  "algoB": "baseline",
+  "side": "red",
+  "seeds": 8,
+  "remaining": 25,
+  "stats": {
+    "n": 8,
+    "mean_delta": 26.875,
+    "sd": 35.551,
+    "ci95": 24.635,
+    "wins": {
+      "py:maxprofit_py": 4,
+      "baseline": 0,
+      "draw": 4
+    },
+    "same_first_decision": 3,
+    "same_first_rate": 0.375,
+    "mean_score_delta": {
+      "py:maxprofit_py": 16.25,
+      "baseline": -10.625
+    },
+    "violations": 0,
+    "conclusion": "py:maxprofit_py 显著占优"
+  },
+  "implementation": "python_process"
+}

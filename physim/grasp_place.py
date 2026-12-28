@@ -99,6 +99,8 @@ def run_grasp_place(seed=7):
     rid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'wrist_link')
     eqid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_EQUALITY, 'grasp_' + blk)
     before = tower_points(m, d)
+    from .v4_score import score_state
+    score_before = score_state(m, d)
     b0 = d.xpos[bid].copy()
     events = []
     # 1) approach the red stock block from the east, at floor level, lift down; jaws open.
@@ -150,12 +152,15 @@ def run_grasp_place(seed=7):
     d.ctrl[_aid(m, 'lift_joint')] = qts2['lift_joint'] + .12
     __import__('mujoco').mj_step(m, d, nstep=400)
     after = tower_points(m, d)
+    score_after = score_state(m, d, delivered_blocks={'red': 1})  # stock block delivered to tower7
     return {
         'block': blk, 'start_xyz': b0.tolist(), 'lifted_xyz': lifted.tolist(),
         'final_xyz': d.xpos[bid].tolist(), 'weld_active_before_release': True,
         'weld_active_after': bool(d.eq_active[eqid]),
         'tower_points_before': before, 'tower_points_after': after,
         'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
+        'v4_before': score_before, 'v4_after': score_after,
+        'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score'] for k in ('red', 'blue')},
         'events': events, 'ncon': int(d.ncon),
     }
 
@@ -179,6 +184,8 @@ def run_flip_cap(seed=7):
     top = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_1_blue')
     low = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_0_blue')
     before = tower_points(m, d)
+    from .v4_score import score_state
+    score_before = score_state(m, d)
     c0 = d.xpos[bid].copy(); rzz0 = float(d.xmat[bid].reshape(3, 3)[2, 2])
     # approach tower2 cap at L1 (2.7,-2.7,1.4) from the west, yaw 0, on L1 top
     qts = {'lift_joint': 1.4 - (.721 + .295), 'reach_joint': .35, 'wrist_joint': 0.0,
@@ -209,6 +216,7 @@ def run_flip_cap(seed=7):
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     after = tower_points(m, d)
+    score_after = score_state(m, d)
     rzz_after = float(d.xmat[bid].reshape(3, 3)[2, 2])
     return {
         'cap': cap, 'start_xyz': c0.tolist(), 'lifted_xyz': lifted.tolist(),
@@ -219,6 +227,8 @@ def run_flip_cap(seed=7):
         'tower_points_before': before, 'tower_points_after': after,
         'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
         'delta_full': {k: after['full'][k] - before['full'][k] for k in ('red', 'blue')},
+        'v4_before': score_before, 'v4_after': score_after,
+        'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score'] for k in ('red', 'blue')},
         'weld_active_after': bool(d.eq_active[eqid]),
     }
 
@@ -306,6 +316,8 @@ def run_autonomous_flip(seed=7):
     mj.mj_forward(m, d)
     base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
     before = tower_points(m, d)
+    from .v4_score import score_state
+    score_before = score_state(m, d)
     # real decision tree: MuJoCo state -> observation -> Nuwa-R1 maxprofit -> action
     action, _obs = maxprofit_select_flip(m, d, side='red')
     if action.get('intent') != 'flip':
@@ -350,12 +362,15 @@ def run_autonomous_flip(seed=7):
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     after = tower_points(m, d)
+    score_after = score_state(m, d)
     return {'target': target, 'decision': action, 'start_xy': [1.55, -2.70], 'target_base_xy': list(pose_target[:2]),
             'drive': drive, 'achieved_xy': achieved.tolist(),
             'rzz_flipped': rzz_flipped, 'rzz_final': float(d.xmat[bid].reshape(3, 3)[2, 2]),
             'final_cap_xyz': d.xpos[bid].tolist(), 'weld_active_after': bool(d.eq_active[eqid]),
             'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
-            'tower_points_after': after}
+            'tower_points_after': after,
+            'v4_before': score_before, 'v4_after': score_after,
+            'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score'] for k in ('red', 'blue')}}
 
 
 def _node_exe():
@@ -413,7 +428,7 @@ def build_maxprofit_obs(m, d, remaining_s=60.0, side='red'):
     }
 
 
-def maxprofit_select_flip(m, d, side='red'):
+def maxprofit_select_flip(m, d, side='red', strategy='maxprofit'):
     """Run the real Nuwa-R1 maxprofit JS strategy on a MuJoCo-derived observation."""
     import subprocess
     obs = build_maxprofit_obs(m, d, remaining_s=60.0, side=side)
@@ -424,3 +439,84 @@ def maxprofit_select_flip(m, d, side='red'):
         raise RuntimeError('maxprofit bridge failed: ' + p.stderr[-500:])
     action = json.loads(p.stdout)
     return action, obs
+
+
+def maxprofit_decide_obs(obs, strategy='maxprofit'):
+    """Run a Nuwa-R1 JS strategy (default maxprofit) on an observation dict."""
+    import subprocess
+    script = ROOT / 'Nuwa-R1' / 'scripts' / 'maxprofit_decide.mjs'
+    p = subprocess.run([_node_exe(), str(script), strategy], input=json.dumps(obs), capture_output=True,
+                       text=True, timeout=30)
+    if p.returncode != 0:
+        raise RuntimeError('maxprofit bridge failed: ' + p.stderr[-500:])
+    return json.loads(p.stdout)
+
+
+def run_camera_flip(seed=7, strategy='maxprofit'):
+    """D455 RGB-D → tower perception → strategy → wheel drive → wrist flip → re-perceive.
+
+    Closed loop using camera pixels/depth for the observation; no tower-truth layers
+    are passed to the decision tree.  Start/end camera viewpoint is (1.20,-2.70) on L1.
+    strategy: any registered Nuwa-R1/src/strategy.js name (maxprofit default; drop in
+    your own JS strategy there and pass its name).
+    """
+    import mujoco as mj
+    from .camera_perception import build_camera_observation
+    m = load_scene_model()
+    d = mj.MjData(m)
+    d.qpos[:7] = [1.20, -2.70, .721, 1, 0, 0, 0]
+    d.qvel[:] = 0
+    mj.mj_forward(m, d)
+    from .v4_score import score_state
+    score_before = score_state(m, d)
+    obs_before, perc_before = build_camera_observation(m, d, remaining_s=60.0, side='red')
+    action = maxprofit_decide_obs(obs_before, strategy)
+    if action.get('intent') != 'flip':
+        raise RuntimeError('camera maxprofit did not choose flip: ' + json.dumps(action))
+    tid = int(action['towerId'])
+    cap_entry = next(p for p in prop_layout()
+                     if p['kind'] == 'cap' and int(p.get('tower', -1)) == tid and p['name'].endswith('_blue'))
+    cap = cap_entry['name']; bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
+    cap_xyz = d.xpos[bid].copy()
+    base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
+    pose_target = (float(cap_xyz[0]) - (.17 + .35), float(cap_xyz[1]), 0.0)
+    drive_to = drive_base_to(m, d, pose_target[:2], target_yaw=pose_target[2])
+    # ---- wrist flip at current base pose (same sequence as run_autonomous_flip) ----
+    qts = {'lift_joint': float(cap_xyz[2]) - (.721 + .295), 'reach_joint': .35,
+           'wrist_joint': 0.0, 'jaw_left_joint': .07, 'jaw_right_joint': .07}
+    for jn, v in qts.items():
+        d.qpos[int(m.joint(jn).qposadr[0])] = v
+        d.ctrl[_aid(m, jn)] = v
+    mj.mj_forward(m, d); mj.mj_step(m, d, nstep=40)
+    for jn in ('jaw_left_joint', 'jaw_right_joint'):
+        d.ctrl[_aid(m, jn)] = -.02
+    mj.mj_step(m, d, nstep=160)
+    rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
+    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
+    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
+    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
+    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
+    mj.mj_step(m, d, nstep=250)
+    d.ctrl[_aid(m, 'wrist_joint')] = math.pi
+    mj.mj_step(m, d, nstep=450)
+    rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
+    mj.mj_step(m, d, nstep=220)
+    d.eq_active[eqid] = 0
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .06; d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
+    mj.mj_step(m, d, nstep=400)
+    # back up to the camera viewpoint for a fresh RGB-D observation
+    drive_back = drive_base_to(m, d, (1.20, -2.70), target_yaw=0.0)
+    score_after = score_state(m, d)
+    obs_after, perc_after = build_camera_observation(m, d, remaining_s=60.0, side='red')
+    return {'action': action, 'target_cap': cap, 'drive_to': drive_to, 'drive_back': drive_back,
+            'before_layers': perc_before['towers'][tid]['layers'],
+            'after_layers': perc_after['towers'][tid]['layers'],
+            'obs_before': obs_before, 'obs_after': obs_after,
+            'perc_before': perc_before, 'perc_after': perc_after,
+            'rzz_flipped': rzz_flipped,
+            'v4_before': score_before, 'v4_after': score_after,
+            'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score']
+                         for k in ('red', 'blue')}}

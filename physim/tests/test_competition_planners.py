@@ -64,6 +64,10 @@ class CompetitionPlannerTest(unittest.TestCase):
         self.assertIn("force_driven", r["lift_mode"])
         self.assertEqual(r["pose_source"], "mujoco_stairs_force_lift")
         self.assertGreater(max(saved["forces"]), 100.0)  # real vertical force, not qpos snap
+        # stability: z must track the target stair height with bounded lag, not oscillate
+        self.assertLess(r["lift_tracking_max_m"], 0.03)
+        self.assertLess(r["lift_tracking_rms_m"], 0.012)
+        self.assertGreater(r["lift_force_peak_n"], 500.0)
 
     def test_stairs_done_rests_on_platform_after_settle(self):
         import mujoco as mj

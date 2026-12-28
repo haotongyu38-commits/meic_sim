@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "stair-lift2-final-20261228",
+    "run_id": "round-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 85
+        "tests": 91
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,12 +511,12 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "stair-lift2-final-20261228",
+    "latest_full_run": "round-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
       "ok": true,
-      "detail": "artifacts/stair-lift2-final-20261228/seed_sweep.json"
+      "detail": "artifacts/round-final-20261228/seed_sweep.json"
     },
     "stair_scan_robustness": "density 188x76 (140x56 was occluded by nearby legal towers; one seed failed before)"
   },
@@ -653,7 +653,19 @@
       "stowed_q": 0,
       "load_bearing": false,
       "note": "stowed auxiliary rollers only; group2, contype=0, excluded from MID360 mask"
-    }
+    },
+    "stability_pd": {
+      "kp": 400000,
+      "kd": 10000,
+      "force_limit_n": 20000,
+      "feedforward": "target vz"
+    },
+    "lift_tracking_max_m_seed7": 0.021358,
+    "lift_tracking_rms_m_seed7": 0.003781,
+    "lift_force_peak_n_seed7": 17557.46,
+    "ten_seed_max_tracking_max_m": 0.021358,
+    "ten_seed_max_tracking_rms_m": 0.003781,
+    "ten_seed_done": 10
   },
   "decision_tree": {
     "module": "Nuwa-R1/src/strategy.js createMaxProfit (registered maxprofit)",
@@ -824,5 +836,87 @@
     },
     "executed": "run_autonomous_flip: wheel drive 5.52s → wrist flip → score red+40 blue-40",
     "scope": "one high-level action (flip); observation is model-derived visible/level, NOT D455 pixels; build/load/placeBall execution not wired"
+  },
+  "v4_score": {
+    "module": "physim/v4_score.py score_state",
+    "rules": "match.js score()/finish(): transport 5*(blocksDelivered+capsDelivered-held); tower (10<<i)*level; ball 250 iff ballOwner; protection full>=2 and shared L2/x0 monotonic; tiebreak total->ball->full->l2Count->l1Count",
+    "initial_rules_score": {
+      "red": 455,
+      "blue": 350,
+      "note": "old snapshot red.score 705 was stale (ball owner reset to null); recomputed with current ballOwner=None"
+    },
+    "initial_points": {
+      "red": {
+        "transport": 105,
+        "l1": 110,
+        "l2": 240,
+        "ball": 0
+      },
+      "blue": {
+        "transport": 90,
+        "l1": 100,
+        "l2": 160,
+        "ball": 0
+      }
+    },
+    "after_block_stack": {
+      "red": 480,
+      "blue": 350,
+      "delta": {
+        "red": 25,
+        "blue": 0
+      }
+    },
+    "after_flip": {
+      "red": 495,
+      "blue": 310,
+      "delta": {
+        "red": 40,
+        "blue": -40
+      }
+    },
+    "ball_owner_blue_score": 600,
+    "tests": "physim/tests/test_v4_score.py (4)"
+  },
+  "camera_perception": {
+    "module": "physim/camera_perception.py",
+    "method": "D455 RGB+aligned depth backprojection -> tower spatial binning -> z-layer red/blue majority; cap owner by top-half band",
+    "run": "run_camera_flip",
+    "before_tower2_layers": [
+      "blue",
+      "blue",
+      "blue"
+    ],
+    "after_tower2_layers": [
+      "blue",
+      "blue",
+      "red"
+    ],
+    "decision": {
+      "intent": "flip",
+      "towerId": 2
+    },
+    "v4_delta": {
+      "red": 40,
+      "blue": -40
+    },
+    "tests": "physim/tests/test_camera_perception.py (2)",
+    "uses_tower_truth_for_layers": false
+  },
+  "upper_code_harness": {
+    "python_policy_dir": "br_policy/policies/",
+    "auto_discovered_example": "maxprofit_py (maxprofit_policy.py)",
+    "runner": "scripts/test_upper_code.py (python br_policy policy -> Nuwa-R1 V4 match random endgames)",
+    "smoke": {
+      "seeds": 8,
+      "remaining": 25,
+      "policy_mean_delta": 26.875,
+      "baseline_mean_delta": -10.625,
+      "wins": 4,
+      "draws": 4
+    },
+    "js_strategy": "Nuwa-R1/src/strategy.js registered; run_camera_flip(strategy=name) invokes it via maxprofit_decide.mjs",
+    "meic_livo_route": "route_decision.run_entry_decision / Journey",
+    "scope": "high-level BR policy + meic_livo route/ramp/stairs; ROS node-level meic_livo drop-in not yet wired"
   }
 }
