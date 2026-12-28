@@ -20,6 +20,24 @@ def font(size):
     return ImageFont.truetype("DejaVuSans.ttf",size)
 
 
+REASONS = {
+    "side_clearance":"侧向余量低于 100 mm，禁止进入",
+    "unknown_support":"前方地面证据不足",
+    "step_drop_obstacle":"检测到落差或障碍",
+    "cloud_timeout":"地形扫描超时",
+    "off_centre":"偏离坡道中线",
+    "alignment_failed":"坡前对正失败",
+    "grade_mismatch":"姿态与坡度不符",
+    "slip_or_overspeed":"疑似打滑或超速",
+    "cross_slope":"横向高差过大",
+    "abrupt_grade":"纵向坡度突变",
+    "not_ready":"等待下位机就绪",
+    "outside_staging_pose":"未到达坡前准备区",
+    "pose_timeout":"位姿超时",
+    "pose_jump":"位姿跳变",
+}
+
+
 class Panel:
     def __init__(self, route):
         self.route = route
@@ -81,6 +99,25 @@ class Panel:
                       (880,70,"D455  RGB"),(880,316,"深度   红近 / 蓝远")]:
             d.rounded_rectangle((x,y,x+167,y+32),6,fill=BG)
             text(x+8,y+3,s)
+        support = f.get("support_window")
+        if support:
+            cells=support["cells"]
+            d.rounded_rectangle((623,74,844,164+10*len(cells)),8,fill=BG)
+            text(635,80,"通行检查   车头 ↑",TEXT,16)
+            colors=("#e2a63d","#43ccb1","#fd525e")
+            for i,row in enumerate(reversed(cells)):
+                for j,status in enumerate(reversed(row)):
+                    x,y=637+j*24,115+i*10
+                    d.rectangle((x,y,x+20,y+7),fill=colors[status])
+            y=122+10*len(cells)
+            if support["entry_blocked"] or support["stale"]:
+                text(637,y,"入口异常" if support["entry_blocked"] else "扫描过期",colors[2],16)
+            else:
+                for j,name in enumerate(("未知","支撑","危险")):
+                    text(640+68*j,y,name,colors[j],15)
+        if f["ctrl_reason"]:
+            d.rounded_rectangle((25,475,565,523),7,fill=BG)
+            text(38,483,REASONS.get(f["ctrl_reason"],f["ctrl_reason"]),ORANGE,19)
         text(28,561,"底盘与机构   /   MEIC",GREEN,19)
         vx,vy,wz = f["mcu_output"]
         margin = f["clearance_m"]

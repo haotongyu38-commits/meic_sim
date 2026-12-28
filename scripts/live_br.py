@@ -124,6 +124,7 @@ def main():
     p.add_argument("--seed",type=int,default=7)
     p.add_argument("--seconds",type=float,default=35.)
     p.add_argument("--sim-only",action="store_true")
+    p.add_argument("--block",action="store_true",help="Add a fixed 350 mm obstacle on the ramp")
     p.add_argument("--judge",action="store_true",help="Publish actual base trajectory for isolated judging only")
     p.add_argument("--snapshot",type=Path)
     p.add_argument("--offset",type=float,default=0.)
@@ -133,7 +134,7 @@ def main():
         p.error("invalid time, lateral offset or yaw in radians")
     route=load_route(RAMP,args.direction,training=True)
     panel=Panel(route)
-    ros=gui=window=None
+    ros=gui=window=result=None
 
     def receive(kind,ns,data):
         panel.receive(kind,ns,data)
@@ -165,17 +166,23 @@ def main():
                                       "--ros-args","-p","use_sim_time:=true"])
         def capture(f):
             tick(f)
+            if window and f["final"]:
+                window.show(f,stream.ns)
+                if ros and stream.ns%50000000:
+                    ros.update(f,stream.ns)
             if args.snapshot and f["final"]:
                 panel.draw(f,stream.ns).save(args.snapshot)
         result=run_integrated(world="competition",direction=args.direction,route_config=RAMP,
             max_time_s=args.seconds,seed=args.seed,spawn_lateral_m=args.offset,
-            spawn_yaw_error_rad=args.yaw,record_every=1,record_callback=capture)
+            spawn_yaw_error_rad=args.yaw,record_every=1,record_callback=capture,debug_cells=True,ramp_block=args.block)
         print(result["outcome"],result["reason"],panel.counts,flush=True)
         if window:
             window.pump(ros,gui,result["outcome"]+" "+result["reason"])
         return 0 if result["outcome"]=="DONE" else 2
     except ExitWindow:
-        return 0
+        if result is None:
+            return 130
+        return 0 if result["outcome"]=="DONE" else 2
     finally:
         if gui and gui.poll() is None:
             gui.terminate()

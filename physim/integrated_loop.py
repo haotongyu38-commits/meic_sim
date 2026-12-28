@@ -131,7 +131,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                    record_every: int = 40, world: str = "ramp",
                    route_config: str = None, spawn_s: float = -0.5,
                    scan_elevation=None, competition_visuals=True, direction="up",
-                   spawn_lateral_m=0., spawn_yaw_error_rad=0.) -> LoopResult:
+                   spawn_lateral_m=0., spawn_yaw_error_rad=0., debug_cells=False, ramp_block=False) -> LoopResult:
     """跑一局坡道闭环，返回结果与（可选）逐控制帧 trace。
 
     faults:
@@ -154,11 +154,24 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     start_yaw = float(route.heading + spawn_yaw_error_rad)
     start_xyz = (sx, sy, float(route.origin[2]) + float(robot.base_z))
     if world == "competition":
-        model = mj.MjModel.from_xml_string(competition_scene(
+        xml = competition_scene(
             robot, extrinsics, spawn=(sx, sy, start_yaw), visuals=competition_visuals,
             all_vehicles=competition_visuals, with_props=competition_visuals,
-        ))
+        )
+        if ramp_block:
+            # Anchored 350 mm collision fixture resting on the grade.
+            bx, by = route.origin[:2] + route.axes[0]*.85
+            bz = float(route.surface(.85))+.175*math.hypot(1.,route.rise/route.run)
+            slope = math.atan2(route.rise,route.run)
+            obstacle = (f'<body name="blocked_lane" pos="{bx} {by} {bz}" '
+                        f'axisangle="{route.axes[0,1]} {-route.axes[0,0]} 0 {slope}">'
+                        '<geom name="lane_block" type="box" size=".175 .175 .175" '
+                        'rgba=".95 .22 .06 1" group="1" contype="2" conaffinity="3"/></body>')
+            xml = xml.replace("</worldbody>", obstacle+"</worldbody>")
+        model = mj.MjModel.from_xml_string(xml)
     else:
+        if ramp_block:
+            raise ValueError("ramp_block requires competition world")
         model = mj.MjModel.from_xml_string(scene(robot))
     data = mj.MjData(model)
     base_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, "base")
@@ -233,6 +246,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     stop_sent_for_fault = False
     crash = None
     ctrl_phase_before = None
+    debug_window = None
     action_task = None
     last_scan_count = 0
     last_scan_pts = None
@@ -339,8 +353,10 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 controller_started = False
 
             # 控制器始终拿到真实推导的许可状态（不是常量 True）。
-            desired = ctrl.tick(now, last_pose, ready)
             ctrl_phase_before = ctrl.phase
+            desired = ctrl.tick(now, last_pose, ready)
+            if debug_cells and last_pose is not None:
+                debug_window = ctrl.terrain.diagnostics(now, last_pose.s)
 
             # 物理完成证据 → VirtualMCU 只在证据齐全时 SUCCEEDED。
             ev = _evidence_ramp(data, base_id, route, stable_since, now)
@@ -493,7 +509,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 "evidence": last_ev or {}, "outcome": outcome,
                 "link_task": int(link.task), "link_running": bool(link.running),
                 "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
-                "clearance_m": ctrl.margin,
+                "clearance_m": ctrl.margin, "support_window": debug_window,
                 "scan_stamp": ctrl.terrain.stamp,
                 "model": model, "data": data, "final": False,
             })
@@ -521,7 +537,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             "evidence": last_ev or {}, "outcome": outcome,
             "link_task": int(link.task), "link_running": bool(link.running),
             "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
-            "clearance_m": ctrl.margin,
+            "clearance_m": ctrl.margin, "support_window": debug_window,
             "scan_stamp": ctrl.terrain.stamp,
             "model": model, "data": data, "final": True,
         })

@@ -159,20 +159,31 @@ class Terrain:
         self.last.flat[hits] = stamp
         self.z.flat[hits] = sums[hits] / counts[hits]
 
+    def window(self, now, s, front):
+        band = ((self.centres + self.ds/2 >= max(0., s + front - 0.04))
+                & (self.centres - self.ds/2 <= s + 0.84))
+        ttl = np.where(self.centres[band,None] > s + .60, .32, 2.1)
+        return band, now-self.support[band] > ttl, now-self.danger[band] <= 2.5
+
+    def diagnostics(self, now, s):
+        """Return detached cell status for visualization only."""
+        band, missing, danger = self.window(now, s, self.r.length/2)
+        stale = not 0 <= now-self.stamp <= .16
+        state = np.where(danger, 2, np.where(missing | stale, 0, 1))
+        return dict(s=self.centres[band].tolist(), ds=self.ds, cells=state.tolist(),
+                    z=self.z[band].copy(), stale=stale,
+                    entry_blocked=bool(s < 0 and now-self.entry_danger <= 2.5))
+
     def check(self, now, s, front):
         if not 0 <= now - self.stamp <= 0.16:
             return "cloud_timeout"
-        # Check all strips, including both wheel lanes. Near cells move into the
-        # scanner blind spot; only retain evidence acquired during this traversal.
-        band = ((self.centres + self.ds/2 >= max(0., s + front - 0.04))
-                & (self.centres - self.ds/2 <= s + 0.84))
+        band, missing, danger = self.window(now, s, front)
         if not band.any():
             return "outside_terrain"
         if ((s < 0 and now-self.entry_danger <= 2.5) or
-                (now - self.danger[band] <= 2.5).any()):
+                danger.any()):
             return "step_drop_obstacle"
-        ttl = np.where(self.centres[band, None] > s + 0.60, 0.32, 2.1)
-        self.missing = int(np.count_nonzero(now - self.support[band] > ttl))
+        self.missing = int(np.count_nonzero(missing))
         if self.missing:
             return "unknown_support"
         heights = self.z[band]
@@ -275,7 +286,17 @@ class Ramp(Traversal):
         heading = abs(p.yaw) + abs(wz)*r.reaction_s
         half_y = lateral + longitudinal*math.sin(heading)
         half_x = longitudinal + lateral*math.sin(heading)
-        self.margin = float(r.width/2 - abs(p.y) - half_y - r.uncertainty - r.stopping(abs(vy)))
+        swept_y = abs(p.y) + r.stopping(abs(vy))
+        # Only on the flat staging pad, bound both endpoints of the
+        # signed braking sweep. Turning toward zero can overshoot it.
+        if (self.phase in ("WAIT", "ALIGN") and
+                s + half_x + r.uncertainty + r.stopping(abs(vx)) < 0):
+            swept_y = max(abs(p.y), abs(p.y + math.copysign(r.stopping(abs(vy)), vy)))
+            angle = max(abs(p.yaw), abs(p.yaw + wz*r.reaction_s))
+            # Include the interior maximum for short, wide vehicles.
+            angle = min(angle, math.atan2(longitudinal, lateral))
+            half_y = lateral*math.cos(angle) + longitudinal*math.sin(angle)
+        self.margin = float(r.width/2 - swept_y - half_y - r.uncertainty)
         if self.margin < 0.10:
             return self.stop("side_clearance")
         # Refuse a speed/tilt combination that would outrun observed support.

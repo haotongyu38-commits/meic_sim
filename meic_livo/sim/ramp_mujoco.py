@@ -143,8 +143,12 @@ class Scanner:
         self.index = (self.index + 1) % len(self.sweeps)
         mj.mj_multiRay(model, data, origin, rays.ravel(), self.groups, 1, -1, self.ids,
                        self.distance, None, len(rays), 3.)
-        gg = model.geom_group[self.ids]
-        valid = (self.distance > .1) & ((gg == 0) | (gg == 3)) & (self.rng.random(len(rays)) > .14)
+        # Group 1 also contains other vehicles and props. Mask only our
+        # own kinematic tree after raycasting, preserving self-occlusion.
+        ids = np.maximum(self.ids, 0)
+        own = model.body_rootid[model.geom_bodyid[ids]] == model.body_rootid[self.body_id]
+        valid = ((self.ids >= 0) & (self.distance > .1) & ~own
+                 & (self.rng.random(len(rays)) > .14))
         distance = self.distance[valid] + self.rng.normal(0., .004, valid.sum())
         if body_points:
             points = self.sweeps[(self.index - 1) % len(self.sweeps)][valid] * distance[:, None]
