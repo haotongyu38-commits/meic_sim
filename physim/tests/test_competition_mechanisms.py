@@ -37,7 +37,7 @@ class CompetitionMechanismTest(unittest.TestCase):
                 self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + gn), 0, prefix + gn)
         # simple auxiliary stair rollers (retracted at q=0) on all four vehicles
         for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
-            for cs in ("front", "rear"):
+            for cs in ("left", "right"):
                 for jn in ("climb_" + cs + "_joint", "climb_" + cs + "_wheel_joint"):
                     self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_JOINT, prefix + jn), 0, prefix + jn)
                 self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + "climb_" + cs + "_tire"), 0)

@@ -172,18 +172,18 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         '</body>'
     ]
     out.append('</body>')   # closes lift_link
-    # ---- simple auxiliary stair-roller mechanism (retractable, 2 per vehicle) --
-    # Default q=0 is retracted so ramps/field behaviour is unchanged.  A positive
-    # slide q lowers a big (r=.17 m) driven roller; both front/rear rollers can
-    # physically climb the .15 m entry stairs.
-    for cs, cx in (("front", .38), ("rear", -.38)):
+    # ---- center screw-lift pair (left/right) for stair climbing -------------
+    # q=0 retracted: two middle wheels (left/right) sit above ground; slide q
+    # extends them down; when they press on the stair/ground they lift the
+    # chassis.  Driven/rolling wheels, true contacts; no virtual qfrc lift.
+    for cs, cy in (("left", .17), ("right", -.17)):
         out.append(
-            f'<body name="{nm("climb_" + cs + "_link")}" pos="{cx:.3f} 0 .16">'
-            f'<joint name="{nm("climb_" + cs + "_joint")}" type="slide" axis="0 0 -1" range="0 .105" armature=".12" damping="1.5"/>'
+            f'<body name="{nm("climb_" + cs + "_link")}" pos="0 {cy:.3f} .22">'
+            f'<joint name="{nm("climb_" + cs + "_joint")}" type="slide" axis="0 0 -1" range="0 .70" armature=".15" damping="4.0"/>'
             f'<joint name="{nm("climb_" + cs + "_wheel_joint")}" type="hinge" axis="0 1 0" armature=".02" damping=".05"/>'
-            f'<inertial pos="0 0 0" mass=".6" diaginertia=".004 .004 .004"/>'
-            f'<geom name="{nm("climb_" + cs + "_tire")}" type="sphere" size=".17" mass=".6" group="2" contype="0" conaffinity="0" friction="1.15 .005 .0001" rgba=".95 .42 .08 1"/>'
-            f'<geom name="{nm("climb_" + cs + "_hub")}" type="cylinder" size=".045 .09" pos="0 .0 .0" mass="0" group="2" contype="0" conaffinity="0" rgba=".18 .18 .18 1"/>'
+            f'<inertial pos="0 0 0" mass=".55" diaginertia=".003 .003 .003"/>'
+            f'<geom name="{nm("climb_" + cs + "_tire")}" type="sphere" size=".10" mass=".55" group="2" contype="2" conaffinity="1" friction="1.2 .005 .0001" rgba=".18 .18 .20 1"/>'
+            f'<geom name="{nm("climb_" + cs + "_hub")}" type="cylinder" size=".03 .07" pos="0 0 0" mass="0" group="2" contype="0" conaffinity="0" rgba=".78 .78 .80 1"/>'
             '</body>')
     out.append('</body>')   # closes base
     acts = "".join(
@@ -195,9 +195,9 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
              f'<position joint="{nm("jaw_left_joint")}" kp="600" kv="30" forcerange="-60 60"/>'
              f'<position joint="{nm("jaw_right_joint")}" kp="600" kv="30" forcerange="-60 60"/>')
     acts += ''.join(
-        f'<position joint="{nm("climb_" + cs + "_joint")}" kp="500" kv="30" forcerange="-80 80"/>'
-        f'<velocity joint="{nm("climb_" + cs + "_wheel_joint")}" kv="8" forcerange="-14 14"/>'
-        for cs in ("front", "rear"))
+        f'<position joint="{nm("climb_" + cs + "_joint")}" kp="1500" kv="80" forcerange="-500 500"/>'
+        f'<velocity joint="{nm("climb_" + cs + "_wheel_joint")}" kv="8" forcerange="-20 20"/>'
+        for cs in ("left", "right"))
     return "".join(out), acts, "".join(mesh_assets), "".join(mat_assets)
 
 
