@@ -55,9 +55,9 @@ def panel(title,section,footer):
     return im,d
 
 
-def visual_model():
+def visual_model(source=URDF):
     # Visual-only tree, without field or physics. Use the URDF local frames.
-    robot=ET.parse(URDF)
+    robot=ET.parse(source)
     root=ET.fromstring('<mujoco><compiler angle="radian" eulerseq="XYZ" fusestatic="false"/>'
         '<visual><global offwidth="900" offheight="600"/><headlight ambient=".57 .57 .57" diffuse=".6 .6 .6"/></visual>'
         '<asset/><worldbody/></mujoco>')
@@ -77,7 +77,7 @@ def visual_model():
             g=v.find('geometry')[0]
             mat=v.find('material')
             color=colors.get(mat.get('name'),'.22 .46 .63 1') if mat is not None else '.3 .5 .7 1'
-            color={'jaw_left_link':'1 .52 .13 1','jaw_right_link':'.15 .94 .82 1',
+            color=color if source!=URDF else {'jaw_left_link':'1 .52 .13 1','jaw_right_link':'.15 .94 .82 1',
                    'wrist_link':'.92 .9 .95 1','reach_link':'.42 .8 .93 .24',
                    'lift_link':'.25 .52 .70 .65'}.get(name,color)
             a=dict(type=g.tag,pos=o.get('xyz'),euler=o.get('rpy','0 0 0'),rgba=color)
@@ -91,12 +91,12 @@ def visual_model():
                 a['size']=vec(float(g.get('radius')),float(g.get('length'))/2)
             ET.SubElement(b,'geom',**a)
         # Coordinate guides for the schematic upper assembly. No collisions.
-        if name=='base_link':
+        if source==URDF and name=='base_link':
             for y in [-.16,.16]:
                 ET.SubElement(b,'geom',type='cylinder',size='.009 .47',pos=vec(-.034,y,.54),rgba='.69 .81 .92 .8')
-        if name=='lift_link':
+        if source==URDF and name=='lift_link':
             ET.SubElement(b,'geom',name='reach_axis',type='cylinder',size='.009 .30',pos='.30 0 0',euler='0 1.570796 0',rgba='.74 .86 1 .7')
-        if name=='wrist_link':
+        if source==URDF and name=='wrist_link':
             ET.SubElement(b,'geom',type='box',size='.014 .178 .012',pos='0 0 0',rgba='.92 .92 .95 1')
             ET.SubElement(b,'geom',type='box',size='.022 .008 .005',pos='.014 0 .028',rgba='1 .57 .08 1')
         if 'wheel_' in name:

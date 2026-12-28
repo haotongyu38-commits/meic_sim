@@ -1,0 +1,22 @@
+[
+  {
+    "collision": [],
+    "section": "entry",
+    "reason": "lost_support",
+    "time_s": 3.25,
+    "min_loaded": 2,
+    "peak_deg": 2.88555084634687,
+    "relative_y": -0.33433022264391976,
+    "height": 0.15018267545387737
+  },
+  {
+    "collision": [],
+    "section": "upper",
+    "reason": "lost_support",
+    "time_s": 2.172,
+    "min_loaded": 2,
+    "peak_deg": 3.8920454718897104,
+    "relative_y": -0.3529059976637763,
+    "height": 0.1549604734115606
+  }
+]

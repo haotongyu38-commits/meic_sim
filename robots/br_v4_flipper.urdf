@@ -1,0 +1,2287 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="br_v4_flipper">
+  <material name="c_111925">
+    <color rgba="0.066667 0.098039 0.145098 1.0" />
+  </material>
+  <material name="c_1a202a">
+    <color rgba="0.101961 0.125490 0.164706 1.0" />
+  </material>
+  <material name="c_26303a">
+    <color rgba="0.149020 0.188235 0.227451 1.0" />
+  </material>
+  <material name="c_2a3440">
+    <color rgba="0.164706 0.203922 0.250980 1.0" />
+  </material>
+  <material name="c_2c679d">
+    <color rgba="0.172549 0.403922 0.615686 1.0" />
+  </material>
+  <material name="c_8295a8">
+    <color rgba="0.509804 0.584314 0.658824 1.0" />
+  </material>
+  <material name="c_c4d0db">
+    <color rgba="0.768627 0.815686 0.858824 1.0" />
+  </material>
+  <material name="c_daffff">
+    <color rgba="0.854902 1.000000 1.000000 1.0" />
+  </material>
+  <material name="c_ea2539">
+    <color rgba="0.917647 0.145098 0.223529 1.0" />
+  </material>
+  <material name="c_f02020">
+    <color rgba="0.941176 0.125490 0.125490 1.0" />
+  </material>
+  <material name="c_f3f7fd">
+    <color rgba="0.952941 0.968627 0.992157 1.0" />
+  </material>
+  <material name="c_ff412a">
+    <color rgba="1.000000 0.254902 0.164706 1.0" />
+  </material>
+  <material name="c_ffac25">
+    <color rgba="1.000000 0.674510 0.145098 1.0" />
+  </material>
+  <material name="alloy">
+    <color rgba="0.25 0.55 0.75 1" />
+  </material>
+  <material name="tyre">
+    <color rgba="0.10 0.12 0.15 1" />
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.041500" rpy="0 0 0" />
+      <mass value="26.000000" />
+      <inertia ixx="0.76403817" ixy="0" ixz="0" iyy="0.81060417" iyz="0" izz="1.54479000" />
+    </inertial>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.041500" rpy="0 0 0" />
+      <geometry>
+        <box size="0.606000 0.588000 0.083000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_ea2539.obj" />
+      </geometry>
+      <material name="c_ea2539" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_f3f7fd.obj" />
+      </geometry>
+      <material name="c_f3f7fd" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_ffac25.obj" />
+      </geometry>
+      <material name="c_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_c4d0db.obj" />
+      </geometry>
+      <material name="c_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_daffff.obj" />
+      </geometry>
+      <material name="c_daffff" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_2c679d.obj" />
+      </geometry>
+      <material name="c_2c679d" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_ff412a.obj" />
+      </geometry>
+      <material name="c_ff412a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/base_link_f02020.obj" />
+      </geometry>
+      <material name="c_f02020" />
+    </visual>
+    <visual>
+      <origin xyz="-0.15 0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="-0.15 0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.15 0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0.15 0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.15 -0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="-0.15 -0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.15 -0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0.15 -0.303 0.048" rpy="0 0 0" />
+      <geometry>
+        <box size="0.032 0.034 0.065" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="steer_front_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.500000" />
+      <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 .028" rpy="0 0 0" />
+      <geometry>
+        <box size=".078 .092 .080" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_left_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_left_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_left_link_ffac25.obj" />
+      </geometry>
+      <material name="c_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_left_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+  </link>
+  <link name="wheel_front_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00099975" ixy="0" ixz="0" iyy="0.00099975" iyz="0" izz="0.00099975" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.054000" length="0.057000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_26303a.obj" />
+      </geometry>
+      <material name="c_26303a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_c4d0db.obj" />
+      </geometry>
+      <material name="c_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_1a202a.obj" />
+      </geometry>
+      <material name="c_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_left_link_ea2539.obj" />
+      </geometry>
+      <material name="c_ea2539" />
+    </visual>
+  </link>
+  <joint name="steer_front_left_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="steer_front_left_link" />
+    <origin xyz="0.210000 0.210000 -0.067000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="30" velocity="6" />
+  </joint>
+  <joint name="wheel_front_left_joint" type="continuous">
+    <parent link="steer_front_left_link" />
+    <child link="wheel_front_left_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="40" />
+  </joint>
+  <link name="steer_front_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.500000" />
+      <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 .028" rpy="0 0 0" />
+      <geometry>
+        <box size=".078 .092 .080" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_right_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_right_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_right_link_ffac25.obj" />
+      </geometry>
+      <material name="c_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_front_right_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+  </link>
+  <link name="wheel_front_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00099975" ixy="0" ixz="0" iyy="0.00099975" iyz="0" izz="0.00099975" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.054000" length="0.057000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_26303a.obj" />
+      </geometry>
+      <material name="c_26303a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_c4d0db.obj" />
+      </geometry>
+      <material name="c_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_1a202a.obj" />
+      </geometry>
+      <material name="c_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_front_right_link_ea2539.obj" />
+      </geometry>
+      <material name="c_ea2539" />
+    </visual>
+  </link>
+  <joint name="steer_front_right_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="steer_front_right_link" />
+    <origin xyz="0.210000 -0.210000 -0.067000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="30" velocity="6" />
+  </joint>
+  <joint name="wheel_front_right_joint" type="continuous">
+    <parent link="steer_front_right_link" />
+    <child link="wheel_front_right_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="40" />
+  </joint>
+  <link name="steer_rear_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.500000" />
+      <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 .028" rpy="0 0 0" />
+      <geometry>
+        <box size=".078 .092 .080" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_left_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_left_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_left_link_ffac25.obj" />
+      </geometry>
+      <material name="c_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_left_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+  </link>
+  <link name="wheel_rear_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00099975" ixy="0" ixz="0" iyy="0.00099975" iyz="0" izz="0.00099975" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.054000" length="0.057000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_26303a.obj" />
+      </geometry>
+      <material name="c_26303a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_c4d0db.obj" />
+      </geometry>
+      <material name="c_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_1a202a.obj" />
+      </geometry>
+      <material name="c_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_left_link_ea2539.obj" />
+      </geometry>
+      <material name="c_ea2539" />
+    </visual>
+  </link>
+  <joint name="steer_rear_left_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="steer_rear_left_link" />
+    <origin xyz="-0.210000 0.210000 -0.067000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="30" velocity="6" />
+  </joint>
+  <joint name="wheel_rear_left_joint" type="continuous">
+    <parent link="steer_rear_left_link" />
+    <child link="wheel_rear_left_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="40" />
+  </joint>
+  <link name="steer_rear_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.500000" />
+      <inertia ixx="0.00056667" ixy="0" ixz="0" iyy="0.00056667" iyz="0" izz="0.00030000" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 .028" rpy="0 0 0" />
+      <geometry>
+        <box size=".078 .092 .080" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_right_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_right_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_right_link_ffac25.obj" />
+      </geometry>
+      <material name="c_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/steer_rear_right_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+  </link>
+  <link name="wheel_rear_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00099975" ixy="0" ixz="0" iyy="0.00099975" iyz="0" izz="0.00099975" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius="0.054000" length="0.057000" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_26303a.obj" />
+      </geometry>
+      <material name="c_26303a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_111925.obj" />
+      </geometry>
+      <material name="c_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_c4d0db.obj" />
+      </geometry>
+      <material name="c_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_2a3440.obj" />
+      </geometry>
+      <material name="c_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_8295a8.obj" />
+      </geometry>
+      <material name="c_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_1a202a.obj" />
+      </geometry>
+      <material name="c_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../models/nuwa_r1_v4/meshes/wheel_rear_right_link_ea2539.obj" />
+      </geometry>
+      <material name="c_ea2539" />
+    </visual>
+  </link>
+  <joint name="steer_rear_right_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="steer_rear_right_link" />
+    <origin xyz="-0.210000 -0.210000 -0.067000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="30" velocity="6" />
+  </joint>
+  <joint name="wheel_rear_right_joint" type="continuous">
+    <parent link="steer_rear_right_link" />
+    <child link="wheel_rear_right_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="40" />
+  </joint>
+  <link name="lift_link">
+    <inertial>
+      <origin xyz=".06 0 .063" rpy="0 0 0" />
+      <mass value="2.000000" />
+      <inertia ixx="0.14297083" ixy="0" ixz="0" iyy="0.11237083" iyz="0" izz="0.03393333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_111925.obj" />
+      </geometry>
+      <material name="br_111925" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_c4d0db.obj" />
+      </geometry>
+      <material name="br_c4d0db" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_ea2539.obj" />
+      </geometry>
+      <material name="br_ea2539" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_f3f7fd.obj" />
+      </geometry>
+      <material name="br_f3f7fd" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_2a3440.obj" />
+      </geometry>
+      <material name="br_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_8295a8.obj" />
+      </geometry>
+      <material name="br_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/lift_link_ffac25.obj" />
+      </geometry>
+      <material name="br_ffac25" />
+    </visual>
+    <collision>
+      <origin xyz="0.063 -0.234 0.063" />
+      <geometry>
+        <box size="0.4 0.055 0.076" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.063 0.234 0.063" />
+      <geometry>
+        <box size="0.4 0.055 0.076" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lift_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="lift_link" />
+    <origin xyz="0 0 0.124000" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0.815000" effort="120" velocity="0.35" />
+  </joint>
+  <link name="reach_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00416667" ixy="0" ixz="0" iyy="0.00833333" iyz="0" izz="0.01083333" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.255 -0.234 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.536 0.028 0.026" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.255 -0.234 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.536 0.028 0.026" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.255 0.234 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.536 0.028 0.026" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.255 0.234 0.063" rpy="0 0 0" />
+      <geometry>
+        <box size="0.536 0.028 0.026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="reach_joint" type="prismatic">
+    <parent link="lift_link" />
+    <child link="reach_link" />
+    <origin xyz="0.065000 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.521000" effort="80" velocity="0.5" />
+  </joint>
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.150000" />
+      <inertia ixx="0.00060000" ixy="0" ixz="0" iyy="0.00060000" iyz="0" izz="0.00060000" />
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.217 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.024 0.024" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.217 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.024 0.024" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.217 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.024 0.024" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.217 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.024 0.024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_joint" type="revolute">
+    <parent link="drop_link" />
+    <child link="wrist_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="25.0" velocity="1.0" />
+  </joint>
+  <link name="jaw_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.400000" />
+      <inertia ixx="0.00034003" ixy="0" ixz="0" iyy="0.00113790" iyz="0" izz="0.00082453" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.168 -0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_left_link_ffac25.obj" />
+      </geometry>
+      <material name="br_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 -0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_left_link_1a202a.obj" />
+      </geometry>
+      <material name="br_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 -0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_left_link_111925.obj" />
+      </geometry>
+      <material name="br_111925" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 -0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_left_link_8295a8.obj" />
+      </geometry>
+      <material name="br_8295a8" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.027 0" />
+      <geometry>
+        <box size="0.156 0.02 0.099" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.044 0.006 0" />
+      <geometry>
+        <box size="0.05 0.012 0.05" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.044 0.006 0" />
+      <geometry>
+        <box size="0.05 0.012 0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="jaw_left_joint" type="prismatic">
+    <parent link="wrist_link" />
+    <child link="jaw_left_link" />
+    <origin xyz="0 0.09 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper=".104" effort="60" velocity="0.15" />
+  </joint>
+  <link name="jaw_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.400000" />
+      <inertia ixx="0.00034003" ixy="0" ixz="0" iyy="0.00113790" iyz="0" izz="0.00082453" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.168 0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_right_link_ffac25.obj" />
+      </geometry>
+      <material name="br_ffac25" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_right_link_1a202a.obj" />
+      </geometry>
+      <material name="br_1a202a" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_right_link_111925.obj" />
+      </geometry>
+      <material name="br_111925" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0.183 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/jaw_right_link_8295a8.obj" />
+      </geometry>
+      <material name="br_8295a8" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.027 0" />
+      <geometry>
+        <box size="0.156 0.02 0.099" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.044 -0.006 0" />
+      <geometry>
+        <box size="0.05 0.012 0.05" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.044 -0.006 0" />
+      <geometry>
+        <box size="0.05 0.012 0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="jaw_right_joint" type="prismatic">
+    <parent link="wrist_link" />
+    <child link="jaw_right_link" />
+    <origin xyz="0 -0.09 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper=".104" effort="60" velocity="0.15" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.050000" />
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750" />
+    </inertial>
+  </link>
+  <joint name="imu_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="0.000000 0.000000 0.083000" rpy="0.000000000 0.000000000 0.000000000" />
+  </joint>
+  <link name="d455_optical_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.050000" />
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750" />
+    </inertial>
+  </link>
+  <joint name="d455_optical_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="d455_optical_link" />
+    <origin xyz="0.300000 0.000000 0.180000" rpy="-1.570796327 0.000000000 -1.570796327" />
+  </joint>
+  <link name="mid360_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.050000" />
+      <inertia ixx="0.00000750" ixy="0" ixz="0" iyy="0.00000750" iyz="0" izz="0.00000750" />
+    </inertial>
+  </link>
+  <joint name="mid360_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="mid360_link" />
+    <origin xyz="0.255000 0.000000 0.820000" rpy="0.000000000 0.000000000 0.000000000" />
+  </joint>
+  <link name="tcp_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+  </link>
+  <joint name="tcp_joint" type="fixed">
+    <parent link="wrist_link" />
+    <child link="tcp_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <material name="jack_mount">
+    <color rgba=".15 .28 .40 1" />
+  </material>
+  <material name="jack_rail">
+    <color rgba=".88 .64 .18 1" />
+  </material>
+  <material name="jack_tire">
+    <color rgba=".06 .08 .10 1" />
+  </material>
+  <material name="jack_screw">
+    <color rgba=".72 .78 .86 1" />
+  </material>
+  <material name="br_111925">
+    <color rgba="0.0666666667 0.0980392157 0.145098039 1" />
+  </material>
+  <material name="br_c4d0db">
+    <color rgba="0.768627451 0.815686275 0.858823529 1" />
+  </material>
+  <material name="br_ea2539">
+    <color rgba="0.917647059 0.145098039 0.223529412 1" />
+  </material>
+  <material name="br_f3f7fd">
+    <color rgba="0.952941176 0.968627451 0.992156863 1" />
+  </material>
+  <material name="br_2a3440">
+    <color rgba="0.164705882 0.203921569 0.250980392 1" />
+  </material>
+  <material name="br_8295a8">
+    <color rgba="0.509803922 0.584313725 0.658823529 1" />
+  </material>
+  <material name="br_ffac25">
+    <color rgba="1 0.674509804 0.145098039 1" />
+  </material>
+  <material name="br_1a202a">
+    <color rgba="0.101960784 0.125490196 0.164705882 1" />
+  </material>
+  <link name="drop_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.45" />
+      <inertia ixx="0.01" iyy="0.001" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_2a3440.obj" />
+      </geometry>
+      <material name="br_2a3440" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_8295a8.obj" />
+      </geometry>
+      <material name="br_8295a8" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_ea2539.obj" />
+      </geometry>
+      <material name="br_ea2539" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_f3f7fd.obj" />
+      </geometry>
+      <material name="br_f3f7fd" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_111925.obj" />
+      </geometry>
+      <material name="br_111925" />
+    </visual>
+    <visual>
+      <origin xyz="-0.168 0 -0.295" />
+      <geometry>
+        <mesh filename="../models/web_vehicles/red_BR/reach_link_ffac25.obj" />
+      </geometry>
+      <material name="br_ffac25" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.24 0.023" />
+      <geometry>
+        <box size="0.105 0.058 0.146" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.24 0.023" />
+      <geometry>
+        <box size="0.105 0.058 0.146" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.234 0.135" rpy="0 0 0" />
+      <geometry>
+        <box size="0.023 0.023 0.19" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 -0.234 0.135" rpy="0 0 0" />
+      <geometry>
+        <box size="0.023 0.023 0.19" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.234 0.135" rpy="0 0 0" />
+      <geometry>
+        <box size="0.023 0.023 0.19" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0.234 0.135" rpy="0 0 0" />
+      <geometry>
+        <box size="0.023 0.023 0.19" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drop_joint" type="prismatic">
+    <parent link="reach_link" />
+    <child link="drop_link" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper=".155" effort="100" velocity=".25" />
+  </joint>
+  <link name="bank_left_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1.4" />
+      <inertia ixx="0.001" iyy="0.03" izz="0.03" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.44 0.016 0.052" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.44 0.016 0.052" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="bank_left_link" />
+    <origin xyz="0 0.321 -0.028" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper=".070" effort="500" velocity=".25" />
+  </joint>
+  <link name="bank_left_wheel_0_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_wheel_0_joint" type="continuous">
+    <parent link="bank_left_link" />
+    <child link="bank_left_wheel_0_link" />
+    <origin xyz="-0.204 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_left_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_wheel_1_joint" type="continuous">
+    <parent link="bank_left_link" />
+    <child link="bank_left_wheel_1_link" />
+    <origin xyz="-0.102 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_left_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_wheel_2_joint" type="continuous">
+    <parent link="bank_left_link" />
+    <child link="bank_left_wheel_2_link" />
+    <origin xyz="0 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_left_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_wheel_3_joint" type="continuous">
+    <parent link="bank_left_link" />
+    <child link="bank_left_wheel_3_link" />
+    <origin xyz="0.102 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_left_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_left_wheel_4_joint" type="continuous">
+    <parent link="bank_left_link" />
+    <child link="bank_left_wheel_4_link" />
+    <origin xyz="0.204 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_front_link">
+    <inertial>
+      <origin xyz="0.21 0 0" />
+      <mass value="0.65" />
+      <inertia ixx="0.0002" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_joint" type="revolute">
+    <parent link="bank_left_link" />
+    <child link="left_front_link" />
+    <origin xyz="0.204 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-.45" upper="1.55" effort="65" velocity="2" />
+  </joint>
+  <link name="left_front_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_wheel_1_joint" type="continuous">
+    <parent link="left_front_link" />
+    <child link="left_front_wheel_1_link" />
+    <origin xyz="0.102 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_front_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_wheel_2_joint" type="continuous">
+    <parent link="left_front_link" />
+    <child link="left_front_wheel_2_link" />
+    <origin xyz="0.204 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_front_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_wheel_3_joint" type="continuous">
+    <parent link="left_front_link" />
+    <child link="left_front_wheel_3_link" />
+    <origin xyz="0.306 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_front_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_wheel_4_joint" type="continuous">
+    <parent link="left_front_link" />
+    <child link="left_front_wheel_4_link" />
+    <origin xyz="0.408 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_rear_link">
+    <inertial>
+      <origin xyz="-0.21 0 0" />
+      <mass value="0.65" />
+      <inertia ixx="0.0002" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="-0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_joint" type="revolute">
+    <parent link="bank_left_link" />
+    <child link="left_rear_link" />
+    <origin xyz="-0.204 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-.45" upper="1.55" effort="65" velocity="2" />
+  </joint>
+  <link name="left_rear_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_wheel_1_joint" type="continuous">
+    <parent link="left_rear_link" />
+    <child link="left_rear_wheel_1_link" />
+    <origin xyz="-0.102 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_rear_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_wheel_2_joint" type="continuous">
+    <parent link="left_rear_link" />
+    <child link="left_rear_wheel_2_link" />
+    <origin xyz="-0.204 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_rear_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_wheel_3_joint" type="continuous">
+    <parent link="left_rear_link" />
+    <child link="left_rear_wheel_3_link" />
+    <origin xyz="-0.306 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="left_rear_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_wheel_4_joint" type="continuous">
+    <parent link="left_rear_link" />
+    <child link="left_rear_wheel_4_link" />
+    <origin xyz="-0.408 0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_right_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1.4" />
+      <inertia ixx="0.001" iyy="0.03" izz="0.03" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.44 0.016 0.052" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.44 0.016 0.052" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.15 0 0.066" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.016 0.105" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="bank_right_link" />
+    <origin xyz="0 -0.321 -0.028" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper=".070" effort="500" velocity=".25" />
+  </joint>
+  <link name="bank_right_wheel_0_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_wheel_0_joint" type="continuous">
+    <parent link="bank_right_link" />
+    <child link="bank_right_wheel_0_link" />
+    <origin xyz="-0.204 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_right_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_wheel_1_joint" type="continuous">
+    <parent link="bank_right_link" />
+    <child link="bank_right_wheel_1_link" />
+    <origin xyz="-0.102 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_right_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_wheel_2_joint" type="continuous">
+    <parent link="bank_right_link" />
+    <child link="bank_right_wheel_2_link" />
+    <origin xyz="0 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_right_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_wheel_3_joint" type="continuous">
+    <parent link="bank_right_link" />
+    <child link="bank_right_wheel_3_link" />
+    <origin xyz="0.102 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="bank_right_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bank_right_wheel_4_joint" type="continuous">
+    <parent link="bank_right_link" />
+    <child link="bank_right_wheel_4_link" />
+    <origin xyz="0.204 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_front_link">
+    <inertial>
+      <origin xyz="0.21 0 0" />
+      <mass value="0.65" />
+      <inertia ixx="0.0002" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_joint" type="revolute">
+    <parent link="bank_right_link" />
+    <child link="right_front_link" />
+    <origin xyz="0.204 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-.45" upper="1.55" effort="65" velocity="2" />
+  </joint>
+  <link name="right_front_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_wheel_1_joint" type="continuous">
+    <parent link="right_front_link" />
+    <child link="right_front_wheel_1_link" />
+    <origin xyz="0.102 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_front_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_wheel_2_joint" type="continuous">
+    <parent link="right_front_link" />
+    <child link="right_front_wheel_2_link" />
+    <origin xyz="0.204 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_front_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_wheel_3_joint" type="continuous">
+    <parent link="right_front_link" />
+    <child link="right_front_wheel_3_link" />
+    <origin xyz="0.306 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_front_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_wheel_4_joint" type="continuous">
+    <parent link="right_front_link" />
+    <child link="right_front_wheel_4_link" />
+    <origin xyz="0.408 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_rear_link">
+    <inertial>
+      <origin xyz="-0.21 0 0" />
+      <mass value="0.65" />
+      <inertia ixx="0.0002" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+      <material name="jack_rail" />
+    </visual>
+    <collision>
+      <origin xyz="-0.204 0 0.042" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.016 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.102 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.204 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.306 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+      <material name="jack_mount" />
+    </visual>
+    <collision>
+      <origin xyz="-0.408 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.016 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_joint" type="revolute">
+    <parent link="bank_right_link" />
+    <child link="right_rear_link" />
+    <origin xyz="-0.204 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-.45" upper="1.55" effort="65" velocity="2" />
+  </joint>
+  <link name="right_rear_wheel_1_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_wheel_1_joint" type="continuous">
+    <parent link="right_rear_link" />
+    <child link="right_rear_wheel_1_link" />
+    <origin xyz="-0.102 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_rear_wheel_2_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_wheel_2_joint" type="continuous">
+    <parent link="right_rear_link" />
+    <child link="right_rear_wheel_2_link" />
+    <origin xyz="-0.204 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_rear_wheel_3_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_wheel_3_joint" type="continuous">
+    <parent link="right_rear_link" />
+    <child link="right_rear_wheel_3_link" />
+    <origin xyz="-0.306 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+  <link name="right_rear_wheel_4_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00014" iyy="0.00022" izz="0.00014" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+      <material name="jack_tire" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.049" length="0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_wheel_4_joint" type="continuous">
+    <parent link="right_rear_link" />
+    <child link="right_rear_wheel_4_link" />
+    <origin xyz="-0.408 -0.026 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="3" velocity="32" />
+  </joint>
+</robot>

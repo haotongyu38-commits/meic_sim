@@ -11,8 +11,8 @@ from .web_arena import collision_only_field_xml
 from .contact_stairs import STAIRS, wheel_support
 
 
-def compile_model(payload=0., friction=.85, *, suspension=False):
-    src=ET.parse(URDF).getroot()
+def compile_model(payload=0., friction=.85, *, suspension=False, source=URDF):
+    src=ET.parse(source).getroot()
     src.insert(0,ET.fromstring('<link name="world"/>'))
     src.append(ET.fromstring('<joint name="root" type="floating"><parent link="world"/><child link="base_link"/></joint>'))
     model=mj.MjModel.from_xml_string(ET.tostring(src,encoding='unicode'))
@@ -38,7 +38,7 @@ def compile_model(payload=0., friction=.85, *, suspension=False):
         if n=='root':
             continue
         wheel='wheel' in n
-        jack=n.startswith('jack')
+        jack=n.startswith(("jack","bank_")) and not wheel
         j.set('armature',('.003' if wheel else '1.5' if jack else '.02'))
         if wheel:
             ET.SubElement(acts,'velocity',joint=n,name=n,kv='3')
