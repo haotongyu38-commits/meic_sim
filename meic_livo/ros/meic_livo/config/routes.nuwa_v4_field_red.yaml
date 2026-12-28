@@ -1,0 +1,12 @@
+# meic_livo routes.Journey 在完整 11x11 场地里的入口选路配置。
+# ramp_file/stairs_file 是本目录已有的两条完整场地路线（红方坡道、红方入口台阶）。
+profile: training
+policy: ramp_first
+itinerary: [entry_up]
+enabled: {ramp: true, stairs: true, upper: true}
+ramp_file: ramp.nuwa_v4_field_red.yaml
+stairs_file: stairs.nuwa_v4_red_entry.yaml
+nav2_keepouts_verified: false
+loaded_upper_verified: false
+nav_action: /navigate_to_pose
+nav_twist_topic: /meic/route_cmd_vel

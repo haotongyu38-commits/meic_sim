@@ -672,5 +672,18 @@
     "tests": "Nuwa-R1/tests/maxprofit_decision.test.mjs",
     "eval": "artifacts/decision-tree-maxprofit-20261228/eval.json",
     "integrated_into_mujoco": false
+  },
+  "route_decision": {
+    "module": "physim/route_decision.py",
+    "uses": "meic_livo.routes.Journey + load_plan",
+    "config": "meic_livo/ros/meic_livo/config/routes.nuwa_v4_field_red.yaml",
+    "cases": {
+      "ramp_first": "ramp DONE",
+      "stairs_first": "stairs DONE",
+      "stairs_first_no_lift": "ramp DONE (capability skip)",
+      "ramp_first_cloud_timeout": "fallback stairs DONE"
+    },
+    "nav_scope": "flat GOAL/NAV emulated by staging pose (same as mission_sim); segment execution in real MuJoCo",
+    "tests": "physim/tests/test_route_decision.py"
   }
 }

@@ -1,5 +1,25 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-28 深夜）· meic_livo.routes.Journey 入口选路/回退决策树接进完整场地
+
+- 新增 `meic_livo/ros/meic_livo/config/routes.nuwa_v4_field_red.yaml`：把已有
+  `ramp.nuwa_v4_field_red.yaml` 与 `stairs.nuwa_v4_red_entry.yaml` 作为同一层入口的两个选项。
+- 新增 `physim/route_decision.py`：直接运行 meic_livo 自己的 `Journey` 状态机
+  （ARM→GOAL→NAV→CHECK→SEGMENT，及 RETRY fallback），再由现有 MuJoCo 规划器执行选中项：
+  * `ramp_first` → 选 `ramp` → `run_integrated` DONE
+  * `stairs_first` → 选 `stairs` → `run_stairs` DONE
+  * `stairs_first` + 缺 LIFT_UP_OK → capability 跳过 stairs → 自动选 `ramp` DONE
+  * `ramp_first` + WAIT `cloud_timeout` → Journey fallback → `stairs` DONE（history 记录两次）
+  * 注意：平层 GOAL/NAV 仍按 `mission_sim.py` 的预摆 staging 语义模拟，**没有冒充接入 Nav2**；
+    分段执行是真实完整场地 MuJoCo 闭环。
+- 新 `physim/tests/test_route_decision.py` 4 项通过；physics 测试 77→**81**。
+- 当前可选决策层次：
+  * 路线级：meic_livo.routes.Journey（ramp/stairs policy + capability + fallback）——本段；
+  * BR 高层收益决策：maxprofit（camera obs + 随机残局，mean Δ +40.5）——上段。
+  两者尚未串成同一个 MuJoCo 全场比赛执行器。
+
+---
+
 ## 追加（2026-12-28 夜）· 上台阶落地修复 / 机构碰撞箱 / STAIRS 互锁 / 收益决策树
 
 - **上台阶最后“悬浮”修复**：`run_stairs` 的 DONE 状态原先只是运动学抬高 base，车体球轮底
