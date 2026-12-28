@@ -23,11 +23,13 @@ try:
     from .sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from .web_arena import arena_visual_xml, collision_only_field_xml
     from .props import props_assets_and_bodies, prop_layout
+    from . import br_mechanisms as mech
 except ImportError:  # pragma: no cover
     from robot_profile import load_robot_profile
     from sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from web_arena import arena_visual_xml, collision_only_field_xml
     from props import props_assets_and_bodies, prop_layout
+    import br_mechanisms as mech
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELD_XML = ROOT / "nuwa_robotics/mujoco/nuwa_go2_field.xml"
@@ -89,7 +91,7 @@ def _spawn_quat(yaw):
     return (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
 
 
-def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=None, mat_assets=None):
+def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=None, mat_assets=None, *, visuals=True):
     """Return (body_xml, actuators, sensor_sites). Primary gets camera/sites/sensors."""
     p = profile
     ext = extrinsics
@@ -99,7 +101,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
     mesh_assets = []
     if mat_seen is None: mat_seen = set()
     if mat_assets is None: mat_assets = []
-    vis = _append_vehicle_assets(variant, keys, mesh_assets, mat_seen, mat_assets, prefix)
+    vis = _append_vehicle_assets(variant, keys, mesh_assets, mat_seen, mat_assets, prefix) if visuals else {}
 
     def nm(name):
         return f"{prefix}{name}" if prefix else name
@@ -128,7 +130,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
                 f'<body name="{nm("wheel_%d" % i)}">',
                 f'<joint name="{nm("wheel%d" % i)}" axis="0 1 0" armature=".003"/>',
                 vis.get(f"wheel_{nmn}", ""),
-                f'<geom type="sphere" size="{p.wheel_radius}" mass="{p.wheel_mass}" group="1" contype="2" conaffinity="1" '
+                f'<geom name="{nm("main_tire%d" % i)}" type="sphere" size="{p.wheel_radius}" mass="{p.wheel_mass}" group="1" contype="2" conaffinity="1" '
                 f'friction="0.82 .001 .0001"/>',
                 '</body></body>']
     # ---- mechanism links: lift (z), reach (x), jaws (y) -----------------
@@ -136,8 +138,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
     # is exactly the original vehicle appearance.  Joint ranges are translated
     # from the zip-derived URDF values (lift .245..1.06 m hand height, reach
     # z_web -.586..-.065 => x .065..586, jaws +- .1 + 0..075).
-    vman, _ = _load_variant(variant)
-    init = vman.get("init_pose") or {}
+    init = (_load_variant(variant)[0].get("init_pose") or {}) if visuals else {}
     handY = float(init.get("handY", .416 if variant.endswith("BR") else .326))
     lift_lo, lift_hi = .245 - handY, 1.06 - handY
     reach_lo, reach_hi = .065 - .168, .586 - .168
@@ -156,8 +157,8 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<geom name="{nm("reach_collision_r")}" type="box" size=".06 .045 .055" pos=".17 -.24 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>' 
         + vis.get("reach", "") +
         f'<body name="{nm("wrist_link")}" pos=".17 0 .295" gravcomp="1">'
-        f'<joint name="{nm("wrist_joint")}" type="hinge" axis="1 0 0" range="-3.14159 3.14159" armature=".05" damping=".6"/>'
-        f'<inertial pos="0 0 0" mass=".15" diaginertia=".0006 .0006 .0006"/>'
+        f'<joint name="{nm("wrist_joint")}" type="hinge" axis="1 0 0" range="{-mech.WRIST_LIMIT_RAD} {mech.WRIST_LIMIT_RAD}" armature=".05" damping=".6"/>'
+        f'<inertial pos="0 0 0" mass="{mech.WRIST_MASS_KG}" diaginertia=".0006 .0006 .0006"/>'
         f'<body name="{nm("jaw_left_link")}" pos="-.17 0 -.295" gravcomp="1">'
         f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
@@ -176,38 +177,39 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
     # q=0 retracted: two middle wheels (left/right) sit above ground; slide q
     # extends them down; when they press on the stair/ground they lift the
     # chassis.  Driven/rolling wheels, true contacts; no virtual qfrc lift.
-    for cs, cy in (("left", .17), ("right", -.17)):
+    for cs, cy in (("left", mech.SCREW_HALF_TRACK_M), ("right", -mech.SCREW_HALF_TRACK_M)):
         out.append(
-            f'<body name="{nm("climb_" + cs + "_link")}" pos="0 {cy:.3f} .22">'
-            f'<joint name="{nm("climb_" + cs + "_joint")}" type="slide" axis="0 0 -1" range="0 .70" armature=".15" damping="4.0"/>'
+            f'<body name="{nm("climb_" + cs + "_link")}" pos="{mech.SCREW_X_M} {cy:.3f} {mech.SCREW_RETRACTED_Z_M}">'
+            f'<joint name="{nm("climb_" + cs + "_joint")}" type="slide" axis="0 0 -1" range="0 {mech.SCREW_TRAVEL_M}" armature=".15" damping="4.0"/>'
+            f'<inertial pos="0 0 0" mass="{mech.SCREW_CARRIAGE_MASS_KG}" diaginertia=".001 .001 .001"/>'
+            f'<body name="{nm("climb_" + cs + "_wheel_link")}">'
             f'<joint name="{nm("climb_" + cs + "_wheel_joint")}" type="hinge" axis="0 1 0" armature=".02" damping=".05"/>'
-            f'<inertial pos="0 0 0" mass=".55" diaginertia=".003 .003 .003"/>'
-            f'<geom name="{nm("climb_" + cs + "_tire")}" type="sphere" size=".10" mass=".55" group="2" contype="2" conaffinity="1" friction="1.2 .005 .0001" rgba=".18 .18 .20 1"/>'
-            f'<geom name="{nm("climb_" + cs + "_hub")}" type="cylinder" size=".03 .07" pos="0 0 0" mass="0" group="2" contype="0" conaffinity="0" rgba=".78 .78 .80 1"/>'
-            '</body>')
+            f'<geom name="{nm("climb_" + cs + "_tire")}" type="cylinder" size="{mech.AUX_WHEEL_RADIUS_M} {mech.AUX_WHEEL_WIDTH_M/2}" euler="1.5707963267948966 0 0" mass="{mech.AUX_WHEEL_MASS_KG}" group="2" contype="2" conaffinity="1" friction="1.2 .005 .0001" rgba=".18 .18 .20 1"/>'
+            f'<geom name="{nm("climb_" + cs + "_hub")}" type="cylinder" size=".03 .036" euler="1.5707963267948966 0 0" mass="0" group="2" contype="0" conaffinity="0" rgba=".78 .78 .80 1"/>'
+            '</body></body>')
     out.append('</body>')   # closes base
     acts = "".join(
         f'<position joint="{nm("steer%d" % i)}" kp="48" kv="1.9" forcerange="-6 6"/>'
         f'<velocity joint="{nm("wheel%d" % i)}" kv="12" forcerange="-7 7"/>' for i in range(4))
     acts += (f'<position joint="{nm("lift_joint")}" kp="900" kv="60" forcerange="-120 120"/>'
              f'<position joint="{nm("reach_joint")}" kp="700" kv="40" forcerange="-80 80"/>'
-             f'<position joint="{nm("wrist_joint")}" kp="180" kv="12" forcerange="-25 25"/>'
+             f'<position joint="{nm("wrist_joint")}" kp="180" kv="12" forcerange="{-mech.WRIST_EFFORT_NM} {mech.WRIST_EFFORT_NM}"/>'
              f'<position joint="{nm("jaw_left_joint")}" kp="600" kv="30" forcerange="-60 60"/>'
              f'<position joint="{nm("jaw_right_joint")}" kp="600" kv="30" forcerange="-60 60"/>')
     acts += ''.join(
-        f'<position joint="{nm("climb_" + cs + "_joint")}" kp="1500" kv="80" forcerange="-500 500"/>'
-        f'<velocity joint="{nm("climb_" + cs + "_wheel_joint")}" kv="8" forcerange="-20 20"/>'
+        f'<position joint="{nm("climb_" + cs + "_joint")}" kp="1500" kv="80" forcerange="{-mech.SCREW_EFFORT_N} {mech.SCREW_EFFORT_N}"/>'
+        f'<velocity joint="{nm("climb_" + cs + "_wheel_joint")}" kv="8" forcerange="{-mech.AUX_WHEEL_EFFORT_NM} {mech.AUX_WHEEL_EFFORT_NM}"/>'
         for cs in ("left", "right"))
     return "".join(out), acts, "".join(mesh_assets), "".join(mat_assets)
 
 
 def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
-          all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True):
+          all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True, *, visuals=True):
     """Build the MuJoCo web-arena scene. If all_vehicles, four vehicles are added;
     `spawn` is the pose of the primary red BR; other vehicles default to match starts."""
     p = profile or load_robot_profile()
     ext = extrinsics or load_sensor_extrinsics()
-    arena_assets, arena_vis, _stats = arena_visual_xml()
+    arena_assets, arena_vis, _stats = arena_visual_xml() if visuals else ("", "", {})
     collision = collision_only_field_xml()
 
     mesh_assets, mat_assets = [], []
@@ -221,7 +223,7 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
             sp = spawn
         else:
             sp = MATCH_START.get(variant, (0.0, 0.0, math.pi / 2))
-        b, a, m, mt = _robot_parts(p, ext, variant, prefix, sp, is_primary, mat_seen, mat_assets)
+        b, a, m, mt = _robot_parts(p, ext, variant, prefix, sp, is_primary, mat_seen, mat_assets, visuals=visuals)
         bodies.append(b); acts.append(a)
         mesh_assets.append(m)
 
@@ -254,9 +256,9 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
 
 
 def load_scene_model(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
-                     all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True):
+                     all_vehicles: bool = True, primary: str = PRIMARY, with_props: bool = True, *, visuals=True):
     import mujoco as mj
-    return mj.MjModel.from_xml_string(scene(profile, extrinsics, spawn, all_vehicles, primary, with_props))
+    return mj.MjModel.from_xml_string(scene(profile, extrinsics, spawn, all_vehicles, primary, with_props, visuals=visuals))
 
 
 def spawn_base(data, x, y, z, yaw, qpos_offset: int = 0):

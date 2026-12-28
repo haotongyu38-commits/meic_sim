@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "physim"))
 
 from physim.mcu import (  # noqa: E402
     VirtualMCU, Flag, encode, STATUS, CommandDecoder, IDLE, RUNNING, SUCCEEDED, FAILED,
-    READY, BRAKE_OK, LIFT_UP_OK, LIFT_DOWN_OK,
+    READY, BRAKE_OK, LIFT_UP_OK, LIFT_DOWN_OK, HOLDING, ESTOP,
 )
 from meic_livo.protocol import Drive, Decoder, Link, EXECUTE, REQUEST  # noqa: E402
 
@@ -25,6 +25,11 @@ def decode_status(frame):
     _, seq, (bits, status, task, remaining, echo, ack, fault) = got[0]
     return dict(seq=seq, bits=bits, status=status, task=task, remaining=remaining,
                 echo=echo, ack=ack, fault=fault)
+
+
+def sync(mcu, last=1):
+    mcu.feed(Drive().wire(last - 1))
+    mcu.feed(Drive().wire(last))
 
 
 class SerialDocVectors(unittest.TestCase):
@@ -61,7 +66,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_status_sequence_wraps_65535_to_0(self):
         mcu = VirtualMCU()
-        mcu.feed(Drive().wire(1))  # STOP 对时
+        sync(mcu)  # STOP 对时
         mcu.status_seq = 0xFFFF
         a = decode_status(mcu.feed(Drive().wire(2))[0])
         b = decode_status(mcu.feed(Drive().wire(3))[0])
@@ -76,16 +81,17 @@ class HandshakeTest(unittest.TestCase):
         self.assertEqual(mcu.last_cmd, (0.0, 0.0, 0.0), "READY 低时不能产生有效驱动")
         self.assertEqual(mcu.status, IDLE)
         s = decode_status(mcu.feed(Drive().wire(2))[0])
-        self.assertTrue(s["bits"] & READY)
+        self.assertFalse(s["bits"] & READY)
+        self.assertTrue(decode_status(mcu.feed(Drive().wire(3))[0])["bits"] & READY)
         self.assertEqual(s["status"], IDLE)
         self.assertEqual(mcu.last_cmd, (0.0, 0.0, 0.0))
         # STOP 之后 DRIVE 才生效
-        mcu.feed(Drive(0.12, -0.03, Flag.DRIVE).wire(3))
+        mcu.feed(Drive(0.12, -0.03, Flag.DRIVE).wire(4))
         self.assertEqual(mcu.last_cmd, (0.12, -0.03, 0.0))
 
     def test_ack_only_advances_for_accepted_control(self):
         mcu = VirtualMCU()
-        mcu.feed(Drive().wire(10))
+        sync(mcu, last=10)
         good = decode_status(mcu.feed(Drive(0.1, 0, Flag.DRIVE).wire(11))[0])
         self.assertEqual(good["ack"], 11)
         # 重复/过期序号被 CommandDecoder 拒绝：不更新 ACK、不喂看门狗
@@ -100,7 +106,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_drive_command_outputs_and_capabilities(self):
         mcu = VirtualMCU()
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         # 默认虚拟 MCU 无升降能力（A7 起点）
         self.assertFalse(mcu.bits & LIFT_UP_OK)
         self.assertFalse(mcu.bits & LIFT_DOWN_OK)
@@ -110,7 +116,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_A7_no_lift_capability_rejects_stairs_and_never_succeeds(self):
         mcu = VirtualMCU()  # 无升降能力
-        mcu.feed(Drive().wire(1))  # STOP 对时
+        sync(mcu)  # STOP 对时
         req = mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42))
         st = decode_status(req[0])
         self.assertEqual(st["status"], FAILED)
@@ -124,7 +130,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_A7_capable_stairs_requires_request_then_execute_then_confirm(self):
         mcu = VirtualMCU(lift_up=True)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         # REQUEST 零速 → RUNNING
         st = decode_status(mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42))[0])
         self.assertEqual(st["status"], RUNNING)
@@ -159,7 +165,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_execute_without_request_is_rejected(self):
         mcu = VirtualMCU(lift_up=True)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         # 直接 EXECUTE 新任务号（没有 REQUEST）必须 FAILED；请求阶段必须零速。
         st = decode_status(mcu.feed(Drive(0.1, 0, Flag.STAIRS).wire(2, 77, True))[0])
         self.assertEqual(st["status"], FAILED)
@@ -169,20 +175,20 @@ class HandshakeTest(unittest.TestCase):
 
     def test_lift_down_needs_its_own_capability(self):
         mcu = VirtualMCU(lift_up=True, lift_down=False)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         st = decode_status(mcu.feed(Drive(flag=Flag.STAIRS_DOWN).wire(2, 9))[0])
         self.assertEqual(st["status"], FAILED)
         mcu2 = VirtualMCU(lift_down=True)
-        mcu2.feed(Drive().wire(1))
+        sync(mcu2)
         st2 = decode_status(mcu2.feed(Drive(flag=Flag.STAIRS_DOWN).wire(2, 9))[0])
         self.assertEqual(st2["status"], RUNNING)
 
     def test_acquire_requires_tool_and_holding_evidence(self):
         no_tool = VirtualMCU()
-        no_tool.feed(Drive().wire(1))
+        sync(no_tool)
         self.assertEqual(decode_status(no_tool.feed(Drive(flag=Flag.ACQUIRE).wire(2, 5))[0])["status"], FAILED)
         with_tool = VirtualMCU(tool=True)
-        with_tool.feed(Drive().wire(1))
+        sync(with_tool)
         self.assertEqual(decode_status(with_tool.feed(Drive(flag=Flag.ACQUIRE).wire(2, 5))[0])["status"], RUNNING)
         with_tool.feed(Drive(flag=Flag.ACQUIRE).wire(3, 5, True))
         self.assertFalse(with_tool.confirm(1.0, 5, Flag.ACQUIRE, {"holding": False}))
@@ -193,7 +199,7 @@ class HandshakeTest(unittest.TestCase):
         pr = __import__("meic_livo.protocol", fromlist=["RAMPS"]).RAMPS
         self.assertIn(Flag.RAMP_UP, pr)
         mcu = VirtualMCU(lift_up=False)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         st = decode_status(mcu.feed(Drive(0.2, 0.0, Flag.RAMP_UP).wire(2))[0])
         self.assertEqual(st["task"], 0)
         self.assertEqual(st["status"], IDLE)
@@ -208,7 +214,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_timeout_holds_then_requires_stop_resync(self):
         mcu = VirtualMCU(lift_up=True)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42))
         mcu.feed(Drive(0.1, 0.0, Flag.STAIRS).wire(3, 42, True))
         self.assertEqual(mcu.last_cmd[0], 0.1)
@@ -227,14 +233,14 @@ class HandshakeTest(unittest.TestCase):
         # STOP 重新同步 → READY，IDLE
         st = decode_status(mcu.feed(Drive().wire(5))[0])
         self.assertEqual(st["status"], IDLE)
-        self.assertTrue(st["bits"] & READY)
+        self.assertFalse(st["bits"] & READY)
+        self.assertTrue(decode_status(mcu.feed(Drive().wire(6))[0])["bits"] & READY)
         self.assertFalse(mcu.lost)
-        # 旧任务号不能复活
-        self.assertEqual(decode_status(mcu.feed(Drive(flag=Flag.STAIRS).wire(6, 42))[0])["status"], FAILED)
+        self.assertEqual(decode_status(mcu.feed(Drive(flag=Flag.STAIRS).wire(7, 42))[0])["status"], FAILED)
 
     def test_drive_timeout_stops_without_task(self):
         mcu = VirtualMCU()
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         mcu.feed(Drive(0.3, 0.1, Flag.DRIVE).wire(2))
         self.assertEqual(mcu.last_cmd[:2], (0.3, 0.1))
         mcu.tick(0.5 + 0.11)
@@ -245,7 +251,8 @@ class HandshakeTest(unittest.TestCase):
         self.assertEqual(mcu.last_cmd, (0.0, 0.0, 0.0))
         mcu.feed(Drive().wire(4))
         self.assertFalse(mcu.lost)
-        mcu.feed(Drive(0.3, 0.1, Flag.DRIVE).wire(5))
+        mcu.feed(Drive().wire(5))
+        mcu.feed(Drive(0.3, 0.1, Flag.DRIVE).wire(6))
         self.assertEqual(mcu.last_cmd[:2], (0.3, 0.1))
 
     def test_corrupt_crc_does_not_feed_watchdog(self):
@@ -269,7 +276,7 @@ class HandshakeTest(unittest.TestCase):
 
     def test_stop_revokes_running_output_and_echo_idle(self):
         mcu = VirtualMCU(lift_up=True)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42))
         mcu.feed(Drive(0.1, 0, Flag.STAIRS).wire(3, 42, True))
         self.assertEqual(mcu.last_cmd[0], 0.1)
@@ -279,11 +286,67 @@ class HandshakeTest(unittest.TestCase):
 
     def test_place_needs_released_evidence(self):
         mcu = VirtualMCU(tool=True)
-        mcu.feed(Drive().wire(1))
+        sync(mcu)
         mcu.feed(Drive(flag=Flag.PLACE).wire(2, 8))
         mcu.feed(Drive(flag=Flag.PLACE).wire(3, 8, True))
         self.assertFalse(mcu.confirm(1, 8, Flag.PLACE, {"released": False}))
         self.assertTrue(mcu.confirm(1, 8, Flag.PLACE, {"released": True}))
+
+
+class MotionInterlockRegression(unittest.TestCase):
+    def test_drive_stops_on_local_interlocks_without_a_new_frame(self):
+        for fault in ("estop", "brake", "clock"):
+            with self.subTest(fault=fault):
+                mcu = VirtualMCU()
+                sync(mcu)
+                command = Drive(.12, 0., Flag.DRIVE)
+                mcu.feed(command.wire(2), .02)
+                if fault == "estop":
+                    mcu.bits |= ESTOP
+                elif fault == "brake":
+                    mcu.bits &= ~BRAKE_OK
+                else:
+                    mcu.set_remaining(0)
+                mcu.tick(.04)
+                self.assertTrue(mcu.assert_stopped())
+                mcu.feed(Drive().wire(3), .06)
+                mcu.feed(command.wire(4), .08)
+                self.assertFalse(mcu.bits & READY)
+                self.assertTrue(mcu.assert_stopped())
+
+    def test_wrong_transaction_does_not_renew_stair_output(self):
+        mcu = VirtualMCU(lift_up=True)
+        sync(mcu)
+        mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42), .02)
+        mcu.feed(Drive(.12, 0., Flag.STAIRS).wire(3, 42, True), .04)
+        for i in range(4, 20):
+            mcu.feed(Drive(.01, 0., Flag.DRIVE).wire(i), i*.02)
+            mcu.tick(i*.02)
+            self.assertTrue(mcu.assert_stopped())
+        self.assertEqual(mcu.last_valid_cmd_time, .04)
+        self.assertTrue(mcu.lost)
+
+    def test_lift_capability_must_still_be_available_after_request(self):
+        mcu = VirtualMCU(lift_up=True)
+        sync(mcu)
+        mcu.feed(Drive(flag=Flag.STAIRS).wire(2, 42), .02)
+        mcu.set_available_capabilities(lift_up=False)
+        status = decode_status(mcu.feed(Drive(.12, 0., Flag.STAIRS).wire(3, 42, True), .04)[0])
+        self.assertEqual(status["status"], FAILED)
+        self.assertTrue(mcu.assert_stopped())
+
+    def test_confirmed_acquire_and_place_change_holding(self):
+        mcu = VirtualMCU(tool=True)
+        sync(mcu)
+        for seq, flag, evidence in ((2, Flag.ACQUIRE, {"holding": True}), (6, Flag.PLACE, {"released": True})):
+            d = Drive(flag=flag)
+            mcu.feed(d.wire(seq, seq), seq*.02)
+            mcu.feed(d.wire(seq+1, seq, True), (seq+1)*.02)
+            self.assertTrue(mcu.confirm((seq+1)*.02, seq, flag, evidence))
+            report = decode_status(mcu.feed(d.wire(seq+2, seq, True), (seq+2)*.02)[0])
+            self.assertEqual(report["status"], SUCCEEDED)
+            self.assertEqual(bool(report["bits"] & HOLDING), flag == Flag.ACQUIRE)
+            mcu.feed(Drive().wire(seq+3), (seq+3)*.02)
 
 
 if __name__ == "__main__":

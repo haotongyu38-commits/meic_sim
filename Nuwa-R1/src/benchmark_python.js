@@ -78,8 +78,9 @@ export async function runCasePython(snapshot, algo, opts = {}) {
   let pendingAction = null
   let pendingRecord = null
   const perception = createPerception(m, side, {
-    noiseSeed: opts.noiseSeed, noiseLevel: opts.noiseLevel ?? 0,
-    noiseFromS: opts.noiseFromS ?? null
+    noiseSeed: opts.noiseSeed ?? snapshot.future_sensor_noise?.seed,
+    noiseLevel: opts.noiseLevel ?? snapshot.future_sensor_noise?.level ?? 0,
+    noiseFromS: opts.noiseFromS ?? snapshot.future_sensor_noise?.from_s ?? null
   })
   const controller = {
     decide() {
@@ -107,7 +108,8 @@ export async function runCasePython(snapshot, algo, opts = {}) {
     }
     let guard = 0
     while (!m.over && m.time < limit - 1e-9 && guard++ < 200000) {
-      if (atDecisionPoint(m, side)) {
+      await m.tickPolicyFrame(side, async () => {
+        if (!atDecisionPoint(m, side)) return
         const obs = perception.buildObservation()
         const hash = hashObservation(obs)
         const t0 = Date.now()
@@ -133,8 +135,7 @@ export async function runCasePython(snapshot, algo, opts = {}) {
         }
         pendingAction = action
         pendingRecord = { time_s: +m.time.toFixed(2), action: { ...action }, obs_hash: hash, input_hash_before_decide: true, ...meta }
-      }
-      m.tick(1 / 60)
+      })
     }
     if (opts.finish !== false && !m.over && limit >= 180) m.finish()
   } finally {
@@ -154,14 +155,13 @@ export async function compareAlgorithmsAsync(cases, algoA, algoB, opts = {}) {
   const rows = []
   for (const snap of cases) {
     for (let r = 0; r < runs; r++) {
-      const seedA = (opts.baseSeed || 0) + r * 2
-      const seedB = seedA + 1
+      const paired = { ...opts, side, seed: (opts.baseSeed ?? 0) + r }
       const runA = algoA.startsWith('py:')
-        ? await runCasePython(snap, algoA, { ...opts, side, seed: seedA })
-        : runCase(snap, algoA, { ...opts, side, seed: seedA })
+        ? await runCasePython(snap, algoA, paired)
+        : runCase(snap, algoA, paired)
       const runB = algoB.startsWith('py:')
-        ? await runCasePython(snap, algoB, { ...opts, side, seed: seedB })
-        : runCase(snap, algoB, { ...opts, side, seed: seedB })
+        ? await runCasePython(snap, algoB, paired)
+        : runCase(snap, algoB, paired)
       rows.push({ snapshot: snap, a: runA, b: runB })
     }
   }

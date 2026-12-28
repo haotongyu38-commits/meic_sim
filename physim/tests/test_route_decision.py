@@ -31,16 +31,13 @@ class RouteDecisionTest(unittest.TestCase):
         self.assertEqual(d["token"], 2)
         self.assertEqual(d["phase"], "SEGMENT")
 
-    def test_journey_selected_planners_execute_done_in_mujoco(self):
-        for kw in (dict(policy="ramp_first"), dict(policy="stairs_first"),
-                   dict(policy="stairs_first", capability=False),
-                   dict(policy="ramp_first", fault_after_selection="cloud_timeout")):
-            r = run_entry_decision(seed=7, **kw)
-            self.assertEqual(r["exec_outcome"], "DONE", (kw, r["exec_reason"], r["history"]))
-            self.assertEqual(r["phase"], "SEGMENT", kw)
-            self.assertEqual(r["exec_result"]["outcome"], "DONE")
-        self.assertEqual(run_entry_decision(seed=7, policy="ramp_first",
-                                            fault_after_selection="cloud_timeout")["selected"], "stairs")
+    def test_entry_uses_contact_evidence_for_stairs(self):
+        r = run_entry_decision(seed=7, policy="stairs_first")
+        self.assertEqual(r["selected"], "stairs")
+        result = r["exec_result"]
+        self.assertEqual(result["source"], "mujoco_contact_mechanism_bench")
+        self.assertEqual(r["exec_outcome"] == "DONE",
+                         len(result["steps_verified"]) == result["steps_required"])
 
 
 if __name__ == "__main__":

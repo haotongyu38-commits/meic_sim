@@ -42,15 +42,25 @@ class B132BridgeTest(unittest.TestCase):
         world = {"observed": [
             {"tower_id": 1, "site_id": 1, "layers_bottom_to_top": ["blue", "blue", "blue"],
              "top_orientation": "BLUE_UP", "confidence": .9, "verified": True,
-             "observed_pose": {"pose": {"position": {"x": 2.7, "y": -2.7}}}},
+             "header": {"frame_id": "map"}, "observed_pose": {"pose": {"position": {"x": 2.7, "y": -2.7}}}},
             {"tower_id": 2, "site_id": 2, "layers_bottom_to_top": ["red"],
              "top_orientation": "MIXED", "confidence": .9, "verified": True,
-             "observed_pose": {"pose": {"position": {"x": -2.7, "y": 2.7}}}},
+             "header": {"frame_id": "map"}, "observed_pose": {"pose": {"position": {"x": -2.7, "y": 2.7}}}},
         ], "observed_fresh": [True, True]}
         obs = observation_from_b132_world(world)
         by = {t["id"]: t for t in obs["towers"]}
         self.assertEqual(by[2]["observed_layers"], ["blue", "blue", "blue"])
-        self.assertEqual(by[0]["observed_layers"], ["red"])
+        self.assertEqual(by[5]["observed_layers"], ["red"])
+
+
+    def test_stale_or_unmapped_is_never_visible(self):
+        state = {"tower_id": 1, "site_id": 1, "verified": True, "confidence": .9,
+                 "layers_bottom_to_top": ["blue"], "header": {"frame_id": "camera",
+                 "stamp": {"sec": 10}}}
+        world = {"observed": [state], "observed_fresh": [True]}
+        self.assertEqual(observation_from_b132_world(world, id_map={})["towers"], [])
+        stale = observation_from_b132_world(world, id_map={"1": 2}, now_s=11.)["towers"][0]
+        self.assertFalse(stale["visible"])
 
 
 if __name__ == "__main__":

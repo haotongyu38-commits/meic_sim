@@ -667,6 +667,29 @@
     <axis xyz="1 0 0" />
     <limit lower="0" upper="0.521000" effort="80" velocity="0.5" />
   </joint>
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.150000" />
+      <inertia ixx="0.00060000" ixy="0" ixz="0" iyy="0.00060000" iyz="0" izz="0.00060000" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796327 0" />
+      <geometry>
+        <cylinder radius="0.028000" length="0.042000" />
+      </geometry>
+      <material name="tyre">
+        <color rgba="0.10 0.12 0.15 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="wrist_joint" type="revolute">
+    <parent link="reach_link" />
+    <child link="wrist_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="25.0" velocity="1.0" />
+  </joint>
   <link name="jaw_left_link">
     <inertial>
       <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
@@ -690,7 +713,7 @@
     </collision>
   </link>
   <joint name="jaw_left_joint" type="prismatic">
-    <parent link="reach_link" />
+    <parent link="wrist_link" />
     <child link="jaw_left_link" />
     <origin xyz="0 0.100000 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
@@ -719,11 +742,115 @@
     </collision>
   </link>
   <joint name="jaw_right_joint" type="prismatic">
-    <parent link="reach_link" />
+    <parent link="wrist_link" />
     <child link="jaw_right_link" />
     <origin xyz="0 -0.100000 0" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <limit lower="0" upper="0.075000" effort="60" velocity="0.15" />
+  </joint>
+  <link name="climb_left_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00100000" ixy="0" ixz="0" iyy="0.00100000" iyz="0" izz="0.00100000" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.035000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.046000 0.046000 0.130000" />
+      </geometry>
+      <material name="alloy">
+        <color rgba="0.25 0.55 0.75 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="climb_left_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="climb_left_link" />
+    <origin xyz="0.0 0.17 0.22" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.7" effort="500.0" velocity="0.25" />
+  </joint>
+  <link name="climb_left_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.550000" />
+      <inertia ixx="0.00152391" ixy="0" ixz="0" iyy="0.00275000" iyz="0" izz="0.00152391" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.100000" length="0.057000" />
+      </geometry>
+      <material name="tyre">
+        <color rgba="0.10 0.12 0.15 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.100000" length="0.057000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="climb_left_wheel_joint" type="continuous">
+    <parent link="climb_left_link" />
+    <child link="climb_left_wheel_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="20.0" velocity="3.0" />
+  </joint>
+  <link name="climb_right_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.00100000" ixy="0" ixz="0" iyy="0.00100000" iyz="0" izz="0.00100000" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.035000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.046000 0.046000 0.130000" />
+      </geometry>
+      <material name="alloy">
+        <color rgba="0.25 0.55 0.75 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="climb_right_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="climb_right_link" />
+    <origin xyz="0.0 -0.17 0.22" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.7" effort="500.0" velocity="0.25" />
+  </joint>
+  <link name="climb_right_wheel_link">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+      <mass value="0.550000" />
+      <inertia ixx="0.00152391" ixy="0" ixz="0" iyy="0.00275000" iyz="0" izz="0.00152391" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.100000" length="0.057000" />
+      </geometry>
+      <material name="tyre">
+        <color rgba="0.10 0.12 0.15 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
+      <geometry>
+        <cylinder radius="0.100000" length="0.057000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="climb_right_wheel_joint" type="continuous">
+    <parent link="climb_right_link" />
+    <child link="climb_right_wheel_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="20.0" velocity="3.0" />
   </joint>
   <link name="imu_link">
     <inertial>
@@ -769,7 +896,7 @@
     </inertial>
   </link>
   <joint name="tcp_joint" type="fixed">
-    <parent link="reach_link" />
+    <parent link="wrist_link" />
     <child link="tcp_link" />
     <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>

@@ -690,11 +690,11 @@
         <geom name="l2_solid_visual_0" type="box" size="1.500000 1.500000 0.450000" rgba="0.745098 0.745098 0.72549 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="l2_solid_collision_0" type="box" size="1.500000 1.500000 0.450000" rgba="0.745098 0.745098 0.72549 1.0" contype="1" conaffinity="1" />
       </body>
-      <body name="field_red_ramp_solid" pos="-3.500000 0.950000 0.240863" euler="-0.169778 0.0 0.0">
+      <body name="field_red_ramp_solid" pos="-3.500000 0.939862 0.240863" euler="-0.169778 0.0 0.0">
         <geom name="red_ramp_solid_visual_0" type="box" size="0.500000 1.775528 0.060000" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="red_ramp_solid_collision_0" type="box" size="0.500000 1.775528 0.060000" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
       </body>
-      <body name="field_red_ramp_solid_wedge" pos="-3.500000 1.002379 -0.064712" euler="-0.169778 0.0 0.0">
+      <body name="field_red_ramp_solid_wedge" pos="-3.500000 0.992241 -0.064712" euler="-0.169778 0.0 0.0">
         <geom name="red_ramp_solid_wedge_visual_0" type="box" size="0.500000 1.775528 0.250000" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="red_ramp_solid_wedge_collision_0" type="box" size="0.500000 1.775528 0.250000" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
       </body>
@@ -714,11 +714,11 @@
         <geom name="red_ground_step_3_solid_visual_0" type="box" size="0.500000 0.150000 0.075000" rgba="0.921569 0.705882 0.627451 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="red_ground_step_3_solid_collision_0" type="box" size="0.500000 0.150000 0.075000" rgba="0.921569 0.705882 0.627451 1.0" contype="1" conaffinity="1" />
       </body>
-      <body name="field_blue_ramp_solid" pos="3.500000 0.950000 0.240863" euler="-0.169778 0.0 0.0">
+      <body name="field_blue_ramp_solid" pos="3.500000 0.939862 0.240863" euler="-0.169778 0.0 0.0">
         <geom name="blue_ramp_solid_visual_0" type="box" size="0.500000 1.775528 0.060000" rgba="0.509804 0.705882 0.784314 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="blue_ramp_solid_collision_0" type="box" size="0.500000 1.775528 0.060000" rgba="0.509804 0.705882 0.784314 1.0" contype="1" conaffinity="1" />
       </body>
-      <body name="field_blue_ramp_solid_wedge" pos="3.500000 1.002379 -0.064712" euler="-0.169778 0.0 0.0">
+      <body name="field_blue_ramp_solid_wedge" pos="3.500000 0.992241 -0.064712" euler="-0.169778 0.0 0.0">
         <geom name="blue_ramp_solid_wedge_visual_0" type="box" size="0.500000 1.775528 0.250000" rgba="0.784314 0.588235 0.54902 1.0" contype="0" conaffinity="0" group="2" />
         <geom name="blue_ramp_solid_wedge_collision_0" type="box" size="0.500000 1.775528 0.250000" rgba="0.784314 0.588235 0.54902 1.0" contype="1" conaffinity="1" />
       </body>

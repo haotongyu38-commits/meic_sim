@@ -24,11 +24,14 @@ class CompetitionSceneTest(unittest.TestCase):
     def test_full_field_geometry_and_real_mesh_robot_are_in_one_model(self):
         m = self.m
         # original web arena (101 material groups / 27k tris) + 4 original vehicles (4x15 qpos)
-        self.assertEqual(m.nbody, 201)   # 4 vehicles(+4 wrist +8 climb rollers) + 29 legal midgame props + arena/collision
+        self.assertEqual(m.nbody, 209)   # Separate carriage and wheel links for each auxiliary wheel
         self.assertEqual(m.ngeom, 586)
         self.assertEqual(m.nq, 299)      # 4 x 24 + 29 x 7 props
         self.assertEqual(m.nu, 68)
         self.assertEqual(m.njnt, 101)     # 4 free + 32 steer/wheel + 20 mech + 16 climb + 29 prop freejoints
+        for side in ("left", "right"):
+            carriage = m.body(f"climb_{side}_link").id
+            self.assertEqual(int(m.body_parentid[m.body(f"climb_{side}_wheel_link").id]), carriage)
         for name in ("base", "module_0", "module_3", "wheel_0", "wheel_3",
                      "red_TR_base", "blue_TR_base", "blue_BR_base"):
             self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, name), 0, name)

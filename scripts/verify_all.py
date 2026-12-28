@@ -77,9 +77,16 @@ def _groups():
                          "physim.tests.test_competition_mechanisms", "physim.tests.test_competition_props",
                          "physim.tests.test_route_decision",
                          "physim.tests.test_competition_grasp", "physim.tests.test_v4_score",
-                         "physim.tests.test_camera_perception", "physim.tests.test_pb2025_nav", "physim.tests.test_nvwa_b132_bridge"],
+                         "physim.tests.test_camera_perception", "physim.tests.test_pb2025_nav",
+                         "physim.tests.test_nvwa_b132_bridge", "physim.tests.test_repair_evidence"],
                  "cwd": ROOT, "min_tests_re": r"Ran (\d+) test", "min_tests": 5},
             ],
+        },
+        {
+            "name": "stairs_contact", "required": False,
+            "commands": [{"label": "four_wheel_load_gate",
+                          "cmd": [PY, "scripts/run_mechanism_evidence.py", "--require-stairs"],
+                          "cwd": ROOT}],
         },
         {
             "name": "meic_livo", "required": False,
@@ -188,22 +195,30 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--groups", default=None, help="逗号分隔；默认运行所有组")
-    ap.add_argument("--required", default="logic,physics", help="逗号分隔的必测组")
+    ap.add_argument("--required", help="逗号分隔的必测组，默认检查所选组中的 logic、physics")
     ap.add_argument("--strict", action="store_true", help="任何 BLOCKED 也返回非零")
     ap.add_argument("--json-out", default=None)
     args = ap.parse_args(argv)
 
+    groups = _groups()
+    known = {g["name"] for g in groups}
+    selected = {g.strip() for g in args.groups.split(",") if g.strip()} if args.groups is not None else known
+    required = ({g.strip() for g in args.required.split(",") if g.strip()}
+                if args.required is not None else {"logic", "physics"} & selected)
+    if not selected or selected - known:
+        ap.error(f"未知或空的验收组：{args.groups}（可选 {', '.join(sorted(known))}）")
+    if required - selected:
+        ap.error(f"必测组未被选中：{', '.join(sorted(required - selected))}")
+
     run_id = args.run_id or time.strftime("verify-%Y%m%d-%H%M%S")
     outdir = ROOT / "artifacts" / run_id
     outdir.mkdir(parents=True, exist_ok=True)
-    selected = [g.strip() for g in args.groups.split(",")] if args.groups else None
-    required = {g.strip() for g in args.required.split(",") if g.strip()}
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     t0 = time.time()
     results = []
-    for g in _groups():
+    for g in groups:
         name = g["name"]
-        if selected is not None and name not in selected:
+        if name not in selected:
             continue
         if "available" in g:
             try:

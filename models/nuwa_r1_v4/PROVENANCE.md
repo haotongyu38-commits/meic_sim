@@ -51,6 +51,33 @@
       "total": 36.0
     },
     "note": "zip 不含质量/惯量；质量分配为仿真示意值，惯量由盒/圆柱公式估算，不得当实车参数。"
+  },
+  "retrofit": {
+    "source_status": "provisional_user_requested_additions",
+    "wrist": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limit_rad": 3.141592653589793,
+      "mass_kg": 0.15
+    },
+    "center_wheels": {
+      "x_m": 0.0,
+      "y_m": [
+        0.17,
+        -0.17
+      ],
+      "retracted_z_m": 0.22,
+      "stroke_m": 0.7,
+      "radius_m": 0.1,
+      "width_m": 0.057,
+      "slide_effort_n": 500.0,
+      "wheel_effort_nm": 20.0,
+      "carriage_mass_kg": 0.25,
+      "wheel_mass_kg": 0.55
+    }
   }
 }
 ```

@@ -131,6 +131,34 @@ class VirtualMCU:
     def _zero(self, flag=Flag.STOP):
         self._emit_output(flag, (0.0, 0.0, 0.0))
 
+    def _interlock(self):
+        return (not (self.bits & BRAKE_OK) or bool(self.bits & ESTOP)
+                or round(self.remaining_s) == 0)
+
+    def _inhibit(self, now, reason, code):
+        self.bits &= ~READY
+        self.ready_synced = False
+        self.executing = False
+        self.fault = code
+        if self.task:
+            self.status = FAILED
+            self._retire(self.task)
+        self._zero()
+        self._log(now, "inhibit", reason=reason, task=self.task)
+
+    def _check_interlocks(self, now):
+        if self._interlock():
+            if self.fault != 5 or self.bits & READY or self.executing:
+                self._inhibit(now, "motion_interlock", 5)
+                return True
+        elif not self.bits & READY and (self.executing or any(self.last_cmd)):
+            self._inhibit(now, "ready_lost", 5)
+            return True
+        elif self.task and self.status == RUNNING and not self._capable(self.flag):
+            self._inhibit(now, "capability_lost", 2)
+            return True
+        return False
+
     # ---- 下位机状态机 --------------------------------------------------
     def _apply(self, cmd, now):
         drive = cmd.drive
@@ -145,50 +173,35 @@ class VirtualMCU:
             self.task, self.flag, self.status = 0, Flag.STOP, IDLE
             self.executing = False
             self.lost = False
+            self._zero(Flag.STOP)
+            if self._interlock():
+                self._inhibit(now, "motion_interlock", 5)
+                return False
             self.fault = 0
-            self.bits |= READY
+            if self.ready_synced:
+                self.bits |= READY
             self.ready_synced = True
-            self._zero(Flag.STOP)
-            return
+            return True
 
-        if self.lost:
-            # 超时后必须先收到 STOP 完成重新同步；旧动作/旧任务不能复活。
-            self._zero(Flag.STOP)
-            return
+        self._check_interlocks(now)
+        if self.lost or not self.bits & READY:
+            self._zero()
+            return False
 
-        if not (self.bits & READY):
-            # READY 仍为低：只允许 STOP 对时，任何运动/动作帧不得产生有效输出。
-            self._zero(Flag.STOP)
-            return
-
-        if flag in RAMPS:
-            # 坡道是连续运动命令（协议里 task=0、无 REQUEST/EXECUTE 位），
-            # 仍是唯一运动出口；超时/READY/急停会撤销它的输出许可。
+        if flag in RAMPS or flag == Flag.DRIVE or flag in TURNS:
             if self.task:
-                return
-            self._emit_output(flag, (drive.vx, drive.vy, 0.0))
+                if self.status == RUNNING:
+                    self._inhibit(now, "action_change_without_stop", 6)
+                return False
+            wz = {Flag.TURN_LEFT: 0.085, Flag.TURN_RIGHT: -0.085}.get(flag, 0.0)
+            self._emit_output(flag, (drive.vx, drive.vy, wz))
             self.status = IDLE
-            return
-
-        if flag == Flag.DRIVE:
-            if self.task:
-                return
-            self._emit_output(flag, (drive.vx, drive.vy, 0.0))
-            self.status = IDLE
-            return
-
-        if flag in TURNS:
-            if self.task:
-                return
-            wz = 0.085 if flag == Flag.TURN_LEFT else -0.085
-            self._emit_output(flag, (0.0, 0.0, wz))
-            self.status = IDLE
-            return
+            return True
 
         if flag in ACTIONS:
             task = cmd.task
             if not task:
-                return
+                return False
             if self.task == 0:
                 # 新的 REQUEST：记录任务号并做能力/重放检查，回 RUNNING 或 FAILED。
                 self.task, self.flag = task, flag
@@ -208,7 +221,7 @@ class VirtualMCU:
                     self.fault = 0
                     self._log(now, "running", task=task, flag=int(flag))
                 self._zero(Flag.STOP)
-                return
+                return self.status == RUNNING
 
             if self.task == task and self.flag == flag:
                 if self.status == RUNNING:
@@ -216,18 +229,19 @@ class VirtualMCU:
                         self.executing = True
                         self._emit_output(flag, (drive.vx, drive.vy, 0.0))
                     else:
+                        self.executing = False
                         self._zero(Flag.STOP)
                 elif self.status == SUCCEEDED:
                     # 重复 EXECUTE 不能重新启动已成功的任务。
                     self._zero(Flag.STOP)
-                return
+                return self.status in (RUNNING, SUCCEEDED)
 
-            # 不同任务号/动作码：没有 STOP 不能切换。保留原状态并拒绝推进。
-            self._log(now, "reject", reason="action_change_without_stop", task=task, flag=int(flag))
-            self._zero(Flag.STOP)
-            return
+            if self.status == RUNNING:
+                self._inhibit(now, "action_change_without_stop", 6)
+            return False
 
         self._log(now, "reject", reason="unknown_flag", flag=int(flag))
+        return False
 
     def feed(self, data: bytes, now: Optional[float] = None) -> List[bytes]:
         """喂入字节流，返回要回传给上位机的 STATUS 帧列表。"""
@@ -235,9 +249,9 @@ class VirtualMCU:
         out: List[bytes] = []
         for cmd in self.decoder.feed(data):
             self.ack = cmd.seq
-            # 只有通过 CRC/序号/字段合法性检查并进入下位机的控制帧才刷新看门狗。
-            self.last_valid_cmd_time = t
-            self._apply(cmd, t)
+            # ACK 回显已解码的帧。看门狗只由实际接受的 STOP 或控制事务续期。
+            if self._apply(cmd, t):
+                self.last_valid_cmd_time = t
             out.append(self._status())
         return out
 
@@ -251,12 +265,17 @@ class VirtualMCU:
             flag = Flag(flag)
         except Exception:  # noqa: BLE001
             return False
+        self._check_interlocks(now)
         if self.status != RUNNING or not self.executing or self.task != task or self.flag != flag:
             return False
         need = EVIDENCE_KEYS.get(flag, ())
         if not need or not all(bool(evidence.get(k)) for k in need):
             return False
         self.status = SUCCEEDED
+        if flag == Flag.ACQUIRE:
+            self.bits |= HOLDING
+        elif flag == Flag.PLACE:
+            self.bits &= ~HOLDING
         self.executing = False
         self.last_success_at = float(now)
         self._log(now, "succeeded", task=task, flag=int(flag), evidence={k: bool(evidence.get(k)) for k in need})
@@ -266,10 +285,12 @@ class VirtualMCU:
     def tick(self, now: float) -> List[bytes]:
         """独立时间推进：无新 CONTROL 帧也检测超时并保持。返回超时 STATUS（若有）。"""
         self.now = float(now)
-        out: List[bytes] = []
+        changed = self._check_interlocks(now)
         if (self.last_valid_cmd_time is not None and not self.lost
                 and now - self.last_valid_cmd_time > self.timeout_s + 1e-12):
             self.lost = True
+            self.bits &= ~READY
+            self.ready_synced = False
             self.executing = False
             self._zero(Flag.STOP)
             if self.task:
@@ -279,8 +300,8 @@ class VirtualMCU:
                 self._retire(self.task)
             else:
                 self._log(now, "timeout", task=0, flag=int(self.flag))
-            out.append(self._status())
-        return out
+            changed = True
+        return [self._status()] if changed else []
 
     def _status(self) -> bytes:
         bits = self.bits & 0x3F

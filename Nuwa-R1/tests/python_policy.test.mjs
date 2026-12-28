@@ -7,6 +7,8 @@ import { createPerception } from '../src/perception.js'
 import { createBaseline } from '../src/strategy.js'
 import { runCasePython, compareAlgorithmsAsync, normalizeAction } from '../src/benchmark_python.js'
 import { PythonPolicyProcess } from '../src/python_policy.js'
+import { runCase, compareAlgorithms } from '../src/benchmark.js'
+import { STRATEGIES } from '../src/strategy.js'
 
 const OBS = {
   schema: 'meic_sim.observation.v2', side: 'red', remaining_s: 25,
@@ -25,6 +27,33 @@ function snapshotWithBlock() {
   }
   throw new Error('找不到 baseline 首动作不是 wait 的母题')
 }
+
+test('JS 与 Python 在同一逻辑帧读取同一份观测，随机策略配对自比一致', async () => {
+  const { snap } = snapshotWithBlock()
+  const options = { runTo: snap.time_s + 4, seed: 7, timeoutMs: 2000 }
+  STRATEGIES.test_wait = () => ({ reset() {}, decide() { return { intent: 'wait' } } })
+  try {
+    const js = runCase(snap, 'test_wait', options)
+    const py = await runCasePython(snap, 'py:acceptance_wait', options)
+    assert.ok(js.decisions.length > 1)
+    assert.deepEqual(py.decisions.map(d => [d.time_s, d.obs_hash]), js.decisions.map(d => [d.time_s, d.obs_hash]))
+  } finally {
+    delete STRATEGIES.test_wait
+  }
+  const pair = compareAlgorithms([snap], 'random', 'random', { runs: 4, baseSeed: 2 })
+  assert.ok(pair.rows.every(({ a, b }) => a.score_delta === b.score_delta))
+  assert.deepEqual(pair.stats.wins, { a: 0, b: 0, draw: 4 })
+})
+
+test('只有一题且策略运行失败时不报告显著占优', async () => {
+  const { snap } = snapshotWithBlock()
+  const { stats } = await compareAlgorithmsAsync([snap], 'py:acceptance_error', 'baseline',
+    { runTo: snap.time_s + 2, timeoutMs: 2000 })
+  assert.equal(stats.n, 1)
+  assert.equal(stats.ci95, null)
+  assert.deepEqual(stats.failed_runs, { a: 1, b: 0 })
+  assert.ok(!stats.conclusion.includes('显著占优'))
+})
 
 test('Python 策略进程 ready 带版本，且进程跨多次 decide 保持记忆', async () => {
   const p = new PythonPolicyProcess({ policy: 'acceptance_memory', timeoutMs: 1000 })

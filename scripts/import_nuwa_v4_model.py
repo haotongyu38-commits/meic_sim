@@ -14,11 +14,15 @@ import hashlib
 import json
 import math
 import re
+import sys
 import zipfile
 import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from physim import br_mechanisms as mech
+
 SRC_DIR = ROOT / "models/nuwa_r1_v4"
 SRC_JS = SRC_DIR / "vehicle.js"
 URDF_OUT = ROOT / "robots/br_nuwa_v4.urdf"
@@ -235,6 +239,16 @@ def build_urdf(d: dict, extrinsics: dict | None = None) -> str:
                f'    <limit lower="0" upper="{reach_travel:.6f}" effort="80" velocity="0.5"/>\n'
                '  </joint>\n\n')
 
+    out.append('  <link name="wrist_link">\n'
+               + inertial(mech.WRIST_MASS_KG, .0006, .0006, .0006)
+               + visual_cylinder(.028, .042, rpy="0 1.570796327 0")
+               + '  </link>\n')
+    out.append('  <joint name="wrist_joint" type="revolute">\n'
+               '    <parent link="reach_link"/><child link="wrist_link"/>\n'
+               '    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/>\n'
+               f'    <limit lower="{-mech.WRIST_LIMIT_RAD}" upper="{mech.WRIST_LIMIT_RAD}" effort="{mech.WRIST_EFFORT_NM}" velocity="1.0"/>\n'
+               '  </joint>\n\n')
+
     for side, sy in (("left", 1.0), ("right", -1.0)):
         out.append(f'  <link name="jaw_{side}_link">\n')
         ji = box_inertia(jaw_mass, 0.156, 0.020, 0.099)
@@ -243,11 +257,36 @@ def build_urdf(d: dict, extrinsics: dict | None = None) -> str:
         out.append(collision_box(0, 0, 0, 0.156, 0.020, 0.099))
         out.append('  </link>\n')
         out.append(f'  <joint name="jaw_{side}_joint" type="prismatic">\n'
-                   f'    <parent link="reach_link"/><child link="jaw_{side}_link"/>\n'
+                   f'    <parent link="wrist_link"/><child link="jaw_{side}_link"/>\n'
                    f'    <origin xyz="0 {sy * d["jaw_span_min_m"]:.6f} 0" rpy="0 0 0"/>\n'
                    f'    <axis xyz="0 {sy:.0f} 0"/>\n'
                    f'    <limit lower="0" upper="{d["jaw_span_max_m"] - d["jaw_span_min_m"]:.6f}" effort="60" velocity="0.15"/>\n'
                    f'  </joint>\n\n')
+
+    for side, sign in (("left", 1), ("right", -1)):
+        name = f"climb_{side}"
+        out.append(f'  <link name="{name}_link">\n'
+                   + inertial(mech.SCREW_CARRIAGE_MASS_KG, .001, .001, .001)
+                   + visual_box(0, 0, .035, .046, .046, .13)
+                   + '  </link>\n')
+        out.append(f'  <joint name="{name}_joint" type="prismatic">\n'
+                   f'    <parent link="base_link"/><child link="{name}_link"/>\n'
+                   f'    <origin xyz="{mech.SCREW_X_M} {sign*mech.SCREW_HALF_TRACK_M} {mech.SCREW_RETRACTED_Z_M}" rpy="0 0 0"/>\n'
+                   '    <axis xyz="0 0 -1"/>\n'
+                   f'    <limit lower="0" upper="{mech.SCREW_TRAVEL_M}" effort="{mech.SCREW_EFFORT_N}" velocity="0.25"/>\n'
+                   '  </joint>\n')
+        radius, width = mech.AUX_WHEEL_RADIUS_M, mech.AUX_WHEEL_WIDTH_M
+        ia, ib, _ = cylinder_inertia(mech.AUX_WHEEL_MASS_KG, radius, width)
+        out.append(f'  <link name="{name}_wheel_link">\n'
+                   + inertial(mech.AUX_WHEEL_MASS_KG, ia, ib, ia)
+                   + visual_cylinder(radius, width, rpy="1.570796327 0 0")
+                   + collision_cylinder(radius, width, rpy="1.570796327 0 0")
+                   + '  </link>\n')
+        out.append(f'  <joint name="{name}_wheel_joint" type="continuous">\n'
+                   f'    <parent link="{name}_link"/><child link="{name}_wheel_link"/>\n'
+                   '    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/>\n'
+                   f'    <limit effort="{mech.AUX_WHEEL_EFFORT_NM}" velocity="3.0"/>\n'
+                   '  </joint>\n\n')
 
     # 临时传感器安装 frame（用户 2026-12-27 授权自定义；来自 config/sensor_extrinsics.yaml）
     if extrinsics:
@@ -269,7 +308,7 @@ def build_urdf(d: dict, extrinsics: dict | None = None) -> str:
                f'<inertia ixx="{ti[0]}" ixy="0" ixz="0" iyy="{ti[1]}" iyz="0" izz="{ti[2]}"/></inertial>\n')
     out.append('  </link>\n')
     out.append('  <joint name="tcp_joint" type="fixed">\n'
-               '    <parent link="reach_link"/><child link="tcp_link"/>\n'
+               '    <parent link="wrist_link"/><child link="tcp_link"/>\n'
                '    <origin xyz="0 0 0" rpy="0 0 0"/>\n'
                '  </joint>\n\n')
 
@@ -310,6 +349,17 @@ def main(argv=None):
                       "lift": 2.0, "reach": 1.0, "jaw_each": 0.4, "tcp": 0.2,
                       "total": 36.0},
         "note": "zip 不含质量/惯量；质量分配为仿真示意值，惯量由盒/圆柱公式估算，不得当实车参数。"
+    }
+    d["retrofit"] = {
+        "source_status": "provisional_user_requested_additions",
+        "wrist": {"axis": [1, 0, 0], "limit_rad": mech.WRIST_LIMIT_RAD, "mass_kg": mech.WRIST_MASS_KG},
+        "center_wheels": {
+            "x_m": mech.SCREW_X_M, "y_m": [mech.SCREW_HALF_TRACK_M, -mech.SCREW_HALF_TRACK_M],
+            "retracted_z_m": mech.SCREW_RETRACTED_Z_M, "stroke_m": mech.SCREW_TRAVEL_M,
+            "radius_m": mech.AUX_WHEEL_RADIUS_M, "width_m": mech.AUX_WHEEL_WIDTH_M,
+            "slide_effort_n": mech.SCREW_EFFORT_N, "wheel_effort_nm": mech.AUX_WHEEL_EFFORT_NM,
+            "carriage_mass_kg": mech.SCREW_CARRIAGE_MASS_KG, "wheel_mass_kg": mech.AUX_WHEEL_MASS_KG,
+        },
     }
     # 传感器外参是用户授权的 provisional 值；URDF 与 MJCF 共用此 YAML。
     ext_path = ROOT / "config/sensor_extrinsics.yaml"

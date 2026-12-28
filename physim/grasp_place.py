@@ -441,82 +441,80 @@ def maxprofit_decide_obs(obs, strategy='maxprofit'):
     return json.loads(p.stdout)
 
 
-def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
-    """D455 RGB-D → tower perception → strategy → wheel drive → wrist flip → re-perceive.
+def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None, *,
+                    observation_provider=None, pose_provider=None):
+    """Use a visible target and a measured cap height for the friction wrist sequence.
 
-    Closed loop using camera pixels/depth for the observation; no tower-truth layers
-    are passed to the decision tree.  Start/end camera viewpoint is (1.20,-2.70) on L1.
-    strategy: any registered Nuwa-R1/src/strategy.js name (maxprofit default; drop in
-    your own JS strategy there and pass its name).
-    policy_fn: optional Python callable(obs)->action; when given, decisions come from
-    your own upper-computer code (see scripts/test_camera_policy.py + upper_code/).
+    With the default providers this is a camera fixture in simulation. A custom
+    backend supplies the same observation and measurement contract. The score
+    evaluator runs after the motion and does not supply a target.
     """
     import mujoco as mj
     from .camera_perception import build_camera_observation
+    from .v4_score import score_state
+    from .wrist_contact import execute_wrist_flip
+
+    observe = observation_provider or build_camera_observation
     m = load_scene_model()
     d = mj.MjData(m)
     d.qpos[:7] = [1.20, -2.70, .721, 1, 0, 0, 0]
-    d.qvel[:] = 0
     mj.mj_forward(m, d)
-    from .v4_score import score_state
     score_before = score_state(m, d)
-    obs_before, perc_before = build_camera_observation(m, d, remaining_s=60.0, side='red')
+    obs_before, perc_before = observe(m, d, remaining_s=60.0, side='red')
     action = (policy_fn(obs_before) if policy_fn is not None
               else maxprofit_decide_obs(obs_before, strategy))
-    if action.get('intent') != 'flip':
-        raise RuntimeError('camera maxprofit did not choose flip: ' + json.dumps(action))
-    tid = int(action['towerId'])
-    cap_entry = next(p for p in prop_layout()
-                     if p['kind'] == 'cap' and int(p.get('tower', -1)) == tid and p['name'].endswith('_blue'))
-    cap = cap_entry['name']; bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
-    cap_xyz = d.xpos[bid].copy()
-    base = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'base')
-    pose_target = (float(cap_xyz[0]) - (.17 + .35), float(cap_xyz[1]), 0.0)
-    drive_to = drive_base_to_pb2025(m, d, pose_target[:2], target_yaw=pose_target[2])
-    # ---- wrist flip at current base pose (same sequence as run_autonomous_flip) ----
-    qts = {'lift_joint': float(cap_xyz[2]) - (.721 + .295), 'reach_joint': .35,
-           'wrist_joint': 0.0, 'jaw_left_joint': .07, 'jaw_right_joint': .07}
-    for jn, v in qts.items():
-        d.qpos[int(m.joint(jn).qposadr[0])] = v
-        d.ctrl[_aid(m, jn)] = v
-    mj.mj_forward(m, d); mj.mj_step(m, d, nstep=40)
-    for jn in ('jaw_left_joint', 'jaw_right_joint'):
-        d.ctrl[_aid(m, jn)] = -.11
-    mj.mj_step(m, d, nstep=260)
-    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
-    mj.mj_step(m, d, nstep=250)
-    d.ctrl[_aid(m, 'wrist_joint')] = math.pi
-    mj.mj_step(m, d, nstep=450)
-    rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
-    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
-    mj.mj_step(m, d, nstep=220)
-    d.ctrl[_aid(m, 'jaw_left_joint')] = .085; d.ctrl[_aid(m, 'jaw_right_joint')] = .085
-    d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
-    mj.mj_step(m, d, nstep=400)
-    # back up to the camera viewpoint for a fresh RGB-D observation
-    drive_back = drive_base_to_pb2025(m, d, (1.20, -2.70), target_yaw=0.0)
+    tid = action.get('towerId')
+    result = {'action': action, 'obs_before': obs_before, 'v4_before': score_before,
+              'perc_before': perc_before, 'success': False}
+    tower = next((t for t in perc_before['towers'] if t['id'] == tid), None)
+    if action.get('intent') != 'flip' or tower is None or not tower.get('visible'):
+        return dict(result, reason='no_visible_flip_target')
+    layers = tower.get('layers') or []
+    height = tower.get('cap_surface_z_m')
+    if len(layers) != 3 or layers[2] == 'red' or height is None or not np.isfinite(height):
+        return dict(result, reason='cap_height_unverified')
+    cx, cy, base_z = tower['center']
+    drive_to = drive_base_to_pb2025(m, d, (cx - .52, cy), target_yaw=0.,
+                                   pose_provider=pose_provider)
+    result.update(drive_to=drive_to, before_layers=layers)
+    if not drive_to['reached']:
+        return dict(result, reason='approach_unconfirmed')
+    # XY comes from the registered tower site. Z comes from the RGB-D cap band.
+    # No object body pose is read to construct the approach or grasp target.
+    motion = execute_wrist_flip(m, d, grip_lift=float(height) - .10 - (base_z + .121 + .295),
+                                grip_reach=.35)
+    result['wrist'] = motion
+    if not motion['success']:
+        return dict(result, reason=motion['reason'])
+    drive_back = drive_base_to_pb2025(m, d, (1.20, -2.70), target_yaw=0.,
+                                     pose_provider=pose_provider)
     score_after = score_state(m, d)
-    obs_after, perc_after = build_camera_observation(m, d, remaining_s=60.0, side='red')
-    return {'action': action, 'target_cap': cap, 'drive_to': drive_to, 'drive_back': drive_back,
-            'before_layers': perc_before['towers'][tid]['layers'],
-            'after_layers': perc_after['towers'][tid]['layers'],
-            'obs_before': obs_before, 'obs_after': obs_after,
-            'perc_before': perc_before, 'perc_after': perc_after,
-            'rzz_flipped': rzz_flipped,
-            'v4_before': score_before, 'v4_after': score_after,
-            'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score']
-                         for k in ('red', 'blue')}}
+    obs_after, perc_after = observe(m, d, remaining_s=60.0, side='red')
+    after = next((t.get('layers') for t in perc_after['towers'] if t['id'] == tid), None)
+    seen_flip = bool(after and len(after) == 3 and after[2] == 'red' and drive_back['reached'])
+    return dict(result, drive_back=drive_back, target_cap=motion['object_name'],
+                success=seen_flip, reason='' if seen_flip else 'post_flip_observation_unconfirmed',
+                after_layers=after, obs_after=obs_after, perc_after=perc_after,
+                rzz_flipped=motion['rzz_rotated'], v4_after=score_after,
+                v4_delta={k: score_after['sides'][k]['score'] - score_before['sides'][k]['score']
+                          for k in ('red', 'blue')})
 
 
 def drive_base_to_pb2025(m, d, target_xy, target_yaw=0.0, speed=0.16, tol=0.02,
-                         timeout_s=25.0, intermediate=None, control_dt=0.05):
+                         timeout_s=25.0, intermediate=None, control_dt=0.05, pose_provider=None):
     """Run the ported PB2025 omni PID pursuit controller over a waypoint path on flat L1."""
     from .paths import ensure_meic_livo
     ensure_meic_livo()
     from .full_field import drive
     from .pb2025_nav import PB2025OmniPursuit
     base = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'base')
-    x0, y0 = float(d.xpos[base][0]), float(d.xpos[base][1])
+    def pose():
+        if pose_provider is not None:
+            return tuple(float(v) for v in pose_provider(m, d))
+        R = d.xmat[base].reshape(3, 3)
+        return float(d.xpos[base][0]), float(d.xpos[base][1]), math.atan2(R[1, 0], R[0, 0])
+
+    x0, y0, _ = pose()
     pts = [(x0, y0)]
     for p in (intermediate or []):
         pts.append((float(p[0]), float(p[1])))
@@ -531,30 +529,29 @@ def drive_base_to_pb2025(m, d, target_xy, target_yaw=0.0, speed=0.16, tol=0.02,
     ctrl = PB2025OmniPursuit(control_dt=control_dt, v_linear_min=-speed, v_linear_max=speed,
                              v_angular_min=-.35, v_angular_max=.35)
     ctrl.set_plan(plan, goal_yaw=target_yaw)
-    def yaw_now():
-        R = d.xmat[base].reshape(3, 3)
-        return math.atan2(R[1, 0], R[0, 0])
     steps = int(round(timeout_s / 0.0025)); t0 = float(d.time)
     hit = False; cmd = (0.0, 0.0, 0.0); decimate = max(1, int(round(control_dt / 0.0025)))
+    prev_xy = None
     for k in range(steps):
-        x, y = d.xpos[base][:2]
+        x, y, heading = pose()
         dist = math.hypot(target_xy[0] - x, target_xy[1] - y)
-        yawerr = abs(math.atan2(math.sin(target_yaw - yaw_now()), math.cos(target_yaw - yaw_now())))
+        yawerr = abs(math.atan2(math.sin(target_yaw - heading), math.cos(target_yaw - heading)))
         if dist < tol and yawerr < 0.06:
             hit = True; break
         if k % decimate == 0:
-            # body velocity feedback for velocity-scaled lookahead
-            R = d.xmat[base].reshape(3, 3)
-            vxw, vyw = float(d.qvel[0]), float(d.qvel[1])
-            vxb = R[0, 0] * vxw + R[1, 0] * vyw
-            vyb = R[0, 1] * vxw + R[1, 1] * vyw
-            cmd = ctrl.compute((x, y, yaw_now()), (vxb, vyb, 0.0))
+            if prev_xy is None:
+                vxw = vyw = 0.
+            else:
+                vxw, vyw = (x - prev_xy[0]) / control_dt, (y - prev_xy[1]) / control_dt
+            prev_xy = (x, y)
+            c, ss = math.cos(heading), math.sin(heading)
+            cmd = ctrl.compute((x, y, heading), (c*vxw + ss*vyw, -ss*vxw + c*vyw, 0.))
         drive(d, cmd)
         __import__('mujoco').mj_step(m, d)
     drive(d, (0.0, 0.0, 0.0))
     __import__('mujoco').mj_step(m, d, nstep=80)
-    x, y = d.xpos[base][:2]
-    return {'reached': hit, 'x': float(x), 'y': float(y), 'yaw': float(yaw_now()),
+    x, y, heading = pose()
+    return {'reached': hit, 'x': x, 'y': y, 'yaw': heading,
             'dist_err': float(math.hypot(target_xy[0] - x, target_xy[1] - y)),
             'sim_elapsed_s': float(d.time - t0), 'steps': int(round((d.time - t0) / 0.0025)),
             'controller': 'pb2025_omni_pid_pursuit', 'waypoints': len(intermediate or []) + 2}

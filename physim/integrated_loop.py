@@ -30,7 +30,7 @@ import numpy as np
 try:  # 包内 import
     from .paths import ROOT, ensure_meic_livo, resolve_meic_livo
     from .mcu import VirtualMCU
-    from .full_field import scene, spawn_at_ramp_bottom, drive
+    from .full_field import scene, drive
     from .serial_sim import SimulatedTransport
     from .odometry import ProprioceptiveOdometry
     from .robot_profile import load_robot_profile
@@ -39,7 +39,7 @@ try:  # 包内 import
 except ImportError:  # 直接把 physim 加入 sys.path / audit 的 exec 场景
     from paths import ROOT, ensure_meic_livo, resolve_meic_livo
     from mcu import VirtualMCU
-    from full_field import scene, spawn_at_ramp_bottom, drive
+    from full_field import scene, drive
     from serial_sim import SimulatedTransport
     from odometry import ProprioceptiveOdometry
     from robot_profile import load_robot_profile
@@ -110,8 +110,8 @@ def _evidence_ramp(data, base_id, route, stable_since, now):
     s, y = route.axes @ (xyz[:2] - route.origin[:2])
     pitch = math.asin(max(-1.0, min(1.0, float(rot[2, 0]))))
     speed = float(np.linalg.norm(data.qvel[:3]))
-    landed = abs(float(xyz[2]) - (float(route.top[2]) + 0.121)) <= 0.055 and abs(pitch) <= 0.075
-    past_edge = float(s) >= float(route.run) + 0.12
+    landed = abs(float(xyz[2]) - (float(route.surface(route.run)) + route.base_z)) <= 0.055 and abs(pitch) <= 0.075
+    past_edge = float(s) >= float(route.run) + route.length / 2
     stable_now = landed and abs(pitch) <= 0.055 and speed <= 0.035 and abs(float(y)) <= 0.06
     if stable_now:
         if stable_since is None:
@@ -130,7 +130,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                    settle_after_success: bool = True, record_callback=None,
                    record_every: int = 40, world: str = "ramp",
                    route_config: str = None, spawn_s: float = -0.5,
-                   scan_elevation=None) -> LoopResult:
+                   scan_elevation=None, competition_visuals=True, direction="up",
+                   spawn_lateral_m=0., spawn_yaw_error_rad=0.) -> LoopResult:
     """跑一局坡道闭环，返回结果与（可选）逐控制帧 trace。
 
     faults:
@@ -147,23 +148,22 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     rng = np.random.default_rng(seed)
     robot = load_robot_profile()
     extrinsics = load_sensor_extrinsics()
-    route = load_route(Path(route_config) if route_config else CONFIG, "up", training=True)
+    route = load_route(Path(route_config) if route_config else CONFIG, direction, training=True)
     ctrl = Ramp(route)
-    sx = float(route.origin[0] + route.axes[0][0] * spawn_s)
-    sy = float(route.origin[1] + route.axes[0][1] * spawn_s)
-    start_yaw = float(route.heading)
-    start_xyz = (sx, sy, float(route.bottom[2]) + float(robot.base_z))
+    sx, sy = (float(v) for v in route.origin[:2] + route.axes.T @ [spawn_s, spawn_lateral_m])
+    start_yaw = float(route.heading + spawn_yaw_error_rad)
+    start_xyz = (sx, sy, float(route.origin[2]) + float(robot.base_z))
     if world == "competition":
-        model = mj.MjModel.from_xml_string(competition_scene(robot, extrinsics, spawn=(sx, sy, start_yaw)))
+        model = mj.MjModel.from_xml_string(competition_scene(
+            robot, extrinsics, spawn=(sx, sy, start_yaw), visuals=competition_visuals,
+            all_vehicles=competition_visuals, with_props=competition_visuals,
+        ))
     else:
         model = mj.MjModel.from_xml_string(scene(robot))
     data = mj.MjData(model)
     base_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, "base")
-    if world == "competition":
-        from .competition import spawn_base
-        spawn_base(data, sx, sy, start_xyz[2], start_yaw)
-    else:
-        spawn_at_ramp_bottom(data, robot)
+    from physim.competition import spawn_base
+    spawn_base(data, sx, sy, start_xyz[2], start_yaw)
     mj.mj_step(model, data, nstep=200)
     if world == "competition":
         start_xyz = (float(data.qpos[0]), float(data.qpos[1]), float(data.qpos[2]))
@@ -176,6 +176,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
         scan_elevation = (-75.0, 15.0)  # mast-top MID360 sees ramp surface/top
     scanner = scanner_module().Scanner(rng, False, origin=scan_origin, body_id=base_id,
                                             elevation=tuple(scan_elevation) if scan_elevation else None)
+    scan_case = scanner_module().Case(direction)
     transport = SimulatedTransport(
         down_latency=float(faults.get("down_latency_s", 0.006)),
         up_latency=float(faults.get("up_latency_s", 0.006)),
@@ -216,6 +217,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     mcu_idle_after_success = False
     success_ack_at = None
     stop_after_success_sent = False
+    final_stop_sequences = set()
     controller_done_at = None
     outcome = "RUNNING"
     failure_reason = ""
@@ -225,6 +227,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
     max_truth_x = -1e9
     fault_first_t = None
     fault_first_x = None
+    fault_first_s = None
+    max_fault_excursion = 0.
     fault_settle_until = None
     stop_sent_for_fault = False
     crash = None
@@ -241,10 +245,13 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             last_reject = f"{type(exc).__name__}: {exc}"
             return False
         transport.host_send(frame, now)
+        sent_seq = (link.seq - 1) & 0xFFFF
+        if note in ("stop_after_success", "stop_after_ramp_done", "stop_heartbeat"):
+            final_stop_sequences.add(sent_seq)
         if trace_list is not None:
             trace_list.append({
                 "kind": "control", "t": round(float(now), 5), "note": note,
-                "seq": (link.seq - 1) & 0xFFFF, "flag": int(cmd.flag),
+                "seq": sent_seq, "flag": int(cmd.flag),
                 "vx": float(cmd.vx), "vy": float(cmd.vy), "task": int(link.task),
                 "running": bool(link.running),
             })
@@ -265,11 +272,11 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             odo.update(DT, wheel_speeds=wheel_speeds, steer=steer, gyro=gyro)
 
         # ---- 字节到达（仿真时间队列）----------------------------------
+        for frame in mcu.tick(now):
+            transport.mcu_send([frame], now)
         for raw in transport.deliver_down(now):
             for frame in mcu.feed(raw, now):
                 transport.mcu_send([frame], now)
-        for frame in mcu.tick(now):
-            transport.mcu_send([frame], now)
         for raw in transport.deliver_up(now):
             try:
                 frames = decoder.feed(raw)
@@ -299,17 +306,22 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                         action_success = True
                         success_ack_at = now
                         action_task = int(rep.task)
-                    if stop_after_success_sent and int(rep.status) == 0 and int(rep.task) == 0:
+                    if rep.ack in final_stop_sequences and rep.healthy and rep.status == 0 and rep.task == 0:
                         mcu_idle_after_success = True
+
+        if k % SCAN_EVERY == 0:
+            if pose_source == "odometry":
+                body = scanner.scan(model, data, scan_case, body_points=True)
+                pts = body @ odo.rot.T + odo.xyz
+            else:
+                pts = scanner.scan(model, data, scan_case)
+            last_scan_count = int(len(pts))
+            last_scan_pts = pts
+            ctrl.terrain.observe(now, pts)
 
         # ---- 控制周期 --------------------------------------------------
         if k % CONTROL_EVERY == 0:
             control_ticks = k // CONTROL_EVERY
-            if k % SCAN_EVERY == 0:
-                pts = scanner.scan(model, data, scanner_module().Case("up"))
-                last_scan_count = int(len(pts))
-                last_scan_pts = pts
-                ctrl.terrain.observe(now, pts)
 
             if pose_source == "odometry":
                 last_pose = odo.pose(now, route)
@@ -322,8 +334,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             status_fresh = last_status_decode_at is not None and now - last_status_decode_at <= LINK_TIMEOUT + 1e-9
             report_fresh = last_report_at is not None and now - last_report_at <= LINK_TIMEOUT + 1e-9
             ready = bool(status_fresh and report_fresh and last_report is not None
-                         and (last_report.bits & READY) and last_report.healthy
-                         and not mcu.lost and mcu.fault == 0)
+                         and (last_report.bits & READY) and last_report.healthy)
             if not ready and action_task is None:
                 controller_started = False
 
@@ -344,6 +355,8 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 mcu.confirm(now, mcu.task, mcu.flag, ev)
             max_s = max(max_s, ev["s"])
             max_truth_x = max(max_truth_x, float(data.xpos[base_id][0]))
+            if fault_first_s is not None:
+                max_fault_excursion = max(max_fault_excursion, abs(ev["s"] - fault_first_s))
             last_ev = dict(ev)
             last_ready = bool(ready)
 
@@ -354,6 +367,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 if fault_first_t is None:
                     fault_first_t = now
                     fault_first_x = float(data.xpos[base_id][0])
+                    fault_first_s = ev["s"]
                     fault_settle_until = now + 2.0
                 if not stop_sent_for_fault:
                     send_command(ZERO, now, "stop_after_fault")
@@ -479,6 +493,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
                 "evidence": last_ev or {}, "outcome": outcome,
                 "link_task": int(link.task), "link_running": bool(link.running),
                 "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
+                "scan_stamp": ctrl.terrain.stamp,
                 "model": model, "data": data, "final": False,
             })
 
@@ -505,6 +520,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
             "evidence": last_ev or {}, "outcome": outcome,
             "link_task": int(link.task), "link_running": bool(link.running),
             "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
+            "scan_stamp": ctrl.terrain.stamp,
             "model": model, "data": data, "final": True,
         })
 
@@ -537,7 +553,7 @@ def run_integrated(seed=7, trace=None, *, faults: Optional[dict] = None,
         mcu_status_seq=int(mcu.status_seq), last_ctrl_flag=int(ctrl.phase == "DONE" and Flag.STOP or Flag.STOP),
         max_s=float(max_s), max_truth_x=float(max_truth_x),
         fault_first_t=fault_first_t, fault_first_x=fault_first_x,
-        post_fault_travel_m=(None if fault_first_x is None else float(max_truth_x - fault_first_x)),
+        post_fault_travel_m=(None if fault_first_s is None else float(max_fault_excursion)),
         final_speed=float(np.linalg.norm(data.qvel[:3])), final_pitch=float(math.asin(max(-1.0, min(1.0, float(data.xmat[base_id].reshape(3,3)[2,0]))))),
         mcu_events=list(mcu.events)[-400:],
         transport_stats=transport.stats.__dict__.copy(),

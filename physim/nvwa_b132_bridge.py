@@ -36,64 +36,66 @@ def load_site_map(path=None):
 
 
 def observation_from_b132_world(world, *, side="red", remaining_s=60.0, id_map=None,
-                                layout=None, base_xy=(0.0, 0.0), yaw=0.0):
-    """Convert an EightTowerWorld-like dict (or ROS msg dump) to observation v2."""
+                                layout=None, base_xy=(0.0, 0.0), yaw=0.0,
+                                map_frame="map", now_s=None, evidence_ttl_s=.5):
+    """Convert EightTowerWorld using a measured slot mapping or map-frame pose.
+
+    For live transforms and messages pass now_s on the same ROS clock.
+    """
     snap = json.loads(SNAPSHOT.read_text())
     tower_layout = layout or [{"id": i, "x": float(t["x"]), "z": float(t["z"]), "level": int(t["level"])}
                               for i, t in enumerate(snap["towers"])]
     by_id = {int(t["id"]): t for t in tower_layout}
-    id_map = {str(k): int(v) for k, v in (id_map or load_site_map()).items()}
+    id_map = {str(k): int(v) for k, v in (load_site_map() if id_map is None else id_map).items()}
     obs_arr = world.get("observed") or []
-    fresh_arr = world.get("observed_fresh") or [True] * len(obs_arr)
+    fresh_arr = world.get("observed_fresh") or []
     bx, by = float(base_xy[0]), float(base_xy[1])
     towers = []
     for i, st in enumerate(obs_arr):
         tid = int(st.get("tower_id", i + 1)); site = int(st.get("site_id", tid))
-        # explicit map preferred by tower_id, then site_id; otherwise same id if valid
+        header = st.get("header") or {}
         mapped = id_map.get(str(tid), id_map.get(str(site)))
-        if mapped is None:
-            # README/field_geometry.yaml: tower_sites currently empty, so there is no
-            # official site_id->field slot table. If b132 supplies a map-frame
-            # observed_pose, use nearest tower site (same map frame) instead of guessing.
+        if mapped is None and header.get("frame_id") == map_frame:
             pos = ((st.get("observed_pose") or {}).get("pose") or {}).get("position") or {}
-            if all(isinstance(pos.get(k), (int, float)) for k in ("x", "y")):
+            if all(isinstance(pos.get(k), (int, float)) and math.isfinite(pos[k]) for k in ("x", "y")):
                 px, py = float(pos["x"]), float(pos["y"])
-                # b132's map y convention vs web z is not fixed by its empty field template;
-                # accept either y=-z (MuJoCo/map-north) or y=z (web z), choosing nearest.
-                def _d2(q, use_web_z):
-                    qy = q["z"] if use_web_z else -q["z"]
-                    return (q["x"] - px) ** 2 + (qy - py) ** 2
-                cand = min(tower_layout, key=lambda q: min(_d2(q, False), _d2(q, True)))
-                d2 = min(_d2(cand, False), _d2(cand, True))
-                if d2 <= 1.2 ** 2:
-                    mapped = int(cand["id"])
-        if mapped is None:
-            # final identity fallback only when it is already a real slot id
-            mapped = tid if tid in by_id else site if site in by_id else None
+                distances = sorted(((math.hypot(q["x"] - px, -q["z"] - py), int(q["id"]))
+                                    for q in tower_layout))
+                if distances and distances[0][0] <= .45 and (
+                        len(distances) == 1 or distances[1][0] - distances[0][0] > .15):
+                    mapped = distances[0][1]
         if mapped is None or mapped not in by_id:
             continue
         t = by_id[mapped]
         layers = list(st.get("layers_bottom_to_top") or [])
-        layers = [str(x).lower() for x in layers if str(x).lower() in ("red", "blue")]
+        layers = [str(x).lower() for x in layers]
         top = str(st.get("top_orientation", "UNKNOWN"))
-        if layers and top in ("RED_UP", "BLUE_UP"):
+        if len(layers) == 3 and top in ("RED_UP", "BLUE_UP"):
             layers[-1] = "red" if top == "RED_UP" else "blue"
-        fresh = bool(fresh_arr[i]) if i < len(fresh_arr) else bool(st.get("verified", True))
+        fresh = i < len(fresh_arr) and bool(fresh_arr[i])
+        age = None
+        if now_s is not None:
+            stamp = header.get("stamp") or {}
+            acquired_at = stamp.get("sec", 0) + stamp.get("nanosec", 0) * 1e-9
+            age = float(now_s) - acquired_at
+            fresh = fresh and acquired_at > 0 and 0 <= age <= evidence_ttl_s
         conf = float(st.get("confidence", 0.0) or 0.0)
-        known = bool(fresh and conf >= 0.5 and (layers or st.get("verified", False)))
+        known = bool(fresh and st.get("verified") and 0.5 <= conf <= 1 and len(layers) <= 3
+                     and all(x in ("red", "blue") for x in layers))
         tx, ty = float(t["x"]), -float(t["z"])
         dist = math.hypot(tx - bx, ty - by)
-        bearing = math.atan2(tx - bx, (-ty) - (-by)) - yaw
+        bearing = math.atan2(ty - by, tx - bx) - yaw
         bearing = math.atan2(math.sin(bearing), math.cos(bearing))
         towers.append({"id": mapped, "level": int(t["level"]),
                        "bearing_rad": round(bearing, 4), "distance_m": round(dist, 3),
                        "observed_layers": layers if known else None,
                        "visible": known, "occluded": False,
                        "state": "visible" if known else "unknown",
-                       "evidence_age_s": 0.0 if known else None})
+                       "evidence_age_s": (age if age is not None else 0.) if known else None})
     return {"schema": "meic_sim.observation.v2", "side": side, "remaining_s": float(remaining_s),
-            "received_at_s": 0.0,
-            "ego": {"pose": {"x": round(bx, 3), "z": round(-by, 3), "yaw": round(yaw, 3), "level": 1},
+            "received_at_s": float(now_s) if now_s is not None else 0.0,
+            "ego": {"pose": {"x": round(bx, 3), "z": round(-by, 3),
+                              "yaw": round(math.remainder(yaw-math.pi/2, 2*math.pi), 3), "level": 1},
                     "confidence": 0.95, "vx": 0.0, "vz": 0.0, "omega": 0.0, "docked": False,
                     "upper": True, "penalty_s": 0.0},
             "cargo": [], "mechanism": {"task": None, "progress": 0.0, "gripper_open": 0.8, "faults": []},

@@ -136,7 +136,7 @@ class Scanner:
         self.ids = np.empty(a.size, dtype=np.int32)
         self.groups = np.array([1, 1, 0, 1, 0, 0], dtype=np.uint8)
 
-    def scan(self, model, data, case):
+    def scan(self, model, data, case, *, body_points=False):
         rot = data.xmat[self.body_id].reshape(3, 3)
         origin = data.xpos[self.body_id] + rot @ np.array(self.origin)
         rays = (self.sweeps[self.index] @ rot.T).copy(order="C")
@@ -146,6 +146,11 @@ class Scanner:
         gg = model.geom_group[self.ids]
         valid = (self.distance > .1) & ((gg == 0) | (gg == 3)) & (self.rng.random(len(rays)) > .14)
         distance = self.distance[valid] + self.rng.normal(0., .004, valid.sum())
+        if body_points:
+            points = self.sweeps[(self.index - 1) % len(self.sweeps)][valid] * distance[:, None]
+            points += np.asarray(self.origin)
+            points[:, 1] += case.bias
+            return points
         points = origin + rays[valid]*distance[:, None]
         points[:, 1] += case.bias
         return points

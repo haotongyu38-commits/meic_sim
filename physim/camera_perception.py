@@ -27,7 +27,8 @@ def _masks(rgb):
     return red, blue, yellow
 
 
-def perceive_towers(model, data, width=640, height=480, min_px=24, tower_radius=0.32):
+def perceive_towers(model, data, width=640, height=480, min_px=24, tower_radius=0.32,
+                    *, camera_to_map=None):
     """Render one D455 frame, backproject it, and classify each tower's observed layers."""
     import mujoco as mj
     r = render_d455(model, data, width=width, height=height)
@@ -37,11 +38,15 @@ def perceive_towers(model, data, width=640, height=480, min_px=24, tower_radius=
     z = dep[valid]
     xo = (u[valid] - r['cx']) / r['fx'] * z
     yo = (v[valid] - r['cy']) / r['fy'] * z
-    cid = mj.mj_name2id(model, mj.mjtObj.mjOBJ_CAMERA, 'd455_color')
-    R = data.cam_xmat[cid].reshape(3, 3); p0 = data.cam_xpos[cid]
+    if camera_to_map is None:
+        cid = mj.mj_name2id(model, mj.mjtObj.mjOBJ_CAMERA, 'd455_color')
+        R, p0 = data.cam_xmat[cid].reshape(3, 3), data.cam_xpos[cid]
+    else:
+        # Renderer axes (+x right, +y up, -z forward), expressed in map.
+        R, p0 = camera_to_map
     pts = np.stack([xo, -yo, -z], axis=1) @ R.T + p0
-    red, blue, yellow = _masks(rgb)
-    red = red[valid]; blue = blue[valid]; yellow = yellow[valid]
+    red, blue, _ = _masks(rgb)
+    red, blue = red[valid], blue[valid]
     snap = json.loads(ROOT_SNAP.read_text())
     out = []
     for i, tw in enumerate(snap['towers']):
@@ -49,11 +54,13 @@ def perceive_towers(model, data, width=640, height=480, min_px=24, tower_radius=
         base = .9 if level == 2 else .6
         sel = (np.abs(pts[:, 0] - cx) <= tower_radius) & (np.abs(pts[:, 1] - cy) <= tower_radius) \
               & (pts[:, 2] > base - .02) & (pts[:, 2] < base + .92)
-        zz = pts[sel, 2] - base
+        tower_pts = pts[sel]
+        zz = tower_pts[:, 2] - base
         rr, bb = red[sel], blue[sel]
         # layer z windows (relative to L1 .6 / L2 .9 base): block .0-.35, .35-.70; cap .70-.90
         wins = [(.0, .35), (.35, .70), (.70, .90)]
-        cols = []; counts = []
+        cols, counts = [], []
+        cap_surface_z = None
         for layer, (lo, hi) in enumerate(wins):
             if layer < 2:
                 k = (zz >= lo) & (zz < hi)
@@ -62,33 +69,42 @@ def perceive_towers(model, data, width=640, height=480, min_px=24, tower_radius=
                 k = (zz >= .80) & (zz < hi)
             nc, nr, nb = int(k.sum()), int((k & rr).sum()), int((k & bb).sum())
             counts.append([nc, nr, nb])
-            if nc < min_px:
+            colored = nr + nb
+            if colored < min_px or max(nr, nb) / colored < .65:
                 break
-            cols.append('red' if nr > nb else 'blue')
+            is_red = nr > nb
+            cols.append('red' if is_red else 'blue')
+            if layer == 2:
+                cap_surface_z = float(np.quantile(tower_pts[k & (rr if is_red else bb), 2], .90))
         layers = cols if cols else None
         out.append({'id': i, 'level': level, 'layers': layers,
                     'visible': bool(layers is not None), 'pixel_counts': counts,
-                    'center': [cx, cy, base]})
+                    'center': [cx, cy, base], 'cap_surface_z_m': cap_surface_z})
     return {'towers': out, 'rgb': rgb, 'depth_m': dep, 'valid': valid,
             'camera': r['camera'], 'width': W, 'height': H}
 
 
-def build_camera_observation(model, data, *, remaining_s=60.0, side='red'):
+def build_camera_observation(model, data, *, remaining_s=60.0, side='red',
+                             base_pose_in_map=None, camera_to_map=None):
     """Build the Nuwa-R1 observation using D455 perception for tower layers (not truth)."""
     import mujoco as mj
     base = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, 'base')
-    bx, by = data.xpos[base][0], data.xpos[base][1]
-    R = data.xmat[base].reshape(3, 3)
-    yaw = math.atan2(R[1, 0], R[0, 0])
+    if base_pose_in_map is None:
+        bx, by = data.xpos[base][:2]
+        R = data.xmat[base].reshape(3, 3)
+        heading = math.atan2(R[1, 0], R[0, 0])
+    else:
+        bx, by, heading = base_pose_in_map
+    yaw = math.remainder(heading - math.pi / 2, 2 * math.pi)
     snap = json.loads(ROOT_SNAP.read_text())
-    perc = perceive_towers(model, data)
+    perc = perceive_towers(model, data, camera_to_map=camera_to_map)
     towers = []
     layout = []
     for i, tw in enumerate(snap['towers']):
         tx, ty = float(tw['x']), -float(tw['z']); lvl = int(tw['level'])
         layout.append({'id': i, 'x': tx, 'z': float(tw['z']), 'level': lvl})
         dist = math.hypot(tx - bx, ty - by)
-        bearing = math.atan2(tx - bx, (-ty) - (-by)) - yaw
+        bearing = math.atan2(ty - by, tx - bx) - heading
         bearing = math.atan2(math.sin(bearing), math.cos(bearing))
         p = perc['towers'][i]
         towers.append({'id': i, 'level': lvl, 'bearing_rad': round(bearing, 4), 'distance_m': round(dist, 3),

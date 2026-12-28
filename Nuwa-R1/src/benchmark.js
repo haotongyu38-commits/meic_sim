@@ -112,10 +112,9 @@ export function compareAlgorithms(cases, algoA, algoB, opts = {}) {
   const rows = []
   for (const snap of cases) {
     for (let r = 0; r < runs; r++) {
-      const seedA = (opts.baseSeed || 0) + r * 2
-      const seedB = seedA + 1
-      const a = runCase(snap, algoA, { ...opts, side, seed: seedA })
-      const b = runCase(snap, algoB, { ...opts, side, seed: seedB })
+      const paired = { ...opts, side, seed: (opts.baseSeed ?? 0) + r }
+      const a = runCase(snap, algoA, paired)
+      const b = runCase(snap, algoB, paired)
       rows.push({ snapshot: snap, a, b })
     }
   }
@@ -127,7 +126,7 @@ export function aggregate(rows, algoA, algoB) {
   const n = rows.length
   let winA = 0, winB = 0, draw = 0, sameFirst = 0
   const deltas = []
-  let sumA = 0, sumB = 0, violations = 0, timeouts = 0
+  let sumA = 0, sumB = 0, violations = 0, failedA = 0, failedB = 0
   for (const { a, b } of rows) {
     const d = a.score_delta - b.score_delta
     deltas.push(d)
@@ -138,23 +137,30 @@ export function aggregate(rows, algoA, algoB) {
     else draw++
     if (a.first_action?.intent === b.first_action?.intent && a.first_action?.towerId === b.first_action?.towerId) sameFirst++
     violations += a.violations.length + b.violations.length
+    failedA += Number(Boolean(a.policy_failures?.length))
+    failedB += Number(Boolean(b.policy_failures?.length))
   }
-  const mean = deltas.reduce((s, x) => s + x, 0) / n
+  const mean = n ? deltas.reduce((s, x) => s + x, 0) / n : null
   const variance = deltas.reduce((s, x) => s + (x - mean) ** 2, 0) / Math.max(1, n - 1)
   const sd = Math.sqrt(variance)
-  const se = sd / Math.sqrt(n)
-  const ci = se * 1.96
+  const ci = n >= 2 ? sd / Math.sqrt(n) * 1.96 : null
+  const conclusion = failedA || failedB ? '存在策略运行失败，分数仅作描述'
+    : n < 2 ? '有效配对不足，无法比较'
+    : mean > ci ? `${algoA} 显著占优` : mean < -ci ? `${algoB} 显著占优` : '差异不显著'
   return {
     n,
-    mean_delta: +mean.toFixed(3),
+    mean_delta: mean === null ? null : +mean.toFixed(3),
     sd: +sd.toFixed(3),
-    ci95: +ci.toFixed(3),
-    wins: { [algoA]: winA, [algoB]: winB, draw },
+    ci95: ci === null ? null : +ci.toFixed(3),
+    wins: algoA === algoB ? { a: winA, b: winB, draw } : { [algoA]: winA, [algoB]: winB, draw },
     same_first_decision: sameFirst,
-    same_first_rate: +(sameFirst / n).toFixed(3),
-    mean_score_delta: { [algoA]: +(sumA / n).toFixed(3), [algoB]: +(sumB / n).toFixed(3) },
+    same_first_rate: n ? +(sameFirst / n).toFixed(3) : null,
+    mean_score_delta: algoA === algoB
+      ? { a: n ? +(sumA / n).toFixed(3) : null, b: n ? +(sumB / n).toFixed(3) : null }
+      : { [algoA]: n ? +(sumA / n).toFixed(3) : null, [algoB]: n ? +(sumB / n).toFixed(3) : null },
     violations,
-    conclusion: mean > ci ? `${algoA} 显著占优` : mean < -ci ? `${algoB} 显著占优` : '差异不显著'
+    failed_runs: { a: failedA, b: failedB },
+    conclusion
   }
 }
 

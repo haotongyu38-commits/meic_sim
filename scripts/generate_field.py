@@ -78,7 +78,10 @@ def apply_web_v4(cfg):
             raise SystemExit(f"缺少 field_{side}_ramp_solid")
         geom = b.find("geom[@name='%s_ramp_solid_collision_0']" % side)
         thickness = float(geom.get("size").split()[2]) if geom is not None else 0.06
-        b.set("pos", f"{sx:.6f} {yc:.6f} {top_center - thickness * math.cos(theta):.6f}")
+        # This is the box center. Its rotated top face is offset +sin(theta)
+        # in world Y. Without compensation there is a notch before the deck.
+        body_y = yc - thickness * math.sin(theta)
+        b.set("pos", f"{sx:.6f} {body_y:.6f} {top_center - thickness * math.cos(theta):.6f}")
         b.set("euler", f"{-theta:.6f} 0.0 0.0")
         for gm in b.findall("geom"):
             sz = gm.get("size").split()
@@ -88,7 +91,7 @@ def apply_web_v4(cfg):
         if w is not None:
             orig_ramp_y, orig_ramp_z = 1.25, 0.239125
             orig_wedge_y, orig_wedge_z = 1.302379, -0.06645
-            w.set("pos", f"{sx:.6f} {yc + (orig_wedge_y - orig_ramp_y):.6f} "
+            w.set("pos", f"{sx:.6f} {body_y + (orig_wedge_y - orig_ramp_y):.6f} "
                           f"{top_center - thickness * math.cos(theta) + (orig_wedge_z - orig_ramp_z):.6f}")
             w.set("euler", f"{-theta:.6f} 0.0 0.0")
             for gm in w.findall("geom"):

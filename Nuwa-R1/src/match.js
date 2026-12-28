@@ -1000,31 +1000,56 @@ export class Match {
       : { winner: null, reason: '同分 · 需裁判评定技术水平与体育精神' }
   }
 
+  beginFrame() {
+    this.time = ++this.frames / HZ
+    if (!this.ballReady && !this.ballOwner && this.time >= this.respawn) this.ballReady = true
+  }
+
+  updateRobotFrame(t, r, input) {
+    if (r.penalty > 0) {
+      r.penalty = Math.max(0, (Math.round(r.penalty * HZ) - 1) / HZ)
+      if (!r.penalty) {
+        r.action = '重新启动'
+        this.event(t, r.role + ' 已获准重启')
+      }
+    } else if (r === t.tr) this.updateTR(t, t.side === 'red' ? input : {})
+    else this.updateBR(t)
+  }
+
+  endFrame(sample) {
+    this.updatePriority()
+    if (this.time >= 180 && !this.options.practice) this.finish()
+    if (sample && this.frames % 6 === 0) sample()
+  }
+
+  // Await an external strategy just before the same BR update used by tick().
+  async tickPolicyFrame(policySide, prepare) {
+    if (this.over) return
+    this.beginFrame()
+    for (const side of SIDES) {
+      if (!this.options.opponent && side === 'blue') continue
+      const t = this[side]
+      this.updateRobotFrame(t, t.tr, {})
+      if (side === policySide) await prepare()
+      this.updateRobotFrame(t, t.br, {})
+    }
+    this.endFrame()
+  }
+
   tick(dt, input = {}, sample) {
     if (this.over || !Number.isFinite(dt) || dt <= 0) return
     this.remainder += dt * HZ
     const n = Math.floor(this.remainder + 1e-9)
     this.remainder -= n
     for (let i = 0; i < n && !this.over; i++) {
-      this.time = ++this.frames / HZ
-      if (!this.ballReady && !this.ballOwner && this.time >= this.respawn) this.ballReady = true
+      this.beginFrame()
       for (const side of SIDES) {
         if (!this.options.opponent && side === 'blue') continue
         const t = this[side]
-        for (const r of [t.tr, t.br]) {
-          if (r.penalty > 0) {
-            r.penalty = Math.max(0, (Math.round(r.penalty * HZ) - 1) / HZ)
-            if (!r.penalty) {
-              r.action = '重新启动'
-              this.event(t, r.role + ' 已获准重启')
-            }
-          } else if (r === t.tr) this.updateTR(t, side === 'red' ? input : {})
-          else this.updateBR(t)
-        }
+        this.updateRobotFrame(t, t.tr, input)
+        this.updateRobotFrame(t, t.br, input)
       }
-      this.updatePriority()
-      if (this.time >= 180 && !this.options.practice) this.finish()
-      if (sample && this.frames % 6 === 0) sample()
+      this.endFrame(sample)
     }
   }
 }

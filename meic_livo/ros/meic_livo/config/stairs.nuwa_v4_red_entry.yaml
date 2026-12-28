@@ -24,7 +24,9 @@ sections:
     up_speed: 0.09
     down_speed: 0.08
   upper:
-    first_edge: [4.0, 2.5, 0.60, 1.5707963267948966]
+    # web_v4: L2 begins at y=-1.50 on the red half of the L1 platform.
+    # Leave room between the chassis and the x=0 divider.
+    first_edge: [-0.85, -1.50, 0.60, 1.5707963267948966]
     surfaces: [[0.0, 0.30]]
     width: 1.0  # clear strip on L2, not the full length of the platform
     trigger: 0.45

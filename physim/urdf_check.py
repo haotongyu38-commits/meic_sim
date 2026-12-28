@@ -159,14 +159,34 @@ def check(path: Path = URDF, derived_path: Path = DERIVED):
     if abs(tcp[0] - 0.065) > 1e-6 or abs(tcp[1]) > 1e-6 or abs(tcp[2] - 0.124) > 1e-6:
         errors.append(f"零位 TCP 应为 [0.065, 0, 0.124]，实际 {tcp}")
 
+    wrist = by_name.get("wrist_joint", {})
+    if (wrist.get("type"), wrist.get("axis"), wrist.get("parent"), wrist.get("child")) != (
+            "revolute", [1.0, 0.0, 0.0], "reach_link", "wrist_link"):
+        errors.append("腕部应绕夹爪纵轴转动")
+    for name in ("jaw_left_joint", "jaw_right_joint", "tcp_joint"):
+        if by_name.get(name, {}).get("parent") != "wrist_link":
+            errors.append(f"{name} 必须随腕部整体转动")
+    from physim import br_mechanisms as mech
+    for side, sign in (("left", 1), ("right", -1)):
+        name = f"climb_{side}"
+        slide, roller = by_name.get(f"{name}_joint", {}), by_name.get(f"{name}_wheel_joint", {})
+        if (slide.get("type") != "prismatic" or slide.get("axis") != [0., 0., -1.]
+                or slide.get("parent") != "base_link"
+                or slide.get("origin_xyz") != [mech.SCREW_X_M, sign*mech.SCREW_HALF_TRACK_M, mech.SCREW_RETRACTED_Z_M]
+                or slide.get("limits", {}).get("upper") != mech.SCREW_TRAVEL_M):
+            errors.append(f"{name} 丝杆轴线、原点或行程不一致")
+        if (roller.get("type") != "continuous" or roller.get("axis") != [0., 1., 0.]
+                or roller.get("parent") != slide.get("child")):
+            errors.append(f"{name} 辅助轮转轴连接不一致")
+
     # 5) 通过 MuJoCo 的 URDF 解析器检查关节数/质量/惯量/外廓
     try:
         import mujoco as mj
         m = mj.MjModel.from_xml_path(str(path))
         data = mj.MjData(m)
         mj.mj_forward(m, data)
-        if m.njnt != 12:
-            errors.append(f"MuJoCo 解析应得到 12 个可动关节，实际 {m.njnt}")
+        if m.njnt != 17:
+            errors.append(f"MuJoCo 解析应得到 17 个可动关节，实际 {m.njnt}")
         for j in range(m.njnt):
             jid = int(m.jnt_type[j])
             if jid == mj.mjtJoint.mjJNT_SLIDE and m.jnt_range[j][1] <= 0:
