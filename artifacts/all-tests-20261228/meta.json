@@ -1,0 +1,38 @@
+{
+  "video": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/all_tests.mp4",
+  "seconds": 95.7,
+  "label": "all-tests-20261228",
+  "wall_seconds": 8.28,
+  "sections": [
+    "intro/mechanism",
+    "D455 camera loop + PB2025 + maxprofit",
+    "V4 scoring",
+    "ramp+stairs full-field",
+    "verification/source status"
+  ],
+  "results": {
+    "grasp_stack_v4_delta": {
+      "red": 25,
+      "blue": 0
+    },
+    "camera_v4_delta": {
+      "red": 40,
+      "blue": -40
+    },
+    "camera_action": {
+      "intent": "flip",
+      "confidence": 0.62,
+      "reason": "收益树：空载无料 → 翻塔估值 34.2",
+      "towerId": 2
+    },
+    "grasp_final_xyz": [
+      2.691673900193077,
+      2.7002099762700316,
+      1.1234658967847948
+    ],
+    "grasp_layers7": {
+      "1": "red",
+      "0": "blue"
+    }
+  }
+}

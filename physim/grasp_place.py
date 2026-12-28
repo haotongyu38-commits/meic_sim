@@ -86,7 +86,7 @@ def tower_points(m, d):
     return {'points': pts, 'full': full, 'layers': {str(k): v for k, v in layers.items()}}
 
 
-def run_grasp_place(seed=7):
+def run_grasp_place(seed=7, return_state=False):
     """Pick stock red block -> lift -> place on tower7 (blue L1, 1 block) -> release.
 
     Returns evidence dict incl. positions before/after, weld status, tower points.
@@ -153,7 +153,7 @@ def run_grasp_place(seed=7):
     __import__('mujoco').mj_step(m, d, nstep=400)
     after = tower_points(m, d)
     score_after = score_state(m, d, delivered_blocks={'red': 1})  # stock block delivered to tower7
-    return {
+    out = {
         'block': blk, 'start_xyz': b0.tolist(), 'lifted_xyz': lifted.tolist(),
         'final_xyz': d.xpos[bid].tolist(), 'weld_active_before_release': True,
         'weld_active_after': bool(d.eq_active[eqid]),
@@ -163,6 +163,9 @@ def run_grasp_place(seed=7):
         'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score'] for k in ('red', 'blue')},
         'events': events, 'ncon': int(d.ncon),
     }
+    if return_state:
+        out['_model'] = m; out['_data'] = d
+    return out
 
 
 if __name__ == '__main__':

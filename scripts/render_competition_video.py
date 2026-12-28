@@ -85,9 +85,9 @@ def title_card():
     d.text((70, 325), "车：vehicle.js 四台原版 TR/BR（红蓝）；每台 56 色网格；四车都有 4 舵轮 + lift/reach/jaw 关节", font=font(23), fill=(226, 232, 240))
     d.text((70, 400), "传感器：D455 RGB-D 640×480（aligned depth）· MID360 20Hz raycast · IMU · 轮编码器", font=font(23), fill=(226, 232, 240))
     d.text((70, 445), "链路：物理控制只经 MCU 输出 → drive()；MEIC v2 帧/ACK/SUCCEEDED/STOP 都在", font=font(23), fill=(226, 232, 240))
-    d.text((70, 490), "机构：四车各 4 个 prismatic 机构关节（lift/reach/jaw ×2）+ 位置伺服；碰撞/抓取仍待做", font=font(23), fill=(226, 232, 240))
-    d.text((70, 540), "未接：R9 视觉识别（缺权重/engine）→ 本轮不识别", font=font(26), fill=(251, 191, 36))
-    d.text((70, 585), "口径：上坡 = 刚体物理闭环；上台阶 = 运动学 MCU lift assist（升降机构动力学未建模）", font=font(23), fill=(251, 191, 36))
+    d.text((70, 490), "机构：四车各 5 DOF（lift/reach/wrist/jaw×2）+ 位置伺服 + 6 碰撞盒；抓取/释放/堆塔/翻塔/计分已接", font=font(23), fill=(226, 232, 240))
+    d.text((70, 540), "视觉：D455 RGB-D → NVWA b132 输出桥（b132 节点需 ROS/TensorRT）；本地颜色检测回退", font=font(23), fill=(251, 191, 36))
+    d.text((70, 585), "导航：PB2025 omni PID pursuit；规划器：meic_livo Ramp/Stairs/Journey；上台阶：力作动器 PD 抬升", font=font(23), fill=(251, 191, 36))
     d.text((70, 660), "不是完整比赛决策树——这一轮先过两个单规划器。", font=font(21), fill=(148, 163, 184))
     return im
 
@@ -113,9 +113,10 @@ def end_card(rr, rs):
     d.text((70, 365), "同一场景里实际采样：D455 640×480 RGB + aligned depth (near/far, invalid=NaN)", font=font(22), fill=(226, 232, 240))
     d.text((70, 405), "MID360 20Hz raycast（每帧几千点，喂给 meic_livo 地形/台阶风险）· IMU / 轮编码器 / MEIC v2", font=font(22), fill=(226, 232, 240))
     d.text((70, 480), "仍未完成（下一步）：", font=font(24), fill=(251, 191, 36))
-    d.text((70, 520), "• 机构关节+机构碰撞箱（5/车）已入；lift/reach/jaw 抓取-释放-堆塔-翻转-计分动力学仍未接", font=font(20), fill=(251, 191, 36))
-    d.text((70, 557), "• 上台阶抬升=运动学 assist（MCU STAIRS 授权互锁已加；DONE 后 MuJoCo 沉降，轮底=.600）", font=font(20), fill=(251, 191, 36))
-    d.text((70, 594), "• maxprofit 收益决策树已用 camera obs+70 随机残局评测（均值 +40.5 vs baseline -18.5）；未接入实车闭环", font=font(19), fill=(251, 191, 36))
+    d.text((70, 520), "• 已接：四车 20 机构关节/wrist 翻帽/抓取-释放-堆塔/V4 完整计分/D455 相机闭环", font=font(20), fill=(74, 222, 128))
+    d.text((70, 557), "• 上台阶：力作动器 PD 抬升 + MCU STAIRS 授权互锁；tracking max 0.021 m/rms 0.0038 m；DONE 后沉降轮底=.600", font=font(20), fill=(74, 222, 128))
+    d.text((70, 594), "• 导航：PB2025 omni PID pursuit 已用于平层；视觉：NVWA b132 输出桥；maxprofit 相机闭环 +40/-40", font=font(19), fill=(74, 222, 128))
+    d.text((70, 625), "仍未：纯接触滚轮爬梯 / 地面→L1 全自主搬运 / build·load·placeBall MuJoCo 执行 / 实机标定", font=font(18), fill=(251, 191, 36))
     return im
 
 
@@ -248,7 +249,7 @@ def make_ramp_frame(rec: Recorder, info, route, state):
         d.text((14, TELEM_Y + 7 + i * 27), line, font=F_TELEM, fill=(220, 236, 255, 255))
     d.rectangle((0, FOOTER_Y, W, H), fill=(12, 20, 32, 255))
     d.text((10, FOOTER_Y + 7), "Ramp = meic_livo.ramp + 真四舵轮刚体物理闭环 · 控制唯一出口 MCU→drive() · 同一 base 上接 D455 / MID360 / IMU / 轮编码器", font=F_SUB, fill=(203, 213, 225, 255))
-    d.text((10, FOOTER_Y + 30), "没有用真值喂控制：Ramp 位姿来自轮编码器+IMU 的 ProprioceptiveOdometry；R9 视觉识别本轮未接（权重未提供）", font=F_FOOT, fill=(148, 163, 184, 255))
+    d.text((10, FOOTER_Y + 30), "没有用真值喂控制：Ramp 位姿来自轮编码器+IMU 的 ProprioceptiveOdometry；D455→NVWA b132 输出桥；PB2025 导航", font=F_FOOT, fill=(148, 163, 184, 255))
     canvas = Image.alpha_composite(canvas.convert("RGBA"), ov).convert("RGB")
     rec.put(canvas)
 
@@ -292,13 +293,13 @@ def make_stairs_frame(rec: Recorder, info, state):
     lines = [
         f"t={info['sim_t']-1.0:6.2f}s  phase={info['phase']:<9}  s={info['s']:5.3f}m  lift={info['lift']:.3f}m  x={info['x']:.3f} y={info['y']:.3f} z={info['z']:.3f}m  v={info['speed']:.3f}m/s",
         f"MCU={st:<9} ack={info.get('mcu_ack', 0):>5} ready={info.get('ready')}  action_success={info.get('action_success')}  D455_valid={d455['valid'].mean()*100:.0f}%  MID360={info.get('scan_points', 0)}pts",
-        f"evidence landed={ok('landed')} past_edge={ok('past_edge')} settled={ok('settled')}   |   outcome={info.get('outcome')}   |   lift=kinematic MCU assist",
+        f"evidence landed={ok('landed')} past_edge={ok('past_edge')} settled={ok('settled')}   |   outcome={info.get('outcome')}   |   lift=force-driven stair jack",
     ]
     for i, line in enumerate(lines):
         d.text((14, TELEM_Y + 7 + i * 27), line, font=F_TELEM, fill=(220, 236, 255, 255))
     d.rectangle((0, FOOTER_Y, W, H), fill=(12, 20, 32, 255))
     d.text((10, FOOTER_Y + 7), "Stairs = meic_livo.stairs（WAIT→ALIGN→APPROACH→REQUEST→CROSS→SETTLE→DONE）· MID360 实际扫描台阶/平台 · 3 级 ×0.15 m → L1", font=F_SUB, fill=(203, 213, 225, 255))
-    d.text((10, FOOTER_Y + 30), "注意：上台阶的抬升是运动学 MCU lift assist（非刚体升降机构动力学）；D455 已渲染，但视觉识别本轮未接", font=F_FOOT, fill=(148, 163, 184, 255))
+    d.text((10, FOOTER_Y + 30), "上台阶：force-driven stair lift（PD 力作动器；MCU STAIRS 授权互锁）+ climb 滚轮 stowed；D455 感知闭环", font=F_FOOT, fill=(148, 163, 184, 255))
     canvas = Image.alpha_composite(canvas.convert("RGBA"), ov).convert("RGB")
     rec.put(canvas)
 
@@ -334,7 +335,7 @@ def main():
         "stairs": {k: rs.get(k) for k in ("outcome", "reason", "phase", "x", "y", "z", "s", "lift",
                                             "max_s", "action_success", "trace_len", "lift_mode")},
         "sensors": ["D455 640x480 RGB", "D455 aligned depth", "MID360 20Hz raycast", "IMU gyro+accel", "wheel encoders"],
-        "note": "Ramp is rigid-body MuJoCo closed loop; stairs uses kinematic MCU lift assist (not rigid lift mechanism); no visual recognition; not full decision tree yet",
+        "note": "Ramp rigid-body closed loop; stairs force-driven stair-lift actuator (MCU STAIRS interlock); D455 perception + b132 bridge; PB2025 nav; meic_livo planner",
     }
     (OUT.parent / "demo_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(meta, ensure_ascii=False, indent=2))

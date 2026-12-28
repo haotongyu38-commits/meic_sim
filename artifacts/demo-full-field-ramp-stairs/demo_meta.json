@@ -5,16 +5,16 @@
   "fps": 10,
   "seconds": 56.3,
   "frames": 563,
-  "wall_seconds": 111.18,
+  "wall_seconds": 92.35,
   "ramp": {
     "outcome": "DONE",
     "reason": "",
     "phase": "DONE",
-    "x": -3.50083305523217,
-    "y": -1.279647526635188,
-    "z": 0.7199811266207108,
-    "max_s": 3.979883418533251,
-    "estimate_error_m": 0.0018560569586692954,
+    "x": -3.5008674127269073,
+    "y": -1.279256528633929,
+    "z": 0.7199809789650654,
+    "max_s": 3.979497955737303,
+    "estimate_error_m": 0.001974032658681566,
     "trace_len": 1015,
     "pose_source": "odometry"
   },
@@ -22,15 +22,15 @@
     "outcome": "DONE",
     "reason": "",
     "phase": "DONE",
-    "x": -3.499999999994847,
-    "y": -1.332824379424568,
-    "z": 0.7199811250095888,
+    "x": -3.499999998931326,
+    "y": -1.3329206403222904,
+    "z": 0.7199809737235264,
     "s": 1.3671674999999355,
     "lift": 0.6,
     "max_s": 1.3671674999999355,
     "action_success": true,
     "trace_len": 1348,
-    "lift_mode": "kinematic_mcu_assist_not_rigid_lift"
+    "lift_mode": "force_driven_vertical_stair_lift_xy_planner"
   },
   "sensors": [
     "D455 640x480 RGB",
@@ -39,5 +39,5 @@
     "IMU gyro+accel",
     "wheel encoders"
   ],
-  "note": "Ramp is rigid-body MuJoCo closed loop; stairs uses kinematic MCU lift assist (not rigid lift mechanism); no visual recognition; not full decision tree yet"
+  "note": "Ramp rigid-body closed loop; stairs force-driven stair-lift actuator (MCU STAIRS interlock); D455 perception + b132 bridge; PB2025 nav; meic_livo planner"
 }
