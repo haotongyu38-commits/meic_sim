@@ -29,12 +29,18 @@ class CompetitionMechanismTest(unittest.TestCase):
         self.assertAlmostEqual(float(m.jnt_range[m.joint("jaw_left_joint").id][1]), 0.075, places=3)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("wrist_joint").id][0]), -3.14159, places=2)
         self.assertAlmostEqual(float(m.jnt_range[m.joint("wrist_joint").id][1]), 3.14159, places=2)
-        self.assertEqual(int(m.nu), 52)
+        self.assertEqual(int(m.nu), 68)
         # collision boxes for lift/reach/jaws exist per vehicle
         for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
             for gn in ("lift_collision_l", "lift_collision_r", "reach_collision_l", "reach_collision_r",
                        "jaw_left_collision", "jaw_right_collision"):
                 self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + gn), 0, prefix + gn)
+        # simple auxiliary stair rollers (retracted at q=0) on all four vehicles
+        for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
+            for cs in ("front", "rear"):
+                for jn in ("climb_" + cs + "_joint", "climb_" + cs + "_wheel_joint"):
+                    self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_JOINT, prefix + jn), 0, prefix + jn)
+                self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + "climb_" + cs + "_tire"), 0)
 
     def test_primary_mechanism_moves_bodies_and_meshes(self):
         m, d = self.m, self.d

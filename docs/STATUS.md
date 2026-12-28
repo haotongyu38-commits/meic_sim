@@ -1,5 +1,32 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-29）· 简单上台阶机构：主动升降作动器 + 可收起滚轮（保留原机构）
+
+- **不再用 `qpos[2]` 写死抬升**：`run_stairs` 默认 `physical_lift=True`，抬升由作用在
+  base 竖直自由度的 **stair-lift 力作动器**（PD，质量补偿）产生，MuJoCo 自己积分
+  `qpos[2]/qvel[2]`。实测 mid-climb 升力峰值约 **366 N**；仅在 MCU `STAIRS` 进入
+  RUNNING（授权握手/许可）后才施加。x/y/yaw 仍沿用 meic_livo STAIRS 指令积分。
+- 每车新增 2 个可收起 **climb 滚轮**（r=.17 m，front/rear x=±.38、y=+.42；
+  竖直 prismatic 行程 0…0.26 m + 轮轴 hinge，带位置/速度伺服；q=0 收起）。
+  当前滚轮是 stowed 辅助件（`contype=0`，group2 也不在 MID360 mask 中），
+  **不承担载荷**；真正抬升由上面的主动升降作动器完成。这样不破坏现有机构、
+  坡道扫描和塔上抓取/翻转测试。
+- 模型：**nbody=201, ngeom=586, nmesh=411, ntex=7, nq=299, nu=68, njnt=101**，
+  neq=28；每车 qpos = 7 free + 8 steer/wheel + 5 机构 + 4 climb = 24。
+- A/B：`run_stairs(physical_lift=False)` 仍是旧的纯运动学 lift；`True`（默认）为
+  力作动器 lift。两者 seed 7 都 DONE，z=.71998（DONE 后 80 步物理沉降，轮底=.600）；
+  ramp/stairs 各 **10/10 seeds DONE**。
+- 新测试 `test_stairs_lift_is_force_driven_actuator` 断言
+  `physical_lift=True / lift_mode=force_driven_vertical_stair_lift_xy_planner /
+  pose_source=mujoco_stairs_force_lift / max stair_lift_force>100`。
+- 说明/仍缺：这不是“滚轮真接触把车滚上台阶”；滚轮只是可收起附件，x/y 仍按规划器积分；
+  真实接触式爬梯、D455 像素感知、完整计分（transport/ball/protection）、
+  地面→L1 全自主搬运、R9/FastLIVO 仍待/外部阻塞。
+- 全量复核 `verify_all --run-id stair-lift2-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**
+  （logic 66 / physics 85），audit100=0；ramp/stairs 各 10/10。
+
+---
+
 ## 追加（2026-12-29 更晚）· maxprofit 决策树真正接进 MuJoCo 翻塔闭环
 
 - 新增 `Nuwa-R1/scripts/maxprofit_decide.mjs`（stdin observation → maxprofit action）与

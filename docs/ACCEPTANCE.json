@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "maxprofit-loop-final-20261228",
+    "run_id": "stair-lift2-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 84
+        "tests": 85
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,12 +511,12 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "maxprofit-loop-final-20261228",
+    "latest_full_run": "stair-lift2-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
       "ok": true,
-      "detail": "artifacts/maxprofit-loop-final-20261228/seed_sweep.json"
+      "detail": "artifacts/stair-lift2-final-20261228/seed_sweep.json"
     },
     "stair_scan_robustness": "density 188x76 (140x56 was occluded by nearby legal towers; one seed failed before)"
   },
@@ -573,13 +573,13 @@
     "collision_boxes": true,
     "grasp_dynamics": true,
     "model": {
-      "nbody": 193,
-      "ngeom": 570,
+      "nbody": 201,
+      "ngeom": 586,
       "nmesh": 411,
       "ntex": 7,
-      "nq": 283,
-      "nu": 52,
-      "njnt": 85
+      "nq": 299,
+      "nu": 68,
+      "njnt": 101
     },
     "collision_boxes_per_vehicle": 6,
     "collision_boxes_total": 24,
@@ -609,13 +609,13 @@
     "caps": 4,
     "ball": 1,
     "model": {
-      "nbody": 193,
-      "ngeom": 570,
+      "nbody": 201,
+      "ngeom": 586,
       "nmesh": 411,
       "ntex": 7,
-      "nq": 283,
-      "nu": 52,
-      "njnt": 85
+      "nq": 299,
+      "nu": 68,
+      "njnt": 101
     },
     "collision_fix": "prop conaffinity=3; field_stone_pedestal y 4.0->4.25 to match web ball pedestal at 4.25",
     "scenario": "config/web_midgame_snapshot.json (generateEndgame seed42/rem60, validateStateFull valid)",
@@ -638,7 +638,22 @@
     "mcu_stairs_interlock": true,
     "lift_authorized": true,
     "lift_capable_false": "FAULT no_permission, lift 0.0",
-    "still_kinematic_base_lift": true
+    "still_kinematic_base_lift": false,
+    "physical_lift": true,
+    "lift_mode": "force_driven_vertical_stair_lift_xy_planner",
+    "pose_source": "mujoco_stairs_force_lift",
+    "force_actuator": "vertical PD on free base z, m*g + 22000*(z_target-z) -1600*vz, |F|<=6000 N; peak ~366 N at seed7",
+    "xy_yaw_still_planner_kinematic": true,
+    "fallback_kinematic_option": true,
+    "climb_rollers": {
+      "count": 8,
+      "per_vehicle": 2,
+      "radius_m": 0.17,
+      "slide_range_m": 0.26,
+      "stowed_q": 0,
+      "load_bearing": false,
+      "note": "stowed auxiliary rollers only; group2, contype=0, excluded from MID360 mask"
+    }
   },
   "decision_tree": {
     "module": "Nuwa-R1/src/strategy.js createMaxProfit (registered maxprofit)",

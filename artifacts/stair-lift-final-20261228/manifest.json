@@ -1,0 +1,231 @@
+{
+  "run_id": "stair-lift-final-20261228",
+  "started_at": "2026-12-28T17:30:09+0800",
+  "duration_s": 142.01,
+  "command": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python scripts/verify_all.py --run-id stair-lift-final-20261228",
+  "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "python_executable": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+  "node": "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.x7dZgm/node",
+  "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+  "required": [
+    "logic",
+    "physics"
+  ],
+  "git_commit": "cd7fbd01a0866db95a156e8438fa7e609f3db30c",
+  "git_branch": "audit/p00-p15-20261227",
+  "git_status_short": "M physim/competition.py\n M physim/stairs_loop.py\n M physim/tests/test_competition_mechanisms.py\n M physim/tests/test_competition_planners.py\n M physim/tests/test_competition_props.py\n M physim/tests/test_competition_scene.py",
+  "groups": [
+    {
+      "name": "logic",
+      "status": "PASS",
+      "required": true,
+      "reason": "",
+      "commands": [
+        {
+          "label": "js_tests",
+          "cmd": [
+            "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.x7dZgm/node",
+            "--test",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/audit_regression.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/benchmark.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/endgame.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/match.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/maxprofit_decision.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/perception.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/python_policy.test.mjs",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1/tests/snapshot.test.mjs"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 58,
+          "seconds": 11.33
+        },
+        {
+          "label": "python_policy",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy/test_policy.py"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/br_policy",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": 8,
+          "seconds": 0.04
+        }
+      ]
+    },
+    {
+      "name": "physics",
+      "status": "FAIL",
+      "required": true,
+      "reason": "mcu_loop_fourwheel rc=1",
+      "commands": [
+        {
+          "label": "mcu_loop_fourwheel",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "-m",
+            "unittest",
+            "physim.tests.test_mcu",
+            "physim.tests.test_closed_loop",
+            "physim.tests.test_full_field",
+            "physim.tests.test_integrated",
+            "physim.tests.test_field_consistency",
+            "physim.tests.test_robot_profile",
+            "physim.tests.test_sensor_clock",
+            "localization.test_metrics",
+            "physim.tests.test_urdf_model",
+            "physim.tests.test_sensor_extrinsics",
+            "physim.tests.test_competition_scene",
+            "physim.tests.test_competition_planners",
+            "physim.tests.test_competition_mechanisms",
+            "physim.tests.test_competition_props",
+            "physim.tests.test_route_decision",
+            "physim.tests.test_competition_grasp"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim",
+          "returncode": 1,
+          "status": "FAIL",
+          "tests": 85,
+          "seconds": 69.93
+        }
+      ]
+    },
+    {
+      "name": "meic_livo",
+      "status": "BLOCKED",
+      "required": false,
+      "reason": "环境权限限制：PTY 创建被拒（非代码断言失败）",
+      "commands": [
+        {
+          "label": "livo_protocol_routes_tests",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "-m",
+            "unittest",
+            "tests.test_wire_c",
+            "tests.test_core",
+            "tests.test_ramp",
+            "tests.test_routes"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo",
+          "returncode": 1,
+          "status": "FAIL",
+          "tests": 34,
+          "seconds": 0.66
+        }
+      ]
+    },
+    {
+      "name": "meic_livo_sim",
+      "status": "PASS",
+      "required": false,
+      "reason": "",
+      "commands": [
+        {
+          "label": "mission_sim",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "sim/mission_sim.py"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": null,
+          "seconds": 1.36
+        },
+        {
+          "label": "ramp_mujoco_fixed",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "sim/ramp_mujoco.py",
+            "--trials",
+            "0"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": null,
+          "seconds": 4.09
+        },
+        {
+          "label": "stairs_sim",
+          "cmd": [
+            "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/.venv/bin/python",
+            "sim/stairs_sim.py"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": null,
+          "seconds": 6.77
+        }
+      ]
+    },
+    {
+      "name": "vision",
+      "status": "BLOCKED",
+      "required": false,
+      "reason": "缺 torch/ultralytics 或 R9 权重（设置 MEIC_R9_DIR）",
+      "commands": []
+    },
+    {
+      "name": "localization",
+      "status": "BLOCKED",
+      "required": false,
+      "reason": "缺 kiss_icp；BR 定位测试待接新四舵轮 engine",
+      "commands": []
+    },
+    {
+      "name": "ui_offline",
+      "status": "PASS",
+      "required": false,
+      "reason": "",
+      "commands": [
+        {
+          "label": "browser_offline_smoke",
+          "cmd": [
+            "/var/folders/n0/b3z272y13dsd6xnw04hryhg00000gn/T//meic-node.x7dZgm/node",
+            "tests/browser.mjs",
+            "--offline"
+          ],
+          "cwd": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/Nuwa-R1",
+          "returncode": 0,
+          "status": "PASS",
+          "tests": null,
+          "seconds": 47.78
+        }
+      ]
+    },
+    {
+      "name": "ros",
+      "status": "BLOCKED",
+      "required": false,
+      "reason": "未安装 ROS 2 Humble 或未 source 工作区（本机导出 BLOCKED，不冒充实测）",
+      "commands": []
+    }
+  ],
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "BLOCKED": 4,
+    "SKIPPED": 0
+  },
+  "exit_required_bad": [
+    "physics"
+  ],
+  "strict": false,
+  "resolved": {
+    "MEIC_LIVO_ROOT": "/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/meic_livo"
+  },
+  "config_fingerprints": {
+    "ramp.example.yaml": "939dc9300264f0c81c574288f14c5d01b0289014da28c39bbda6b751ddfdd3a9",
+    "package.json": "7df9e46b667eb826541f8ed9b993fc12c13866b825dfeb6557fab2a5970df04d",
+    "full_field.py": "63489243b8c69326bf339091222eaf1d6b3ca4b64d67873cb063f28018595adc",
+    "mcu.py": "6d3ea8328acbaa324ee8a992185d9e3d6d7c0cedbec057cc6acfbc506dee8b86",
+    "integrated_loop.py": "ba8875dafbd8c1adf867ba87fe0b061920b16c4c874b978ab06346a3da38fee4",
+    "perception.js": "1401322f380c8794dbb948dca13927baee12d8ea4406a3e7030d1e543b2fe5ce"
+  }
+}

@@ -54,11 +54,26 @@ def lift_height(s, start=-0.38, step=0.30, rise=0.15, count=4):
     return float(sum(rise * min(1.0, max(0.0, (s - start - step * i) / step)) for i in range(count)))
 
 
+def _ancestors(m, b):
+    out = []
+    while b > 0:
+        b = int(m.body_parentid[b]); out.append(b)
+    return out
+
+
 def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                record_callback=None, record_every: int = 40,
                route_config: str = None, lift_start: float = -0.38,
-               lift_capable: bool = True) -> LoopResult:
+               lift_capable: bool = True, physical_lift: bool = True) -> LoopResult:
     """Run the meic_livo stairs planner on the red entry stairs.
+
+    With physical_lift=True (default) the old direct qpos[2] write is NOT used:
+    a vertical force actuator (active stair-lift jack, force-limited PD) lifts the
+    free base and MuJoCo integrates qpos[2]/qvel[2]; x/y/yaw still follow the
+    STAIRS controller's command integration (same as before).  The MCU STAIRS
+    authorization gates the lift force.  The retractable stair rollers remain in
+    the model as a simple auxiliary kit (currently retracted, not load-bearing).
+    physical_lift=False keeps the old kinematic lift for A/B comparison.
 
     Returns LoopResult with outcome in {DONE, FAULT, UNCONFIRMED, TIMEOUT}; a DONE means
     the planner completed its own WAIT→ALIGN→APPROACH→REQUEST→CROSS→SETTLE→DONE sequence,
@@ -82,6 +97,9 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     model = mj.MjModel.from_xml_string(scene(robot, None, spawn=(sx, sy, heading)))
     data = mj.MjData(model)
     base_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, "base")
+    # mass of the base subtree (used only by the force-driven stair-lift actuator)
+    robot_mass = float(sum(model.body_mass[i] for i in range(model.nbody)
+                           if i == base_id or base_id in _ancestors(model, i)))
     spawn_base(data, sx, sy, float(route.origin[2]) + float(robot.base_z), heading)
     data.time = 0.0
     mj.mj_forward(model, data)
@@ -101,8 +119,16 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         psi = heading + yaw_rel
         wx, wy = world_xy(s, y)
         wz = float(route.origin[2]) + float(robot.base_z) + lift
-        data.qpos[0:3] = [wx, wy, wz]
-        data.qpos[3:7] = [math.cos(psi / 2), 0.0, 0.0, math.sin(psi / 2)]
+        if physical_lift:
+            # x/y/yaw still follow the STAIRS planner's command integration; the
+            # vertical DOF is left to the MuJoCo stair-lift force actuator below.
+            data.qpos[0:2] = [wx, wy]
+            data.qpos[3:7] = [math.cos(psi / 2), 0.0, 0.0, math.sin(psi / 2)]
+            data.qvel[0:2] = 0.0
+            data.qvel[3:6] = 0.0
+        else:
+            data.qpos[0:3] = [wx, wy, wz]
+            data.qpos[3:7] = [math.cos(psi / 2), 0.0, 0.0, math.sin(psi / 2)]
         data.time = max(0.0, now - 1.0)
 
     def update_wheel_visuals():
@@ -282,6 +308,8 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                    "action_success": bool(action_success), "evidence": dict(ev),
                    "s": round(float(s), 4), "y": round(float(y), 4),
                    "yaw_rel": round(float(yaw_rel), 4), "lift": round(float(lift), 4),
+                   "physical_lift": bool(physical_lift),
+                   "stair_lift_force": round(float(data.qfrc_applied[2]), 2),
                    "x": round(float(data.xpos[base_id][0]), 4),
                    "y_world": round(float(data.xpos[base_id][1]), 4),
                    "z": round(float(data.xpos[base_id][2]), 4),
@@ -292,7 +320,8 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                 trace_list.append(rec)
 
             drive(data, mcu.last_cmd, robot)
-            update_wheel_visuals()
+            if not physical_lift:
+                update_wheel_visuals()
 
             if record_callback is not None and k % max(1, int(record_every)) == 0:
                 record_callback({
@@ -308,6 +337,8 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
                     "evidence": dict(ev), "outcome": outcome,
                     "link_task": int(link.task), "link_running": bool(link.running),
                     "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
+                    "physical_lift": bool(physical_lift),
+                    "stair_lift_force": float(data.qfrc_applied[2]),
                     "model": model, "data": data, "final": False,
                 })
 
@@ -323,6 +354,12 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         if mcu.status == 1 and int(mcu.flag) == int(Flag.STAIRS):
             lift_authorized = True
         lift = lift_height(s, lift_start) if lift_authorized else 0.0
+        if physical_lift:
+            target_z = float(route.origin[2]) + float(robot.base_z) + lift
+            # vertical jack / active suspension; do not snap qpos[2].
+            fz = robot_mass * 9.81 + 22000.0 * (target_z - float(data.qpos[2])) - 1600.0 * float(data.qvel[2])
+            data.qfrc_applied[2] = max(-6000.0, min(6000.0, fz))
+            mj.mj_step(model, data)
 
         if outcome in ("DONE", "UNCONFIRMED"):
             break
@@ -341,6 +378,7 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
     # The stair planner is kinematic, so its final pose can sit ~1 mm above the
     # landing.  Let MuJoCo resolve real wheel/platform contacts for a short
     # post-DONE settle (all controls zero) so the car visually rests on L1.
+    data.qfrc_applied[:] = 0.0
     if outcome == "DONE":
         data.ctrl[:] = 0.0
         mj.mj_step(model, data, nstep=80)
@@ -359,6 +397,8 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
             "evidence": last_ev or {}, "outcome": outcome,
             "link_task": int(link.task), "link_running": bool(link.running),
             "scan_points": int(last_scan_count), "scan_cloud": last_scan_pts,
+            "physical_lift": bool(physical_lift),
+            "stair_lift_force": float(data.qfrc_applied[2]),
             "model": model, "data": data, "final": True,
         })
 
@@ -366,14 +406,18 @@ def run_stairs(seed=7, trace=None, *, max_time_s: float = 32.0,
         outcome=outcome, reason=failure_reason or last_reason, phase=ctrl.phase,
         x=float(data.xpos[base_id][0]), y=float(data.xpos[base_id][1]), z=float(data.xpos[base_id][2]),
         base_z=float(data.qpos[2]), max_s=float(max_s), s=float(s), lift=float(lift), y_rel=float(y),
-        estimate_error_m=float("nan"), pose_source="kinematic_stairs_lift",
+        estimate_error_m=float("nan"),
+        pose_source=("mujoco_stairs_force_lift" if physical_lift else "kinematic_stairs_lift"),
         action_success=bool(action_success), mcu_status=int(mcu.status), mcu_task=int(mcu.task),
         mcu_fault=int(mcu.fault), mcu_status_seq=int(mcu.status_seq),
         trace=control_records if trace_list is not None else None, trace_len=len(control_records),
         scan_stamp=(float(ctrl.terrain.stamp) if math.isfinite(ctrl.terrain.stamp) else None),
         mcu_events=list(mcu.events)[-400:], transport_stats=transport.stats.__dict__.copy(),
         link_error=link_error, last_reject=last_reject,
-        scan_points=int(last_scan_count), lift_mode="kinematic_mcu_assist_not_rigid_lift",
+        scan_points=int(last_scan_count),
+        lift_mode=("force_driven_vertical_stair_lift_xy_planner" if physical_lift
+                   else "kinematic_mcu_assist_not_rigid_lift"),
         lift_authorized=bool(lift_authorized), lift_capable=bool(lift_capable),
+        physical_lift=bool(physical_lift),
         world="competition", route_config=str(route_config or CONFIG),
     )

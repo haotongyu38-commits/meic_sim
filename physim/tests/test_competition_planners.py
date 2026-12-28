@@ -55,6 +55,16 @@ class CompetitionPlannerTest(unittest.TestCase):
         self.assertFalse(r["lift_authorized"])
         self.assertFalse(r["action_success"])
 
+    def test_stairs_lift_is_force_driven_actuator(self):
+        saved = {}
+        r = run_stairs(seed=7, max_time_s=40,
+                       record_callback=lambda f: saved.setdefault("forces", []).append(f.get("stair_lift_force", 0.0)))
+        self.assertEqual(r["outcome"], "DONE")
+        self.assertTrue(r["physical_lift"])
+        self.assertIn("force_driven", r["lift_mode"])
+        self.assertEqual(r["pose_source"], "mujoco_stairs_force_lift")
+        self.assertGreater(max(saved["forces"]), 100.0)  # real vertical force, not qpos snap
+
     def test_stairs_done_rests_on_platform_after_settle(self):
         import mujoco as mj
         saved = {}
