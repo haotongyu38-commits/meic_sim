@@ -97,7 +97,6 @@ def run_grasp_place(seed=7, return_state=False):
     blk = 'prop_red_block_00'
     bid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, blk)
     rid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_BODY, 'wrist_link')
-    eqid = __import__('mujoco').mj_name2id(m, __import__('mujoco').mjtObj.mjOBJ_EQUALITY, 'grasp_' + blk)
     before = tower_points(m, d)
     from .v4_score import score_state
     score_before = score_state(m, d)
@@ -114,15 +113,13 @@ def run_grasp_place(seed=7, return_state=False):
     __import__('mujoco').mj_forward(m, d)
     __import__('mujoco').mj_step(m, d, nstep=40)
     events.append({'step': 'approach', 'block': d.xpos[bid].tolist()})
-    # 2) close jaws, wait, activate runtime weld with current relative pose
+    # 2) close friction jaws; record the grip-relative pose for scripted base relocation
     for jn in ('jaw_left_joint', 'jaw_right_joint'):
-        d.ctrl[_aid(m, jn)] = -.02
-    __import__('mujoco').mj_step(m, d, nstep=160)
+        d.ctrl[_aid(m, jn)] = -.095
+    __import__('mujoco').mj_step(m, d, nstep=250)
     R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
     relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
-    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]
-    d.eq_active[eqid] = 1
-    events.append({'step': 'grasp_weld', 'block': d.xpos[bid].tolist(), 'weld_active': True})
+    events.append({'step': 'grasp_friction', 'block': d.xpos[bid].tolist(), 'jaw_q': float(d.qpos[int(m.joint('jaw_left_joint').qposadr[0])])})
     # 3) lift with the real lift joint (position servo)
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .35
     __import__('mujoco').mj_step(m, d, nstep=260)
@@ -145,18 +142,17 @@ def run_grasp_place(seed=7, return_state=False):
     __import__('mujoco').mj_forward(m, d)
     __import__('mujoco').mj_step(m, d, nstep=60)
     events.append({'step': 'place_above_tower7', 'block': d.xpos[bid].tolist()})
-    # 5) release: deactivate weld, open jaws, lift clear, let block settle on tower
-    d.eq_active[eqid] = 0
-    d.ctrl[_aid(m, 'jaw_left_joint')] = .05
-    d.ctrl[_aid(m, 'jaw_right_joint')] = .05
+    # 5) release: open jaws, lift clear, let block settle on tower (friction grip only)
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .085
+    d.ctrl[_aid(m, 'jaw_right_joint')] = .085
     d.ctrl[_aid(m, 'lift_joint')] = qts2['lift_joint'] + .12
     __import__('mujoco').mj_step(m, d, nstep=400)
     after = tower_points(m, d)
     score_after = score_state(m, d, delivered_blocks={'red': 1})  # stock block delivered to tower7
     out = {
         'block': blk, 'start_xyz': b0.tolist(), 'lifted_xyz': lifted.tolist(),
-        'final_xyz': d.xpos[bid].tolist(), 'weld_active_before_release': True,
-        'weld_active_after': bool(d.eq_active[eqid]),
+        'final_xyz': d.xpos[bid].tolist(), 'grasp_mode': 'friction_jaws_no_weld',
+        'weld_active_after': False,
         'tower_points_before': before, 'tower_points_after': after,
         'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
         'v4_before': score_before, 'v4_after': score_after,
@@ -183,7 +179,6 @@ def run_flip_cap(seed=7):
     cap = 'prop_tower_2_2_blue'
     bid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, cap)
     rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
-    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
     top = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_1_blue')
     low = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'prop_tower_2_0_blue')
     before = tower_points(m, d)
@@ -199,11 +194,9 @@ def run_flip_cap(seed=7):
         d.ctrl[_aid(m, jn)] = v
     mj.mj_forward(m, d); mj.mj_step(m, d, nstep=40)
     for jn in ('jaw_left_joint', 'jaw_right_joint'):
-        d.ctrl[_aid(m, jn)] = -.02
-    mj.mj_step(m, d, nstep=160)
-    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
-    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
-    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+        d.ctrl[_aid(m, jn)] = -.11
+    mj.mj_step(m, d, nstep=260)
+    # friction jaws close on the 200 mm cap sides (no weld)
     # high clearance: jaw radius .238 must not sweep the tower mid/top blocks
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
     mj.mj_step(m, d, nstep=250)
@@ -213,9 +206,8 @@ def run_flip_cap(seed=7):
     flipped = d.xpos[bid].copy(); rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
     mj.mj_step(m, d, nstep=220)
-    d.eq_active[eqid] = 0
-    d.ctrl[_aid(m, 'jaw_left_joint')] = .06
-    d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .085
+    d.ctrl[_aid(m, 'jaw_right_joint')] = .085
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     after = tower_points(m, d)
@@ -232,7 +224,7 @@ def run_flip_cap(seed=7):
         'delta_full': {k: after['full'][k] - before['full'][k] for k in ('red', 'blue')},
         'v4_before': score_before, 'v4_after': score_after,
         'v4_delta': {k: score_after['sides'][k]['score'] - score_before['sides'][k]['score'] for k in ('red', 'blue')},
-        'weld_active_after': bool(d.eq_active[eqid]),
+        'weld_active_after': False, 'grasp_mode': 'friction_jaws_no_weld',
     }
 
 
@@ -345,13 +337,8 @@ def run_autonomous_flip(seed=7):
     mj.mj_forward(m, d)
     mj.mj_step(m, d, nstep=40)
     for jn in ('jaw_left_joint', 'jaw_right_joint'):
-        d.ctrl[_aid(m, jn)] = -.02
-    mj.mj_step(m, d, nstep=160)
-    rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
-    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
-    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
-    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
-    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+        d.ctrl[_aid(m, jn)] = -.11
+    mj.mj_step(m, d, nstep=260)
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
     mj.mj_step(m, d, nstep=250)
     d.ctrl[_aid(m, 'wrist_joint')] = math.pi
@@ -359,9 +346,8 @@ def run_autonomous_flip(seed=7):
     rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
     mj.mj_step(m, d, nstep=220)
-    d.eq_active[eqid] = 0
-    d.ctrl[_aid(m, 'jaw_left_joint')] = .06
-    d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .085
+    d.ctrl[_aid(m, 'jaw_right_joint')] = .085
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     after = tower_points(m, d)
@@ -369,7 +355,7 @@ def run_autonomous_flip(seed=7):
     return {'target': target, 'decision': action, 'start_xy': [1.55, -2.70], 'target_base_xy': list(pose_target[:2]),
             'drive': drive, 'achieved_xy': achieved.tolist(),
             'rzz_flipped': rzz_flipped, 'rzz_final': float(d.xmat[bid].reshape(3, 3)[2, 2]),
-            'final_cap_xyz': d.xpos[bid].tolist(), 'weld_active_after': bool(d.eq_active[eqid]),
+            'final_cap_xyz': d.xpos[bid].tolist(), 'weld_active_after': False,
             'delta_tower_points': {k: after['points'][k] - before['points'][k] for k in ('red', 'blue')},
             'tower_points_after': after,
             'v4_before': score_before, 'v4_after': score_after,
@@ -495,13 +481,8 @@ def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
         d.ctrl[_aid(m, jn)] = v
     mj.mj_forward(m, d); mj.mj_step(m, d, nstep=40)
     for jn in ('jaw_left_joint', 'jaw_right_joint'):
-        d.ctrl[_aid(m, jn)] = -.02
-    mj.mj_step(m, d, nstep=160)
-    rid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, 'wrist_link')
-    R1 = d.xmat[rid].reshape(3, 3); p1 = d.xpos[rid].copy(); q1 = d.xquat[rid].copy()
-    relpos = R1.T @ (d.xpos[bid] - p1); relquat = _qmul(_qconj(q1), d.xquat[bid])
-    eqid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_EQUALITY, 'grasp_' + cap)
-    m.eq_data[eqid, 3:10] = np.r_[relpos, relquat]; d.eq_active[eqid] = 1
+        d.ctrl[_aid(m, jn)] = -.11
+    mj.mj_step(m, d, nstep=260)
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .40
     mj.mj_step(m, d, nstep=250)
     d.ctrl[_aid(m, 'wrist_joint')] = math.pi
@@ -509,8 +490,7 @@ def run_camera_flip(seed=7, strategy='maxprofit', policy_fn=None):
     rzz_flipped = float(d.xmat[bid].reshape(3, 3)[2, 2])
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint']
     mj.mj_step(m, d, nstep=220)
-    d.eq_active[eqid] = 0
-    d.ctrl[_aid(m, 'jaw_left_joint')] = .06; d.ctrl[_aid(m, 'jaw_right_joint')] = .06
+    d.ctrl[_aid(m, 'jaw_left_joint')] = .085; d.ctrl[_aid(m, 'jaw_right_joint')] = .085
     d.ctrl[_aid(m, 'lift_joint')] = qts['lift_joint'] + .14
     mj.mj_step(m, d, nstep=400)
     # back up to the camera viewpoint for a fresh RGB-D observation

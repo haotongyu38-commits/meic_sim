@@ -593,7 +593,7 @@
       0.0,
       0.295
     ],
-    "weld_grasp": true,
+    "weld_grasp": false,
     "wrist_flip": true
   },
   "mechanism_demo": {
@@ -731,7 +731,7 @@
   },
   "grasp_place": {
     "module": "physim/grasp_place.py run_grasp_place",
-    "grasp": "runtime weld equality reach_link<->prop; eq_data relpose written at grasp; inactive 28 welds",
+    "grasp": "real friction jaws (no weld): jaw range -0.12..0.075, collision friction 1.5; eq count 0",
     "sequence": [
       "stock prop_red_block_00 at (-5.28,5.17,0.175)",
       "close jaws + weld",
@@ -765,7 +765,7 @@
     "test": "physim/tests/test_competition_grasp.py",
     "verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics82); audit100 0 counterexamples; ramp/stairs 10/10",
     "wrist_joint": true,
-    "weld_parent": "wrist_link",
+    "weld_parent": "removed (neq=0)",
     "flip_done": true,
     "autonomous_l1_drive": true
   },
@@ -998,5 +998,31 @@
     "reason": "no ROS2 Humble / TensorRT 10 / .engine weights locally",
     "tests": "physim/tests/test_nvwa_b132_bridge.py (3)",
     "mapping": "README/EIGHT_TOWER_WORLD: site_id 1..8 fixed by field configuration; field_geometry.yaml tower_sites empty -> no official 8->10 mapping. Bridge uses observed_pose nearest tower (both y=-z and y=z conventions), then config/b132_site_map.json, else unknown."
+  },
+  "rework_20261228": {
+    "status": "INVALIDATED previous stair lift + weld flip + all-tests video; redo in progress",
+    "retracted": [
+      "qfrc_applied vertical stair lift (wheels not grounded)",
+      "stowed climb rollers as load-bearing",
+      "weld grasp for flip/stack",
+      "all-tests video claims",
+      "stairs PASS claim"
+    ],
+    "verified_now": [
+      "friction jaw grasp without weld (jaw range -0.12, friction 1.5)",
+      "wrist pi flip Rzz +1 -> -1",
+      "V4 score",
+      "D455 detector + maxprofit + PB2025 controller loop"
+    ],
+    "path_plot": {
+      "dir": "artifacts/route-rviz-20261228/",
+      "ramp_max_z_error_m": 0.0086,
+      "ramp_rms_z_error_m": 0.0022497,
+      "stairs_max_z_error_m": 0.1902,
+      "stairs_rms_z_error_m": 0.0898,
+      "stairs_status": "invalid pending screw-jack redo"
+    },
+    "needs_user_reference": "single/double middle wheel, lead-screw stroke, wheel diameter, mounting; RoboCon reference image/link",
+    "doc": "docs/REWORK.md"
   }
 }

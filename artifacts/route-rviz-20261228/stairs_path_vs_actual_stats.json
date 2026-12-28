@@ -1,0 +1,22 @@
+{
+  "title": "Stairs (mechanism pending redo)",
+  "note": "stairs: current force-lift mechanism invalidated pending screw-jack redo; trajectory shown for path-following only",
+  "n_actual": 1348,
+  "phases": [
+    "ALIGN",
+    "APPROACH",
+    "CROSS",
+    "DONE",
+    "REQUEST",
+    "SETTLE",
+    "WAIT"
+  ],
+  "final_xyz": [
+    -3.5,
+    -1.3328,
+    0.7211
+  ],
+  "max_abs_lateral_m": 8.371685518971308e-17,
+  "max_abs_z_error_m": 0.19019999999996134,
+  "rms_z_error_m": 0.08980610047481327
+}

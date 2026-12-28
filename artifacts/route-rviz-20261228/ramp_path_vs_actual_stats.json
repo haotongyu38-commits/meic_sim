@@ -1,0 +1,20 @@
+{
+  "title": "Ramp",
+  "note": "actual = MuJoCo base estimate; ramp rigid-body closed loop",
+  "n_actual": 1015,
+  "phases": [
+    "ALIGN",
+    "DONE",
+    "SETTLE",
+    "TRACK",
+    "WAIT"
+  ],
+  "final_xyz": [
+    -3.4998,
+    -1.2809,
+    0.7203
+  ],
+  "max_abs_lateral_m": 0.00019999999999997797,
+  "max_abs_z_error_m": 0.008599999999999997,
+  "rms_z_error_m": 0.002249700117339007
+}

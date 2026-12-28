@@ -141,7 +141,7 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
     handY = float(init.get("handY", .416 if variant.endswith("BR") else .326))
     lift_lo, lift_hi = .245 - handY, 1.06 - handY
     reach_lo, reach_hi = .065 - .168, .586 - .168
-    jaw_lo, jaw_hi = -0.083, 0.075
+    jaw_lo, jaw_hi = -0.12, 0.075
     out += [
         f'<body name="{nm("lift_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("lift_joint")}" type="slide" axis="0 0 1" range="{lift_lo:.4f} {lift_hi:.4f}" armature=".20" damping="2.0"/>'
@@ -161,12 +161,12 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<body name="{nm("jaw_left_link")}" pos="-.17 0 -.295" gravcomp="1">'
         f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
-        f'<geom name="{nm("jaw_left_collision")}" type="box" size=".075 .05 .045" pos=".17 .238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("jaw_left_collision")}" type="box" size=".075 .05 .045" pos=".17 .238 .295" mass="0" group="1" contype="2" conaffinity="1" friction="1.5 .005 .0001"/>'
         + vis.get("jaw_left", "") + '</body>'
         f'<body name="{nm("jaw_right_link")}" pos="-.17 0 -.295" gravcomp="1">'
         f'<joint name="{nm("jaw_right_joint")}" type="slide" axis="0 -1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
         f'<inertial pos="0.17 -0.23 0.30" mass=".35" diaginertia=".001 .001 .001"/>'
-        f'<geom name="{nm("jaw_right_collision")}" type="box" size=".075 .05 .045" pos=".17 -.238 .295" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("jaw_right_collision")}" type="box" size=".075 .05 .045" pos=".17 -.238 .295" mass="0" group="1" contype="2" conaffinity="1" friction="1.5 .005 .0001"/>'
         + vis.get("jaw_right", "") + '</body>'
         '</body>'
         '</body>'
@@ -227,12 +227,6 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
 
     prop_mesh_assets, prop_mat_assets, prop_bodies, nprops = (props_assets_and_bodies() if with_props else ("", "", "", 0))
     grasp_eq = ""
-    if with_props:
-        # Inactive by default; pick_place activates one and writes the current
-        # relative pose into eq_data before solving (runtime weld grasp).
-        grasp_eq = "".join(
-            f'<weld name="grasp_{p["name"]}" body1="wrist_link" body2="{p["name"]}" active="false"/>'
-            for p in prop_layout() if p["kind"] in ("block", "cap"))
     sensor = '<sensor><gyro name="imu_gyro" site="imu"/><accelerometer name="imu_accel" site="imu"/></sensor>'
     # arena textures/materials/meshes then vehicle meshes/materials then props
     assets = arena_assets + "".join(mesh_assets) + "".join(mat_assets) + prop_mesh_assets + prop_mat_assets

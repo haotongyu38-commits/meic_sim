@@ -1,7 +1,0 @@
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part0_title.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part1_intro.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part2_grasp.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part2_camera.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part3_score.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/demo-full-field-ramp-stairs/mj_full_field_ramp_stairs.mp4'
-file '/Users/yuhaotong/Documents/deepseek-harness/default-workspace/meic_sim/artifacts/all-tests-20261228/part4_verify.mp4'
