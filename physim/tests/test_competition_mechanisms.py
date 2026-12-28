@@ -30,7 +30,7 @@ class CompetitionMechanismTest(unittest.TestCase):
         self.assertEqual(int(m.nu), 48)
         # collision boxes for lift/reach/jaws exist per vehicle
         for prefix in ("", "red_TR_", "blue_TR_", "blue_BR_"):
-            for gn in ("lift_collision_l", "lift_collision_r", "reach_collision",
+            for gn in ("lift_collision_l", "lift_collision_r", "reach_collision_l", "reach_collision_r",
                        "jaw_left_collision", "jaw_right_collision"):
                 self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, prefix + gn), 0, prefix + gn)
 

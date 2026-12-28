@@ -1,5 +1,29 @@
 # STATUS · 阶段记录与验收证据
 
+## 追加（2026-12-29 凌晨）· 抓取/释放/堆塔/V4 计分（脚本化机构任务）
+
+- 为 24 块积木 + 4 帽各建了一个 inactive weld equality（`grasp_<prop>`，body1 = 主车
+  `reach_link`，body2 = prop）；抓取时把当前 reach→prop 相对位姿写入 `m.eq_data[row,3:10]`
+  并置 `data.eq_active[row]=1`，释放时清零。这是真实 MuJoCo 等式约束抓取/释放，不是视觉贴附。
+- 机构碰撞箱 refinement：`reach` 不是一整根横梁（原网格中心无材料），改成左右两条
+  侧臂碰撞盒（y=±0.24）；`lift` 导轨 y=±0.23；每车 6 个碰撞盒（共 24），`ngeom 566→570`，
+  `neq=28`。这样夹爪能合拢夹住积木而不被 reach 横梁先弹开。
+- `physim/grasp_place.py` 的可复现脚本任务（`run_grasp_place`）：
+  1. 红 BR 在红储存区地面把夹爪降到 stock 红积木 `prop_red_block_00` (-5.28,5.17,.175)，
+     jaw 闭合 → 写 weld relpose → 激活；
+  2. 真实 `lift_joint` 位置伺服抬升：积木 z=0.175 → **0.506**（+0.331 m）；
+  3. 脚本把 base 摆到蓝方 1 层塔 tower7（2.7,2.7）前（**这一步是 teleport，不是自主导航**），
+     把积木放到 layer1 目标 (2.7,2.7,1.125)，释放 weld、张开夹爪、抬 lift；
+  4. 积木稳定落在 tower7：最终 **(2.691, 2.700, 1.123)**，weld 已关闭，接触成立；
+  5. **V4 塔分**（10/20/40 × level，不计 transport/球/保护法则）：tower7 层序
+     `{0: blue, 1: red}`，红方塔分 **350→370（+20）**，蓝方不变。tower8 等不动。
+- 新 `physim/tests/test_competition_grasp.py`（1 项）通过；`verify_all` physics 81→**82**。
+- 本轮全量复核 `verify_all --run-id grasp-journey-final-20261228` → **PASS 4 / FAIL 0 / BLOCKED 4**（logic 66 / physics 82），audit100=0 反例；ramp/stairs 各 10/10；Journey 四场景 + grasp 均通过。
+- 仍未完成：**翻转塔顶**（现车无翻腕，cap 双面资产/驱动尚未接）；抓取后的**自主**驾驶/选塔闭环；
+  完整计分（transport/五色石/保护法则）；真实刚体升降机构上台阶；maxprofit 接 MuJoCo 闭环。
+
+---
+
 ## 追加（2026-12-28 深夜）· meic_livo.routes.Journey 入口选路/回退决策树接进完整场地
 
 - 新增 `meic_livo/ros/meic_livo/config/routes.nuwa_v4_field_red.yaml`：把已有

@@ -59,7 +59,7 @@
     }
   },
   "verification": {
-    "run_id": "final-tree-mech-20261228",
+    "run_id": "grasp-journey-final-20261228",
     "required": [
       "logic",
       "physics"
@@ -79,7 +79,7 @@
         "status": "PASS",
         "required": true,
         "reason": "",
-        "tests": 77
+        "tests": 82
       },
       "meic_livo": {
         "status": "BLOCKED",
@@ -511,12 +511,12 @@
       "done": 5
     },
     "summary": "artifacts/full-scale-20261228/verification_summary.json",
-    "latest_full_run": "final-tree-mech-20261228",
+    "latest_full_run": "grasp-journey-final-20261228",
     "post_props_seed_sweeps": {
       "ramp": 10,
       "stairs": 10,
       "ok": true,
-      "detail": "artifacts/final-tree-mech-20261228/seed_sweep.json"
+      "detail": "artifacts/grasp-journey-final-20261228/seed_sweep.json"
     },
     "stair_scan_robustness": "density 188x76 (140x56 was occluded by nearby legal towers; one seed failed before)"
   },
@@ -570,15 +570,15 @@
     "grasp_dynamics": false,
     "model": {
       "nbody": 160,
-      "ngeom": 566,
+      "ngeom": 570,
       "nmesh": 403,
       "ntex": 7,
       "nq": 76,
       "nu": 48,
       "njnt": 52
     },
-    "collision_boxes_per_vehicle": 5,
-    "collision_boxes_total": 20,
+    "collision_boxes_per_vehicle": 6,
+    "collision_boxes_total": 24,
     "collision_box": true
   },
   "mechanism_demo": {
@@ -595,7 +595,7 @@
     "ball": 1,
     "model": {
       "nbody": 189,
-      "ngeom": 566,
+      "ngeom": 570,
       "nmesh": 411,
       "ntex": 7,
       "nq": 279,
@@ -613,7 +613,8 @@
     "buffer_items_in_mujoco": 0,
     "layout_rule": "tower block centers base+.175/.525, cap base+.8; L1 base .6, L2 .9; cap orientation red=4 blue=5; ball on stone pedestal (0,4.25,.561)",
     "ball_note": "snapshot ball owner=red was reset to ready for visibility; validateStateFull still valid",
-    "stability_test": "1s settle: tower top block/cap stay stacked, ball rests z~.548"
+    "stability_test": "1s settle: tower top block/cap stay stacked, ball rests z~.548",
+    "mass_equalities": 28
   },
   "stairs_lift": {
     "settle_after_done_steps": 80,
@@ -685,5 +686,40 @@
     },
     "nav_scope": "flat GOAL/NAV emulated by staging pose (same as mission_sim); segment execution in real MuJoCo",
     "tests": "physim/tests/test_route_decision.py"
+  },
+  "grasp_place": {
+    "module": "physim/grasp_place.py run_grasp_place",
+    "grasp": "runtime weld equality reach_link<->prop; eq_data relpose written at grasp; inactive 28 welds",
+    "sequence": [
+      "stock prop_red_block_00 at (-5.28,5.17,0.175)",
+      "close jaws + weld",
+      "lift real servo z 0.175 -> 0.506",
+      "scripted base teleport to tower7",
+      "place layer1 (2.7,2.7,1.125)",
+      "release weld, open jaws, lift clear",
+      "settle at (2.691,2.700,1.123)"
+    ],
+    "tower7_layers_after": {
+      "0": "blue",
+      "1": "red"
+    },
+    "tower_points_red": {
+      "before": 350,
+      "after": 370,
+      "delta": 20
+    },
+    "tower_points_blue": {
+      "before": 260,
+      "after": 260,
+      "delta": 0
+    },
+    "scoring_scope": "V4 tower placement points only (10/20/40 x level); excludes transport/ball/protection bonus",
+    "limits": [
+      "base teleported between grasp and place; not autonomous drive",
+      "no cap flip (needs wrist or double-sided cap)",
+      "not hooked into MuJoCo autonomous match loop"
+    ],
+    "test": "physim/tests/test_competition_grasp.py",
+    "verification": "full verify PASS4 FAIL0 BLOCKED4 (logic66/physics82); audit100 0 counterexamples; ramp/stairs 10/10"
   }
 }

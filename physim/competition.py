@@ -22,12 +22,12 @@ try:
     from .robot_profile import load_robot_profile
     from .sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from .web_arena import arena_visual_xml, collision_only_field_xml
-    from .props import props_assets_and_bodies
+    from .props import props_assets_and_bodies, prop_layout
 except ImportError:  # pragma: no cover
     from robot_profile import load_robot_profile
     from sensor_extrinsics import load_sensor_extrinsics, camera_fovy_deg, camera_xyaxes
     from web_arena import arena_visual_xml, collision_only_field_xml
-    from props import props_assets_and_bodies
+    from props import props_assets_and_bodies, prop_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELD_XML = ROOT / "nuwa_robotics/mujoco/nuwa_go2_field.xml"
@@ -146,13 +146,14 @@ def _robot_parts(profile, extrinsics, variant, prefix, spawn, primary, mat_seen=
         f'<body name="{nm("lift_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("lift_joint")}" type="slide" axis="0 0 1" range="{lift_lo:.4f} {lift_hi:.4f}" armature=".20" damping="2.0"/>'
         f'<inertial pos="0.06 0 0.28" mass="3.5" diaginertia=".08 .07 .05"/>'
-        f'<geom name="{nm("lift_collision_l")}" type="box" size=".075 .05 .15" pos=".06 .21 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
-        f'<geom name="{nm("lift_collision_r")}" type="box" size=".075 .05 .15" pos=".06 -.21 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("lift_collision_l")}" type="box" size=".075 .04 .15" pos=".06 .23 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("lift_collision_r")}" type="box" size=".075 .04 .15" pos=".06 -.23 .25" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
         + vis.get("lift", "") +
         f'<body name="{nm("reach_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("reach_joint")}" type="slide" axis="1 0 0" range="{reach_lo:.4f} {reach_hi:.4f}" armature=".12" damping="1.5"/>'
         f'<inertial pos="0.17 0 0.32" mass="1.2" diaginertia=".015 .015 .01"/>'
-        f'<geom name="{nm("reach_collision")}" type="box" size=".06 .22 .055" pos=".17 0 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("reach_collision_l")}" type="box" size=".06 .045 .055" pos=".17 .24 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>'
+        f'<geom name="{nm("reach_collision_r")}" type="box" size=".06 .045 .055" pos=".17 -.24 .315" mass="0" group="1" contype="2" conaffinity="1" friction=".5 .005 .0001"/>' 
         + vis.get("reach", "") +
         f'<body name="{nm("jaw_left_link")}" pos="0 0 0" gravcomp="1">'
         f'<joint name="{nm("jaw_left_joint")}" type="slide" axis="0 1 0" range="{jaw_lo:.4f} {jaw_hi:.4f}" armature=".03" damping=".4"/>'
@@ -203,6 +204,13 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
         mesh_assets.append(m)
 
     prop_mesh_assets, prop_mat_assets, prop_bodies, nprops = (props_assets_and_bodies() if with_props else ("", "", "", 0))
+    grasp_eq = ""
+    if with_props:
+        # Inactive by default; pick_place activates one and writes the current
+        # relative pose into eq_data before solving (runtime weld grasp).
+        grasp_eq = "".join(
+            f'<weld name="grasp_{p["name"]}" body1="reach_link" body2="{p["name"]}" active="false"/>'
+            for p in prop_layout() if p["kind"] in ("block", "cap"))
     sensor = '<sensor><gyro name="imu_gyro" site="imu"/><accelerometer name="imu_accel" site="imu"/></sensor>'
     # arena textures/materials/meshes then vehicle meshes/materials then props
     assets = arena_assets + "".join(mesh_assets) + "".join(mat_assets) + prop_mesh_assets + prop_mat_assets
@@ -223,6 +231,7 @@ def scene(profile=None, extrinsics=None, spawn=(0.0, 0.0, math.pi / 2),
     <light name="web_key" directional="true" dir="0.45 -0.65 -0.62" diffuse="0.60 0.57 0.51" specular="0.05 0.05 0.05"/>
     <light name="web_rim" directional="true" dir="-0.4 -0.4 -0.7" diffuse="0.20 0.24 0.30"/>
   </worldbody>
+  <equality>{grasp_eq}</equality>
   <actuator>{''.join(acts)}</actuator>
   {sensor}
 </mujoco>"""

@@ -25,7 +25,7 @@ class CompetitionSceneTest(unittest.TestCase):
         m = self.m
         # original web arena (101 material groups / 27k tris) + 4 original vehicles (4x15 qpos)
         self.assertEqual(m.nbody, 189)   # 4 vehicles + 29 legal midgame props + arena/collision
-        self.assertEqual(m.ngeom, 566)
+        self.assertEqual(m.ngeom, 570)
         self.assertEqual(m.nq, 279)      # 4 x 19 + 29 x 7 props
         self.assertEqual(m.nu, 48)
         self.assertEqual(m.njnt, 81)     # 4 free + 32 steer/wheel + 16 mechanism + 29 prop freejoints
@@ -46,7 +46,7 @@ class CompetitionSceneTest(unittest.TestCase):
         # original web arena: 7 canvas textures, 101 arena meshes + 4 ORIGINAL vehicles
         self.assertEqual(m.ntex, 7)
         self.assertEqual(m.nmesh, 411)
-        self.assertEqual(m.ngeom, 566)
+        self.assertEqual(m.ngeom, 570)
         self.assertGreaterEqual(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, "arena_vis_000"), 0)
         # collision-only field geoms live in geomgroup 3 (hidden from renders by scene_option)
         gid = mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, "red_ground_step_1_solid_collision_0")
