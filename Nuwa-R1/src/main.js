@@ -1,3 +1,4 @@
+import {mountReplay} from './arena-replay.js'
 import './main.css'
 import {createElement,Box,CircleHelp,Maximize,Flag,ChevronRight,Package,Layers3,ShieldCheck,Orbit,Gauge,Navigation2,RotateCcw,Scan,Video,ScanEye,Map as MapIcon,Tags,Focus,ListFilter,Route,ChevronUp,Bot,Swords,ChevronsUpDown,Settings2,Keyboard,Play,X,Pause,Volume2,VolumeX,Upload,Timer,Minimize} from 'lucide'
 import {Match} from './match.js'
@@ -353,7 +354,7 @@ function record(){
 function animate(now){
   const dt=Math.max(0,Math.min((now-last)*.001,.4))
   last=now
-  if(setupClock&&!dialog.open&&!document.hidden){
+  if(setupClock&&!document.querySelector("dialog[open]")&&!document.hidden){
     setupClock=Math.max(0,setupClock-dt)
     if(!setupClock)run(true)
   }
@@ -389,6 +390,7 @@ const endgameApi={
   get parentSnapshot(){return parentSnapshot},
   set parentSnapshot(v){parentSnapshot=v}
 }
+mountReplay(endgameApi)
 endgameKeys=mountEndgameToolbox(endgameApi)
 on('endgame',()=>endgameKeys.openToolbox())
 requestAnimationFrame(animate)

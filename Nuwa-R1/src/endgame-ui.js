@@ -36,7 +36,7 @@ export function mountEndgameToolbox(api) {
     const area = api.open('残局工具箱 · BR 决策出题与对比', `
       <h3>随机新残局</h3>
       <div class="eg-grid">
-        <label>种子 <input id="eg-seed" type="number" value="42"></label>
+        <label>种子 <input id="eg-seed" type="number" value="${Math.floor(Math.random()*1000000)}"></label>
         <label>剩余秒 <input id="eg-remaining" type="number" value="25" min="3" max="120"></label>
         <label>难度 <select id="eg-diff"><option>easy</option><option selected>normal</option><option>hard</option><option>extreme</option></select></label>
         <label>红蓝方 <select id="eg-side"><option value="red" selected>红队</option><option value="blue">蓝队</option></select></label>

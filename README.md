@@ -1,5 +1,7 @@
 # 女娲补天 BR 仿真平台（meic_sim）
 
+> **[V6 原版场馆、随机残局与三星轮回放](docs/ARENA_V6.md)**　运行 `(cd Nuwa-R1 && npm ci && node build-offline.mjs) && python3 scripts/export_arena_replay.py Nuwa_BR_V6.html`。
+
 > **[四排八轮爬阶 URDF 和接触试验](docs/STAIR_GEAR.md)**　运行 `python3 scripts/stair_bench.py --video stairs.mp4 --output stairs.json`。
 
 > **[BR 实时仿真 + RViz 双窗口调试](docs/BR_LIVE.md)**　运行 `ros2 launch ./scripts/br_live.launch.py`，按空格开始。

@@ -262,3 +262,8 @@ input[type=range]{min-width:48px;flex:1;margin-left:auto}
 .playback input{flex:1;min-width:30px}
 .reviewing header,.reviewing footer,.reviewing .bottomTools,.reviewing .left,.reviewing .tools{pointer-events:none}
 .reviewing .bottomTools,.reviewing .left,.reviewing .tools,.reviewing #toast{display:none}
+
+nav #endgame,nav #v5{width:auto;gap:4px;white-space:nowrap;font-size:13px;padding:0 6px}
+nav #v5{background:#163333;border:1px solid #326764;border-radius:7px}
+@media(max-width:1160px){nav #endgame span{display:none}nav #garage span{display:none}nav #garage{width:32px;padding:0}}
+@media(max-width:790px){nav #v5{font-size:11px;padding:0 3px}nav{gap:3px}}
