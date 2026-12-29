@@ -11,7 +11,7 @@ from .web_arena import collision_only_field_xml
 from .contact_stairs import STAIRS, wheel_support
 
 
-def compile_model(payload=0., friction=.85, *, suspension=False, source=URDF):
+def compile_model(payload=0., friction=.85, *, suspension=False, source=URDF, imu=False):
     src=ET.parse(source).getroot()
     src.insert(0,ET.fromstring('<link name="world"/>'))
     src.append(ET.fromstring('<joint name="root" type="floating"><parent link="world"/><child link="base_link"/></joint>'))
@@ -21,6 +21,11 @@ def compile_model(payload=0., friction=.85, *, suspension=False, source=URDF):
         root=ET.parse(td+'/robot.xml').getroot()
     world=root.find('worldbody')
     base=world.find('body')
+    if imu:
+        ET.SubElement(base,"site",name="br_imu",pos=src.find("joint[@name='imu_link_mount_joint']/origin").get("xyz"),size=".001")
+        sensors=ET.SubElement(root,"sensor")
+        for typ in ("gyro","accelerometer"):
+            ET.SubElement(sensors,typ,name=typ,site="br_imu")
     if payload:
         ET.SubElement(base,'body',name='load',pos='.14 0 .25').append(
             ET.fromstring(f'<geom type="box" size=".08 .08 .08" mass="{payload}"/>'))

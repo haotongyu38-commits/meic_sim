@@ -14,16 +14,16 @@
 
 | 空载对中仿真 | 确认八轮 | 完成 1 秒保持 | 另选切回舵轮时的总时间 |
 |---|---:|---:|---:|
-| 入口连续阶梯 | 8.903 s | 9.603 s | 9.758 s |
+| 入口连续阶梯 | 8.892 s | 9.592 s | 9.747 s |
 | 300 mm 高台 | 4.673 s | 5.373 s | 5.528 s |
 
 ## 复现
 
-在 meic_sim 仓库或 V4 解压包根目录执行。使用 MuJoCo 3.14.0、NumPy 和 PyYAML。视频另需 Pillow、ffmpeg、Noto Sans CJK 和 EGL。
+在 meic_sim 仓库或 V5 解压包根目录执行。使用 MuJoCo 3.14.0、NumPy 和 PyYAML。视频另需 Pillow、ffmpeg、Noto Sans CJK 和 EGL。
 
 ```bash
 python3 -m physim.tristar
-python3 -m unittest physim.tests.test_tristar
+python3 -m unittest physim.tests.test_stair_feedback physim.tests.test_tristar physim.tests.test_nvwa_b132_bridge
 python3 -m physim.tristar_trial > results.json
 python3 -m physim.tristar_trial --handover > handover.json
 MUJOCO_GL=egl python3 scripts/tristar_film.py run.mp4
@@ -31,11 +31,11 @@ MUJOCO_GL=egl python3 scripts/tristar_film.py run.mp4
 
 [八组结果](tristar_results.json) 的 peaks 依次为升降、轮架、小轮的峰值速度及峰值力或力矩。升降单位 m/s 和 N，旋转单位 rad/s 和 N·m。min_corner_N 取每角载荷最大的单轮，再取四角和全时段最小值。视频显示十二只小轮独立载荷，按 20 fps 抽帧。验收按 1 ms 或 0.5 ms 执行。翻阶期间每角至少一轮承重。上装独立关节没有纳入停稳判据。
 
-从静止且已对中、上装预先抬升 300 mm 开始，入口距首沿 475 mm，高台距边沿 565 mm。计时包括下放、跨越和停稳，只有交接模式包含收回。入口为三段踏面加交接平台共四次 150 mm 提升。测试使用已知场地和仿真位姿反馈控制轮速。仅初始化时设置位姿，之后由关节驱动。没有验证感知、导航、下楼、实车或整场比赛。仿真不计算内部自碰撞。轮胎摩擦、关节限值、质量和惯量均为假设。
+从静止且已对中、上装预先抬升 300 mm 开始，入口距首沿 475 mm，高台距边沿 565 mm。计时包括下放、跨越和停稳，只有交接模式包含收回。入口为三段踏面加交接平台共四次 150 mm 提升。V5 的纵向轮速反馈来自深度初始化和惯性轮式里程计。仅初始化时设置位姿，之后由关节驱动。没有验证完整感知、全场导航、下楼、实车或整场比赛。仿真不计算内部自碰撞。轮胎摩擦、关节限值、质量和惯量均为假设。
 
 新版沿用原车红白网格，视频展示按仿真关节位置同步的原车外观。轮组碰撞外宽从 792 mm 收至 738 mm，含轮毂装饰约 739.2 mm。1 m 通道严格居中时名义单边余量 130.4 mm，扣除 100 mm 安全带和 30 mm 定位误差后仅余 0.4 mm，不能作为可通行依据。导轨、滑块、轮架与轮胎横向分层的最小名义间隙 1 mm。仅检查几何分层，未验证加工公差、装配配合、轮轴连接与挠度。轮胎宽度从 30 mm 缩至 20 mm，质量沿用旧版，惯量按新尺寸估算。轮架全转扫掠长度约 1086 mm，收回后也需保持合适相位。不得沿用原导航包络。
 
-[起点复测](tristar_offsets.json) 让 initial_s 在对应起点基础上增减 10、20 mm，其他配置与空载基准一致。控制器知道实际初始距离，不能等同于定位漂移测试。
+[起点复测](tristar_offsets.json) 让 initial_s 在对应起点基础上增减 10、20 mm，其他配置与空载基准一致。控制器从理想深度图估算距离，不能等同于定位漂移测试。
 
 [原起点试验](tristar_offsets_before.json) 在 525、535 mm 发生轮架碰沿。调整后，高台距离偏差超过 1 mm 时先用主轮缓起停对到 565 mm，额外计时 0.55 s，已测试偏差范围 ±20 mm。四组偏移高台均在 5.223 s 确认八轮支撑。原速视频只有两组基准。测试不含前往台阶和自主找正耗时。
 
@@ -48,3 +48,19 @@ MUJOCO_GL=egl python3 scripts/tristar_film.py run.mp4
 旧版升降台位置增益为 500 N/m，阻尼为 10 N·s/m，承受重力与冲击时出现明显下沉和振荡。上装 URDF 保持不变。试验在爬阶时采用高阻尼伺服，按仿真广义偏置力前馈，三个直线轴另假设具有 220、85、95 N 的保持制动能力，用 MuJoCo frictionloss 模拟。没有锁死关节或修改逐帧姿态。该模式仅用于运输，夹取前需要释放制动。制动能力未在真实机构验证，单独打开 URDF 不会启用它。
 
 tool_peak_error 记录关节相对指令的最大偏差，直线轴单位 m，翻腕单位 rad。车体倾角与关节偏差分别统计。
+
+## V5 直线对位与反馈
+
+只处理已知台阶、已横向居中且朝向正确的最后一段。physim/stair_feedback.py 用前置 D455 参数在碰撞场景投射 106×60 条射线。入口首级在视野下方，用后两级立面分别扣除 300、600 mm 估计首沿，结果相差超过 8 mm 则拒绝。高台直接拟合立面。起始偏差超过 35 mm 或观测不可靠时以 depth_rejected 退出。高台预对位期间约 30 Hz 更新，丢失深度或末端误差超过 4 mm 会结束试验。进入翻阶后不再靠深度校正，视频左上角额外采样仅供观察。
+
+轮速控制使用理想陀螺仪、加速度计、轮架和导轨编码器及各轮模拟载荷，更新周期与物理步相同。位姿真值仍参与初始化、模拟传感器、越界检查、停稳判定和误差统计。上装使用模型偏置力补偿。20 组试验中 odom_peak_error_m 最大 7.70 mm 以内，edge_min_m 最小 37.18 mm 以上，后者只描述纵向承重点余量。未模拟真实 IMU 的零偏、低采样率和通信延迟。异常退出未实现实车制动。
+
+## B132 观测接口
+
+ROS 2 环境需加载 nvwa_interfaces，启动 /clock、B132 的 /br/world/eight_towers 和 map 到 br_robot/base_link 的 TF。使用系统时钟时移除 --use-sim-time。
+
+```bash
+python3 scripts/capture_b132_contract.py --use-sim-time --seconds 60 --output /tmp/br_world.jsonl --publish /br/vision/towers_json
+```
+
+按观测时间查 TF，最多暂存 16 帧，等待上限 150 ms。拒绝零时间、重复、倒序及超过 500 ms 的旧帧。可选输出为 std_msgs/String，JSON 仅包含 stamp_ns、frame 和 towers。离线测试覆盖桥接逻辑，未运行 ROS 2 或 TensorRT，观测尚未驱动导航。未接入 MID360 定位、FAST-LIVO2 或 Nav2。

@@ -1,8 +1,10 @@
 """Record nominal dynamics directly from the solver at 20 fps."""
 import sys
+import numpy as np
+
 from PIL import Image
 from gear_film import visual_model,mj,render,encoder,finish,panel,text,ACCENT,GOLD,SOFT,math
-from physim.tristar_trial import trial,OUT
+from physim.tristar_trial import trial,OUT,simulate_depth
 
 
 def side_view(rr,frame,pos):
@@ -29,6 +31,7 @@ def side_view(rr,frame,pos):
 
 def record(section,pipe):
     rr=None
+    state={}
     view=visual_model(OUT,arena=True)
     frame=mj.MjData(view)
     # Only replay the measured states in the mesh scene. Physics stays separate.
@@ -49,7 +52,7 @@ def record(section,pipe):
             frame.joint(name).qpos[:]=d.joint(name).qpos
         mj.mj_forward(view,frame)
         title='入口连续阶梯    4 × 150 mm' if section=='entry' else '二层至三层    300 mm'
-        im,dr=panel(title,'空载仿真   /   1×','绿色数字为载荷超过 5 N 的小轮    ·    四舵轮另计    ·    使用仿真位姿反馈    ·    到顶后保持双轮支撑 2 秒')
+        im,dr=panel(title,'空载仿真   /   1×','绿色数字为载荷超过 5 N 的小轮    ·    四舵轮另计    ·    使用仿真位姿反馈    ·    深度窗为 106×60 仿真采样，行程误差仅供评分')
         pos=d.body('base_link').xpos
         # Approach side view only after the leading carriers are up.
         u=min(1,max(0,(d.time-(7.3 if section=='entry' else 3.1))/1.5))
@@ -59,6 +62,14 @@ def record(section,pipe):
             text(dr,39,96,'正交侧视',17,SOFT)
         else:
             im.paste(render(rr,frame,pos+[0,0,.15-.11*u],2.28-.36*u,-25+24*u,-16+12*u),(20,80))
+        depth,_,_=simulate_depth(m,d)
+        gray=np.clip(1-np.nan_to_num(depth,nan=3.)/2.,0,1)
+        pixels=np.stack([gray**3,gray,gray**.5],axis=-1)
+        im.paste(Image.fromarray((pixels*255).astype(np.uint8)).resize((212,120),Image.Resampling.NEAREST),(30,93))
+        dr.rectangle((30,213,242,246),fill='#142338')
+        text(dr,40,217,'前视深度  ·  亮近暗远',16,SOFT)
+        dr.rectangle((30,588,868,650),fill='#142338')
+        text(dr,43,604,f"起始测距  {state['initial_range_m']:.3f} m     估计行程  {state['travel_m']:.3f} m     行程误差  {state['error_m']*1000:+.1f} mm",20,ACCENT)
         text(dr,918,99,f'仿真时间     {d.time:5.2f} s',24,ACCENT)
         angle=math.degrees(math.acos(max(-1,min(1,d.body('base_link').xmat[8]))))
         text(dr,918,151,f'车身倾角  {angle:.2f}°',19)
@@ -76,7 +87,7 @@ def record(section,pipe):
         text(dr,918,598,f'主轮承重   {sum(loads[:4]>5)} 轮',19,GOLD)
         pipe.stdin.write(im.tobytes())
     try:
-        r=trial(section,observer=capture,hold_s=2.)
+        r=trial(section,observer=capture,hold_s=2.,telemetry=state.update)
         print(r,flush=True)
         if r['reason']!='settled':
             raise RuntimeError(r)

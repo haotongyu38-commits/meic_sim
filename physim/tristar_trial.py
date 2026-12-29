@@ -1,8 +1,9 @@
-"""Closed-course dynamics only. Position feedback uses simulator state."""
+"""Straight stair trials with depth alignment and inertial wheel feedback."""
 import math,json
 import numpy as np
 import mujoco as mj
 import yaml
+from .stair_feedback import WheelFeedback, depth_range, simulate_depth
 from .tristar import OUT,R,TIRE,CORNERS
 from .stair_trial import compile_model,STAIRS,wheel_support
 
@@ -18,7 +19,7 @@ def paired_loads(loads, heights, top):
 
 
 def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bias=0.,
-          split=None,dt=.001,payload=0.,friction=.85,*,handover=False,hold_s=None):
+          split=None,dt=.001,payload=0.,friction=.85,*,handover=False,hold_s=None,depth_sensor=simulate_depth,telemetry=None):
     """Default to parking on eight tires. Explicit handover enables retraction."""
     if hold_s is None:
         hold_s=.30 if handover else 1.
@@ -33,7 +34,7 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         raise ValueError('invalid phase or physics step')
     cfg=yaml.safe_load(STAIRS.read_text())['sections'][section]
     x,y,z,yaw=cfg['first_edge']
-    m=compile_model(payload,friction,source=OUT)
+    m=compile_model(payload,friction,source=OUT,imu=True)
     m.opt.timestep=dt
     d=mj.MjData(m)
     origin=initial_s or (.475 if section=="entry" else .565)
@@ -70,7 +71,15 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     start=-.19 if count==1 else 0.
     for c in CORNERS:
         d.joint('star_'+c+'_joint').qpos[0]=start
-    target=.565 if section=="upper" else origin
+    mj.mj_forward(m,d)
+    feedback=WheelFeedback(m)
+    measured=depth_range(*depth_sensor(m,d),section)
+    nominal=.565 if section=="upper" else .475
+    if measured is None or abs(measured-nominal)>.035:
+        return dict(section=section,reason='depth_rejected',time_s=0.,measured_m=measured)
+    target=.565 if section=="upper" else measured
+    max_error=0.
+    scans=1
     end=(count+2)*period
     advance=cfg['surfaces'][-1][0]+.50+target-.30*(count+2)
     paired=0
@@ -97,14 +106,22 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     climbing=np.concatenate(groups)
     min_corner=1e9
     # Align on the four main wheels before deploying when offset from the high ledge.
-    align=.55 if abs(origin-target)>.001 else 0.
+    align=.55 if abs(measured-target)>.001 else 0.
     main=[i for i in range(m.nu) if m.actuator(i).name.startswith('wheel_')]
     for k in range(int(1/dt*(align+hold_s+4.8+(count+2)*period))):
         if d.time<align:
-            error=y-target-d.qpos[1]
+            if k and k%round(1/30/dt)==0:
+                reading=depth_range(*depth_sensor(m,d),section)
+                scans+=1
+                if reading is None or abs(reading-measured+feedback.x)>.012:
+                    return dict(section=section,reason='depth_lost',time_s=d.time)
+                feedback.x=measured-reading
+            error=measured-target-feedback.x
             d.ctrl[main]=max(-.08,min(.08,12*error))*min(1,d.time/.12,(align-d.time)/.06)/.054
         else:
             d.ctrl[main]=0.
+        if align and k==round(align/dt) and abs(measured-target-feedback.x)>.004:
+            return dict(section=section,reason='alignment_failed',time_s=d.time)
         t=max(0.,d.time-align)
         f=(t-.62)/period
         # Split each 120 degree sweep where adjacent tires straddle the riser.
@@ -152,10 +169,10 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
             slide*=.5+.5*math.cos(math.pi*min(1,max(0,retract/.59)))
             d.actuator('bank_'+c+'_joint').ctrl[0]=min(.489,slide)*(.5-.5*math.cos(math.pi*min(1,t/.55)))
             pitch_mix=max(0,min(1,(q-count*math.tau/3)/.75))
-            pitch=math.asin(np.clip(d.body('base_link').xmat[6],-1.,1.))
+            pitch=feedback.pitch
             d.actuator('star_'+c+'_joint').ctrl[0]=q+.021*spin+(bias+pitch_mix)*pitch
             v=.30/period*max(0,min(1,f*8,(count+2-f)*8))
-            v+=max(-.13,min(.13,4*(y-target+.30*min(count+2,max(0,f))+advance*extra-d.qpos[1])))
+            v+=max(-.13,min(.13,4*(measured-target+.30*min(count+2,max(0,f))+advance*extra-feedback.x)))
             v+=advance*rate
             if elapsed>rear_extra+.08:
                 v=0.
@@ -166,6 +183,8 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         mj.mj_step(m,d)
         drift=np.maximum(drift,abs(d.actuator_length[held]-refs))
         loads,h=wheel_support(m,d,ids)
+        feedback.update(d.qpos[feedback.idx],float(d.sensor("gyro").data[1]),loads,dt,d.sensor("accelerometer").data)
+        max_error=max(max_error,abs(float(d.qpos[1]-y+origin)-feedback.x))
         n=int(sum(loads>5))
         corner=np.maximum(loads[:4],loads[4:].reshape(4,3).max(axis=1))
         min_corner=min(min_corner,float(corner.min()))
@@ -174,6 +193,9 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         for idx,group in enumerate(groups):
             peaks[idx,0]=max(peaks[idx,0],max(abs(d.actuator_velocity[group])))
             peaks[idx,1]=max(peaks[idx,1],max(abs(d.actuator_force[group])))
+        if telemetry and k%round(.01/dt)==0:
+            telemetry(dict(stamp_s=d.time,travel_m=feedback.x,pitch_rad=feedback.pitch,
+                           error_m=float(d.qpos[1]-y+origin)-feedback.x,initial_range_m=measured))
         if observer and k%round(.01/dt)==0:
             observer(m,d,loads)
         if n<4 or min(corner)<=5:
@@ -226,7 +248,8 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
             break
     if reason=='settled' and not np.all(peaks<=[[1.2,650],[8,85],[40,9]]):
         reason='limit'
-    return dict(handover=handover,paired_confirmed_s=landed,paired_hold_s=paired*dt,
+    return dict(measured_m=measured,depth_frames=scans,odom_peak_error_m=max_error,
+                odom_final_error_m=float(d.qpos[1]-y+origin)-feedback.x,handover=handover,paired_confirmed_s=landed,paired_hold_s=paired*dt,
                 pair_min_N=min_pair if paired else None,edge_min_m=min_edge if paired else None,
                 pair_loads_N=snapshot,tool_peak_error=dict(zip(tools,drift.tolist())),min_corner_N=min_corner,peaks=peaks.round(4).tolist(),dt=dt,payload=payload,friction=friction,split=split,section=section,period=period,reason=reason,time_s=round(d.time,3),min_loaded=minimum,
                 peak_deg=peak,relative_y=float(d.qpos[1]-y),height=float(d.qpos[2]-z),collision=collision)
