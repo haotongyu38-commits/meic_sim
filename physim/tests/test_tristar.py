@@ -36,6 +36,8 @@ class TriStarTest(unittest.TestCase):
                 self.assertLess(result['time_s'], limit)
                 self.assertGreater(result['min_corner_N'], 5.)
                 self.assertLess(result['peak_deg'], 5.)
+                for axis in ("lift", "reach", "drop"):
+                    self.assertLess(result["tool_peak_error"][axis], .0005)
 
     def test_outboard_stack(self):
         # Rotation about Y and vertical travel preserve each lateral interval.

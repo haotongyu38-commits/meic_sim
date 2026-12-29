@@ -22,6 +22,20 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     origin=initial_s or (.475 if section=="entry" else .565)
     d.qpos[:7]=[x,y-origin,z+.12099,math.cos(yaw/2),0,0,math.sin(yaw/2)]
     d.joint('lift_joint').qpos[0]=d.actuator('lift_joint').ctrl[0]=.30
+    # Travel mode: keep the tool joints under servo control, including gravity
+    # feed-forward through their own actuators. No pose resets or welds.
+    tools=['lift','reach','drop','wrist','jaw_left','jaw_right']
+    held=[m.actuator(n+'_joint').id for n in tools]
+    dofs=[m.joint(n+'_joint').dofadr[0] for n in tools]
+    m.dof_frictionloss[dofs[:3]]=[220,85,95]
+    m.dof_solref[dofs[:3],0]=.004
+    refs=d.ctrl[held].copy()
+    kp=np.array([70000,45000,40000,800,12000,12000])
+    m.actuator_gainprm[held,0]=kp
+    m.actuator_biasprm[held,1]=-kp
+    m.actuator_biasprm[held,2]=[-1150,-700,-550,-10,-140,-140]
+    mj.mj_forward(m,d)
+    drift=np.zeros(len(tools))
     ids=[]
     for i in range(m.nu):
         n=m.actuator(i).name
@@ -86,7 +100,7 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
             slide=.313+gain*(sum(s[1] for s in stages)*.5-h)
             elapsed=t-.62-(count+2)*period
             slide*=.5+.5*math.cos(math.pi*min(1,max(0,(elapsed-.12)/.70)))
-            d.actuator('bank_'+c+'_joint').ctrl[0]=min(.539,slide)*(.5-.5*math.cos(math.pi*min(1,t/.55)))
+            d.actuator('bank_'+c+'_joint').ctrl[0]=min(.489,slide)*(.5-.5*math.cos(math.pi*min(1,t/.55)))
             d.actuator('star_'+c+'_joint').ctrl[0]=q+.021*spin+bias*d.body("base_link").xmat[6]
             v=.30/period*max(0,min(1,f*8,(count+2-f)*8))
             v+=max(-.13,min(.13,4*(y-target+.30*min(count+2,max(0,f))-d.qpos[1])))
@@ -95,7 +109,9 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
             for j in range(3):
                 a=q-j*math.tau/3
                 d.actuator(f'tri_{c}_wheel_{j}_joint').ctrl[0]=(v-R*math.cos(a)*spin)/TIRE-spin
+        d.ctrl[held]=refs+d.qfrc_bias[dofs]/kp
         mj.mj_step(m,d)
+        drift=np.maximum(drift,abs(d.actuator_length[held]-refs))
         loads,h=wheel_support(m,d,ids)
         n=int(sum(loads>5))
         corner=np.maximum(loads[:4],loads[4:].reshape(4,3).max(axis=1))
@@ -125,7 +141,7 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         if stable*dt>=.25:
             reason='settled' if np.all(peaks<=[[1.2,650],[8,85],[40,9]]) else 'limit'
             break
-    return dict(min_corner_N=min_corner,peaks=peaks.round(4).tolist(),dt=dt,payload=payload,friction=friction,split=split,section=section,period=period,reason=reason,time_s=round(d.time,3),min_loaded=minimum,
+    return dict(tool_peak_error=dict(zip(tools,drift.tolist())),min_corner_N=min_corner,peaks=peaks.round(4).tolist(),dt=dt,payload=payload,friction=friction,split=split,section=section,period=period,reason=reason,time_s=round(d.time,3),min_loaded=minimum,
                 peak_deg=peak,relative_y=float(d.qpos[1]-y),height=float(d.qpos[2]-z),collision=collision)
 
 

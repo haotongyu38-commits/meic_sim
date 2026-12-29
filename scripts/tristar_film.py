@@ -38,7 +38,7 @@ def record(section,pipe):
             text(dr,918,y,['左前','右前','左后','右后'][i],20)
             text(dr,1010,y,f'{loads[i]+sum(loads[4+3*i:7+3*i]):5.1f}',21,ACCENT)
             text(dr,1136,y,f"{1000*d.joint('bank_'+c+'_joint').qpos[0]:5.1f}",21,GOLD)
-        text(dr,918,592,'红色为主动翻转轮架',19,GOLD)
+        text(dr,918,592,f'升降偏差   {1000*(d.joint("lift_joint").qpos[0]-.30):+.3f} mm',19,GOLD)
         pipe.stdin.write(im.tobytes())
     try:
         r=trial(section,observer=capture)
