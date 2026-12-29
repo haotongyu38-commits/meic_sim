@@ -36,3 +36,20 @@ class TriStarTest(unittest.TestCase):
                 self.assertLess(result['time_s'], limit)
                 self.assertGreater(result['min_corner_N'], 5.)
                 self.assertLess(result['peak_deg'], 5.)
+
+    def test_outboard_stack(self):
+        # Rotation about Y and vertical travel preserve each lateral interval.
+        root = ET.parse(OUT)
+        for corner in ('fl', 'fr', 'rl', 'rr'):
+            y = 0.
+            outer = .310
+            for part in ('rail_'+corner, 'bank_'+corner, 'star_'+corner, 'tri_'+corner+'_wheel_0'):
+                joint = root.find(f"joint[@name='{part}_joint']")
+                y += abs(float(joint.find('origin').get('xyz').split()[1]))
+                link = root.find(f"link[@name='{part}_link']")
+                shape = link.findall('collision')[-1].find('geometry')[0]
+                half = float(shape.get('length') if shape.tag == 'cylinder'
+                             else shape.get('size').split()[1]) / 2
+                self.assertGreaterEqual(y-half-outer, .00099)
+                outer = y+half
+            self.assertAlmostEqual(outer, .369)

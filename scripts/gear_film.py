@@ -55,7 +55,7 @@ def panel(title,section,footer):
     return im,d
 
 
-def visual_model(source=URDF):
+def visual_model(source=URDF, *, arena=False):
     # Visual-only tree, without field or physics. Use the URDF local frames.
     robot=ET.parse(source)
     root=ET.fromstring('<mujoco><compiler angle="radian" eulerseq="XYZ" fusestatic="false"/>'
@@ -99,7 +99,7 @@ def visual_model(source=URDF):
         if source==URDF and name=='wrist_link':
             ET.SubElement(b,'geom',type='box',size='.014 .178 .012',pos='0 0 0',rgba='.92 .92 .95 1')
             ET.SubElement(b,'geom',type='box',size='.022 .008 .005',pos='.014 0 .028',rgba='1 .57 .08 1')
-        if 'wheel_' in name:
+        if not arena and 'wheel_' in name:
             # A painted radial witness mark makes a symmetric tire's spin visible.
             for sign in (-1,1):
                 y=sign*(.012 if name.startswith('jack') else .034)
@@ -108,6 +108,11 @@ def visual_model(source=URDF):
             if child.find('parent').get('link')==name:
                 append(b,child.find('child').get('link'),child)
     append(root.find('worldbody'),'base_link')
+    if arena:
+        from physim.web_arena import collision_only_field_xml
+        world=root.find('worldbody')
+        world.find('body').insert(0,ET.Element('freejoint',name='root'))
+        world.append(ET.fromstring(collision_only_field_xml()))
     return mj.MjModel.from_xml_string(ET.tostring(root,encoding='unicode'))
 
 
