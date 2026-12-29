@@ -1,0 +1,242 @@
+[
+  {
+    "min_corner_N": 27.68848364641344,
+    "peaks": [
+      [
+        1.0118,
+        237.3446
+      ],
+      [
+        2.6469,
+        51.6226
+      ],
+      [
+        13.2436,
+        7.3935
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 0,
+    "friction": 0.85,
+    "split": 0.27,
+    "section": "entry",
+    "period": 1.25,
+    "reason": "settled",
+    "time_s": 9.206,
+    "min_loaded": 4,
+    "peak_deg": 3.0587428773884704,
+    "relative_y": 1.314448423546836,
+    "height": 0.7207432030034414,
+    "collision": []
+  },
+  {
+    "min_corner_N": 27.113890184071106,
+    "peaks": [
+      [
+        1.0113,
+        237.469
+      ],
+      [
+        2.6469,
+        51.619
+      ],
+      [
+        13.2182,
+        7.4384
+      ]
+    ],
+    "dt": 0.0005,
+    "payload": 0,
+    "friction": 0.85,
+    "split": 0.27,
+    "section": "entry",
+    "period": 1.25,
+    "reason": "settled",
+    "time_s": 9.205,
+    "min_loaded": 4,
+    "peak_deg": 3.0656513965069303,
+    "relative_y": 1.3147753288845958,
+    "height": 0.7207433299197312,
+    "collision": []
+  },
+  {
+    "min_corner_N": 32.04916983014455,
+    "peaks": [
+      [
+        1.0219,
+        247.3918
+      ],
+      [
+        2.6477,
+        53.3567
+      ],
+      [
+        13.2895,
+        7.4327
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 2,
+    "friction": 0.75,
+    "split": 0.27,
+    "section": "entry",
+    "period": 1.25,
+    "reason": "settled",
+    "time_s": 9.206,
+    "min_loaded": 4,
+    "peak_deg": 3.1498625742603945,
+    "relative_y": 1.314398917423947,
+    "height": 0.7207394106256882,
+    "collision": []
+  },
+  {
+    "min_corner_N": 36.56773748290324,
+    "peaks": [
+      [
+        1.0321,
+        260.7203
+      ],
+      [
+        2.648,
+        55.8374
+      ],
+      [
+        13.3986,
+        7.5924
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 4,
+    "friction": 0.65,
+    "split": 0.27,
+    "section": "entry",
+    "period": 1.25,
+    "reason": "settled",
+    "time_s": 9.206,
+    "min_loaded": 4,
+    "peak_deg": 3.342149531811349,
+    "relative_y": 1.31433958544035,
+    "height": 0.7207355017618804,
+    "collision": []
+  },
+  {
+    "min_corner_N": 36.97582253587117,
+    "peaks": [
+      [
+        1.0273,
+        255.122
+      ],
+      [
+        4.3732,
+        49.3231
+      ],
+      [
+        20.1342,
+        3.6799
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 0,
+    "friction": 0.85,
+    "split": 0.3,
+    "section": "upper",
+    "period": 1.09,
+    "reason": "settled",
+    "time_s": 4.976,
+    "min_loaded": 4,
+    "peak_deg": 2.615559987023971,
+    "relative_y": 0.32195532038135855,
+    "height": 0.42074219813434854,
+    "collision": []
+  },
+  {
+    "min_corner_N": 37.746592562635506,
+    "peaks": [
+      [
+        1.0268,
+        254.9819
+      ],
+      [
+        4.3722,
+        49.354
+      ],
+      [
+        20.0805,
+        3.749
+      ]
+    ],
+    "dt": 0.0005,
+    "payload": 0,
+    "friction": 0.85,
+    "split": 0.3,
+    "section": "upper",
+    "period": 1.09,
+    "reason": "settled",
+    "time_s": 4.975,
+    "min_loaded": 4,
+    "peak_deg": 2.582265181195626,
+    "relative_y": 0.32233294119558176,
+    "height": 0.42074229060969237,
+    "collision": []
+  },
+  {
+    "min_corner_N": 41.39107189666558,
+    "peaks": [
+      [
+        1.0357,
+        261.2539
+      ],
+      [
+        4.3733,
+        50.1645
+      ],
+      [
+        20.1509,
+        4.1152
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 2,
+    "friction": 0.75,
+    "split": 0.3,
+    "section": "upper",
+    "period": 1.09,
+    "reason": "settled",
+    "time_s": 4.976,
+    "min_loaded": 4,
+    "peak_deg": 2.6277147015622506,
+    "relative_y": 0.32154103902980835,
+    "height": 0.4207384524957386,
+    "collision": []
+  },
+  {
+    "min_corner_N": 46.21502104667729,
+    "peaks": [
+      [
+        1.0443,
+        267.5654
+      ],
+      [
+        4.3728,
+        50.9946
+      ],
+      [
+        20.1678,
+        4.4819
+      ]
+    ],
+    "dt": 0.001,
+    "payload": 4,
+    "friction": 0.65,
+    "split": 0.3,
+    "section": "upper",
+    "period": 1.09,
+    "reason": "settled",
+    "time_s": 4.976,
+    "min_loaded": 4,
+    "peak_deg": 2.6411632016059357,
+    "relative_y": 0.32100947572078553,
+    "height": 0.4207345901203631,
+    "collision": []
+  }
+]
