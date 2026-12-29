@@ -1,7 +1,30 @@
 """Record nominal dynamics directly from the solver at 20 fps."""
 import sys
+from PIL import Image
 from gear_film import visual_model,mj,render,encoder,finish,panel,text,ACCENT,GOLD,SOFT,math
 from physim.tristar_trial import trial,OUT
+
+
+def side_view(rr,frame,pos):
+    # Eliminate parallax between the near edge and the two tire planes.
+    cam=mj.MjvCamera()
+    mj.mjv_defaultCamera(cam)
+    cam.lookat[:]=pos+[0,0,.14]
+    cam.distance=.81
+    cam.azimuth=0
+    cam.elevation=0
+    cam.orthographic=1
+    opt=mj.MjvOption()
+    opt.geomgroup[3]=1
+    rr.update_scene(frame,camera=cam,scene_option=opt)
+    for lens in rr.scene.camera:
+        lens.orthographic=1
+        lens.frustum_top=.54
+        lens.frustum_bottom=-.54
+        lens.frustum_near=.015
+        lens.frustum_far=1.45
+    rr.scene.flags[mj.mjtRndFlag.mjRND_SHADOW]=False
+    return Image.fromarray(rr.render())
 
 
 def record(section,pipe):
@@ -26,22 +49,34 @@ def record(section,pipe):
             frame.joint(name).qpos[:]=d.joint(name).qpos
         mj.mj_forward(view,frame)
         title='入口连续阶梯    4 × 150 mm' if section=='entry' else '二层至三层    300 mm'
-        im,dr=panel(title,'空载仿真   /   1×','原车网格   ·   四角载荷为主轮和三个星轮小轮之和   ·   使用仿真位姿反馈，未接入自主导航')
+        im,dr=panel(title,'空载仿真   /   1×','绿色数字为载荷超过 5 N 的小轮    ·    四舵轮另计    ·    使用仿真位姿反馈    ·    到顶后保持双轮支撑 2 秒')
         pos=d.body('base_link').xpos
-        im.paste(render(rr,frame,pos+[0,0,.15],2.28,-25,-16),(20,80))
-        text(dr,918,102,f'仿真时间     {d.time:5.2f} s',25,ACCENT)
+        # Approach side view only after the leading carriers are up.
+        u=min(1,max(0,(d.time-(7.3 if section=='entry' else 3.1))/1.5))
+        u=u*u*(3-2*u)
+        if u>=.60:
+            im.paste(side_view(rr,frame,pos),(20,80))
+            text(dr,39,96,'正交侧视',17,SOFT)
+        else:
+            im.paste(render(rr,frame,pos+[0,0,.15-.11*u],2.28-.36*u,-25+24*u,-16+12*u),(20,80))
+        text(dr,918,99,f'仿真时间     {d.time:5.2f} s',24,ACCENT)
         angle=math.degrees(math.acos(max(-1,min(1,d.body('base_link').xmat[8]))))
-        text(dr,918,160,f'倾角  {angle:.2f}°    承重  {sum(loads>5)} 轮',20)
-        text(dr,918,240,'位置       载荷 N       下放 mm',19,SOFT)
-        for i,c in enumerate(('fl','fr','rl','rr')):
-            y=296+70*i
-            text(dr,918,y,['左前','右前','左后','右后'][i],20)
-            text(dr,1010,y,f'{loads[i]+sum(loads[4+3*i:7+3*i]):5.1f}',21,ACCENT)
-            text(dr,1136,y,f"{1000*d.joint('bank_'+c+'_joint').qpos[0]:5.1f}",21,GOLD)
-        text(dr,918,592,f'升降偏差   {1000*(d.joint("lift_joint").qpos[0]-.30):+.3f} mm',19,GOLD)
+        text(dr,918,151,f'车身倾角  {angle:.2f}°',19)
+        stars=loads[4:].reshape(4,3)
+        counts=(stars>5).sum(axis=1)
+        paired=int(sum(counts==2))
+        text(dr,918,200,'双轮承重      %d / 4 组'%paired,23,ACCENT if paired==4 else GOLD)
+        text(dr,918,259,'轮组        A          B          C',19,SOFT)
+        for i,row in enumerate(stars):
+            y=310+58*i
+            text(dr,918,y,['左前','右前','左后','右后'][i],19)
+            for j,n in enumerate(row):
+                text(dr,978+85*j,y,f'{n:5.1f}',19,ACCENT if n>5 else SOFT)
+        text(dr,918,549,'上表为单轮竖直载荷  /  N',18,SOFT)
+        text(dr,918,598,f'主轮承重   {sum(loads[:4]>5)} 轮',19,GOLD)
         pipe.stdin.write(im.tobytes())
     try:
-        r=trial(section,observer=capture)
+        r=trial(section,observer=capture,hold_s=2.)
         print(r,flush=True)
         if r['reason']!='settled':
             raise RuntimeError(r)

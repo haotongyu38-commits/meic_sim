@@ -7,7 +7,24 @@ from .tristar import OUT,R,TIRE,CORNERS
 from .stair_trial import compile_model,STAIRS,wheel_support
 
 
-def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bias=0.,split=None,dt=.001,payload=0.,friction=.85):
+def paired_loads(loads, heights, top):
+    """Main wheels must be clear. Require two independently loaded top tires per corner."""
+    forces = np.asarray(loads[4:]).reshape(4, 3)
+    valid = (forces > 5.) & (abs(np.asarray(heights[4:]).reshape(4, 3)-top) < .002)
+    if not (np.all(valid.sum(axis=1)==2) and np.all(forces[~valid]<1.)
+            and np.all(np.asarray(loads[:4])<1.)):
+        return None
+    return valid
+
+
+def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bias=0.,
+          split=None,dt=.001,payload=0.,friction=.85,*,handover=False,hold_s=None):
+    """Default to parking on eight tires. Explicit handover enables retraction."""
+    if hold_s is None:
+        hold_s=.30 if handover else 1.
+    if not .30 <= hold_s <= 30:
+        raise ValueError('hold_s must be 0.30 to 30 seconds')
+    front_extra, rear_extra, lead = .60, .40, .60
     if period is None:
         period=1.25 if section=='entry' else 1.09
     if split is None:
@@ -36,11 +53,12 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     m.actuator_biasprm[held,2]=[-1150,-700,-550,-10,-140,-140]
     mj.mj_forward(m,d)
     drift=np.zeros(len(tools))
-    ids=[]
+    # Stable ordering even if the URDF declaration order changes.
+    names=['wheel_'+n for n in ('front_left','front_right','rear_left','rear_right')]
+    names+=[f'tri_{c}_wheel_{j}' for c in CORNERS for j in range(3)]
+    ids=[int(m.body(n+'_link').geomadr[0]) for n in names]
     for i in range(m.nu):
         n=m.actuator(i).name
-        if 'wheel_' in n:
-            ids.append(int(m.body(n[:-6]+'_link').geomadr[0]))
         if n.startswith('bank_'):
             m.actuator_gainprm[i,0]=8500
             m.actuator_biasprm[i,1:3]=[-8500,-240]
@@ -52,6 +70,22 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     start=-.19 if count==1 else 0.
     for c in CORNERS:
         d.joint('star_'+c+'_joint').qpos[0]=start
+    target=.565 if section=="upper" else origin
+    end=(count+2)*period
+    advance=cfg['surfaces'][-1][0]+.50+target-.30*(count+2)
+    paired=0
+    release=None
+    landed=None
+    min_pair=math.inf
+    min_edge=math.inf
+    pair_mask=None
+    snapshot=None
+    platform=m.geom('red_transfer_solid_collision_0' if section=='entry' else 'l2_solid_collision_0')
+    near,far=d.geom_xpos[platform.id,1]+np.array([-1,1])*platform.size[1]
+    top=z+cfg['surfaces'][-1][1]
+    if abs(near-y-cfg['surfaces'][-1][0])>.003:
+        raise ValueError('unexpected landing platform')
+
     minimum=16
     peak=0.
     reason='timeout'
@@ -63,10 +97,9 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
     climbing=np.concatenate(groups)
     min_corner=1e9
     # Align on the four main wheels before deploying when offset from the high ledge.
-    target=.565 if section=='upper' else origin
     align=.55 if abs(origin-target)>.001 else 0.
     main=[i for i in range(m.nu) if m.actuator(i).name.startswith('wheel_')]
-    for k in range(int(1/dt*(align+3.1+(count+2)*period))):
+    for k in range(int(1/dt*(align+hold_s+4.8+(count+2)*period))):
         if d.time<align:
             error=y-target-d.qpos[1]
             d.ctrl[main]=max(-.08,min(.08,12*error))*min(1,d.time/.12,(align-d.time)/.06)/.054
@@ -76,6 +109,12 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         f=(t-.62)/period
         # Split each 120 degree sweep where adjacent tires straddle the riser.
         # A cubic blend brings the carrier to zero rate at load exchange.
+        elapsed=t-.62-end
+        def blend(t0,duration):
+            u=max(0.,min(1.,(elapsed-t0)/duration))
+            return u*u*(3-2*u),6*u*(1-u)/duration
+        # Move far enough that even the trailing tire clears the riser.
+        extra,rate=blend(-lead,lead+rear_extra-.06)
         stages=[]
         hand=math.pi/3-math.asin(rise/(R*math.sqrt(3)))
         for delay in (0,delay2):
@@ -83,28 +122,42 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
             j=int(u)
             v=u-j
             initial=start if j==0 else 0.
-            if v<split:
-                part=v/split
-                a0,a1=initial,hand
-                span=split
+            final=f-delay-(count-1)
+            # Continue the final 120-degree turn by another 60 degrees.
+            # Front and rear finish independently, without stopping at one tire.
+            if final>=split:
+                duration=period*(1-split)+(front_extra if delay==0 else rear_extra)
+                progress,rate_q=blend((delay+count-1+split-count-2)*period,duration)
+                a=hand+progress*(math.pi-hand)
+                spin=rate_q*(math.pi-hand)
+                h=count*rise+TIRE+R*math.cos(a-math.tau/3)
+                j=count-1
             else:
-                part=(v-split)/(1-split)
-                a0,a1=hand,math.tau/3
-                span=1-split
-            a=a0+(a1-a0)*part**2*(3-2*part)
-            spin=(a1-a0)*6*part*(1-part)/span/period
-            h=j*rise+TIRE+max(R*math.cos(a),rise+R*math.cos(a-math.tau/3) if j<count else 0.)
+                if v<split:
+                    part=v/split
+                    a0,a1=initial,hand
+                    span=split
+                else:
+                    part=(v-split)/(1-split)
+                    a0,a1=hand,math.tau/3
+                    span=1-split
+                a=a0+(a1-a0)*part**2*(3-2*part)
+                spin=(a1-a0)*6*part*(1-part)/span/period
+                h=j*rise+TIRE+max(R*math.cos(a),rise+R*math.cos(a-math.tau/3))
             stages.append((j*math.tau/3+a,h,spin))
         for i,c in enumerate(CORNERS):
             q,h,spin=stages[i//2]
-            slide=.313+gain*(sum(s[1] for s in stages)*.5-h)
-            elapsed=t-.62-(count+2)*period
-            slide*=.5+.5*math.cos(math.pi*min(1,max(0,(elapsed-.12)/.70)))
+            slide=.313-.085*extra+gain*(sum(s[1] for s in stages)*.5-h)
+            retract=0. if release is None else d.time-release
+            slide*=.5+.5*math.cos(math.pi*min(1,max(0,retract/.59)))
             d.actuator('bank_'+c+'_joint').ctrl[0]=min(.489,slide)*(.5-.5*math.cos(math.pi*min(1,t/.55)))
-            d.actuator('star_'+c+'_joint').ctrl[0]=q+.021*spin+bias*d.body("base_link").xmat[6]
+            pitch_mix=max(0,min(1,(q-count*math.tau/3)/.75))
+            pitch=math.asin(np.clip(d.body('base_link').xmat[6],-1.,1.))
+            d.actuator('star_'+c+'_joint').ctrl[0]=q+.021*spin+(bias+pitch_mix)*pitch
             v=.30/period*max(0,min(1,f*8,(count+2-f)*8))
-            v+=max(-.13,min(.13,4*(y-target+.30*min(count+2,max(0,f))-d.qpos[1])))
-            if elapsed>.10:
+            v+=max(-.13,min(.13,4*(y-target+.30*min(count+2,max(0,f))+advance*extra-d.qpos[1])))
+            v+=advance*rate
+            if elapsed>rear_extra+.08:
                 v=0.
             for j in range(3):
                 a=q-j*math.tau/3
@@ -133,20 +186,58 @@ def trial(section,period=None,observer=None,delay2=2.,initial_s=None,gain=1.,bia
         if peak>5 or abs(d.qpos[0]-x)>.03:
             reason='pose_limit'
             break
-        top=z+cfg['surfaces'][-1][1]
-        parked=(elapsed>.82 and np.all(loads[:4]>5) and np.all(loads[4:]<1)
+        if elapsed>=rear_extra and release is None:
+            mask=paired_loads(loads,h,top)
+            rest=np.linalg.norm(d.qvel[:6])<.02 and max(abs(d.actuator_velocity[climbing]))<.1
+            if mask is not None and rest:
+                wheel_y=d.geom_xpos[ids[4:],1][mask.ravel()]
+                edge=float(min(min(wheel_y-near),min(far-wheel_y)))
+                if edge<.025:
+                    reason='short_landing'
+                    break
+                if pair_mask is not None and not np.array_equal(mask,pair_mask):
+                    reason='changed_pair'
+                    break
+                pair_mask=mask
+                paired+=1
+                min_edge=min(min_edge,edge)
+                min_pair=min(min_pair,float(min(loads[4:][mask.ravel()])))
+                if paired*dt>=.30 and landed is None:
+                    landed=round(d.time,4)
+                if paired*dt>=hold_s:
+                    snapshot=loads[4:].reshape(4,3).round(2).tolist()
+                    if not handover:
+                        reason='settled'
+                        break
+                    release=d.time
+            elif landed is not None:
+                reason='unstable_pairs'
+                break
+            else:
+                paired=0
+                pair_mask=None
+                min_pair=min_edge=math.inf
+        parked=(retract>.59 and np.all(loads[:4]>5) and np.all(loads[4:]<1)
                 and max(abs(h[:4]-top))<.005 and np.linalg.norm(d.qvel[:6])<.01
                 and max(abs(d.actuator_velocity[climbing]))<.05)
         stable=stable+1 if parked else 0
         if stable*dt>=.25:
-            reason='settled' if np.all(peaks<=[[1.2,650],[8,85],[40,9]]) else 'limit'
+            reason='settled'
             break
-    return dict(tool_peak_error=dict(zip(tools,drift.tolist())),min_corner_N=min_corner,peaks=peaks.round(4).tolist(),dt=dt,payload=payload,friction=friction,split=split,section=section,period=period,reason=reason,time_s=round(d.time,3),min_loaded=minimum,
+    if reason=='settled' and not np.all(peaks<=[[1.2,650],[8,85],[40,9]]):
+        reason='limit'
+    return dict(handover=handover,paired_confirmed_s=landed,paired_hold_s=paired*dt,
+                pair_min_N=min_pair if paired else None,edge_min_m=min_edge if paired else None,
+                pair_loads_N=snapshot,tool_peak_error=dict(zip(tools,drift.tolist())),min_corner_N=min_corner,peaks=peaks.round(4).tolist(),dt=dt,payload=payload,friction=friction,split=split,section=section,period=period,reason=reason,time_s=round(d.time,3),min_loaded=minimum,
                 peak_deg=peak,relative_y=float(d.qpos[1]-y),height=float(d.qpos[2]-z),collision=collision)
 
 
 if __name__=='__main__':
-    results=[trial(n,dt=h,payload=p,friction=mu) for n in ('entry','upper')
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--handover',action='store_true')
+    args=parser.parse_args()
+    results=[trial(n,dt=h,payload=p,friction=mu,handover=args.handover) for n in ('entry','upper')
              for h,p,mu in [(.001,0,.85),(.0005,0,.85),(.001,2,.75),(.001,4,.65)]]
     print(json.dumps(results,indent=2,allow_nan=False))
     raise SystemExit(any(r['reason']!='settled' or r['min_corner_N']<=5 for r in results))

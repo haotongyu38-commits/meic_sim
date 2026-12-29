@@ -1,9 +1,10 @@
 import tempfile
 import unittest
+import numpy as np
 from pathlib import Path
 
 from physim.tristar import ET, OUT, SOURCE, generate
-from physim.tristar_trial import trial
+from physim.tristar_trial import paired_loads, trial
 
 
 class TriStarTest(unittest.TestCase):
@@ -33,7 +34,11 @@ class TriStarTest(unittest.TestCase):
             with self.subTest(section=section):
                 result = trial(section)
                 self.assertEqual(result['reason'], 'settled')
-                self.assertLess(result['time_s'], limit)
+                self.assertLess(result['paired_confirmed_s'], limit)
+                self.assertGreaterEqual(result['paired_hold_s'], 1.)
+                self.assertGreater(result['pair_min_N'], 20.)
+                self.assertGreaterEqual(result['edge_min_m'], .025)
+                self.assertTrue(np.all((np.array(result['pair_loads_N']) > 5).sum(axis=1)==2))
                 self.assertGreater(result['min_corner_N'], 5.)
                 self.assertLess(result['peak_deg'], 5.)
                 for axis in ("lift", "reach", "drop"):
@@ -55,3 +60,26 @@ class TriStarTest(unittest.TestCase):
                 self.assertGreaterEqual(y-half-outer, .00099)
                 outer = y+half
             self.assertAlmostEqual(outer, .369)
+
+    def test_pair_gate(self):
+        forces=np.array([0.]*4+[0.,65.,65.]*4)
+        z=np.full(16,.60)
+        self.assertIsNotNone(paired_loads(forces,z,.60))
+        # Same total force, but a single tire bears the entire corner.
+        single=forces.copy()
+        single[5:7]=[0.,130.]
+        self.assertIsNone(paired_loads(single,z,.60))
+        # Eight loaded tires, distributed 3+1+2+2.
+        uneven=forces.copy()
+        uneven[4],uneven[8]=65.,0.
+        self.assertIsNone(paired_loads(uneven,z,.60))
+        z[6]=.45
+        self.assertIsNone(paired_loads(forces,z,.60))
+
+    def test_handover(self):
+        for section in ('entry','upper'):
+            with self.subTest(section=section):
+                result=trial(section,handover=True)
+                self.assertEqual(result['reason'],'settled')
+                self.assertGreaterEqual(result['paired_hold_s'],.3)
+                self.assertGreater(result['time_s'],result['paired_confirmed_s']+.25)
